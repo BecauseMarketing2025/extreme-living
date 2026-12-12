@@ -119,7 +119,7 @@ function rotWrap(ctx, key, jsx, placeD, placeM) {
   ctx.ML(w + 'ic', g);
   return `<BoxContainer id="${w}" className="${w}" children={<InternalContainer className="${w}ic">\n${jsx}\n</InternalContainer>} />`;
 }
-// One pass each time the box comes into view (replays on re-entry): item i fades in at i*ROT_S, holds, then fades
+// One pass when the box first comes into view: item i fades in at i*ROT_S, holds, then fades
 // out as the next fades in; the last one stays. (A chained endless loop proved unreliable: Wix's animationEnd fires
 // at once on replays.)
 function rotLoop(ctx, boxKey, keys) {
@@ -129,8 +129,8 @@ function rotLoop(ctx, boxKey, keys) {
   const T = ROT_S * 1000, IN = 600;
   const effects = [];
   keys.forEach((k, i) => {
-    effects.push({ key: k + 'w', selector: '.' + k + 'w', effectId: `effects-${k}w-rotin`, conditions: C, namedEffect: { type: 'FadeIn' }, delay: i * T, duration: IN, fill: 'backwards', triggerType: 'repeat' });
-    if (i < keys.length - 1) effects.push({ key: k, selector: '.' + k, effectId: `effects-${k}-rotout`, conditions: C, namedEffect: { type: 'FadeIn' }, reversed: true, delay: (i + 1) * T - IN, duration: IN, fill: 'forwards', triggerType: 'repeat' });
+    effects.push({ key: k + 'w', selector: '.' + k + 'w', effectId: `effects-${k}w-rotin`, conditions: C, namedEffect: { type: 'FadeIn' }, delay: i * T, duration: IN, fill: 'backwards' });
+    if (i < keys.length - 1) effects.push({ key: k, selector: '.' + k, effectId: `effects-${k}-rotout`, conditions: C, namedEffect: { type: 'FadeIn' }, reversed: true, delay: (i + 1) * T - IN, duration: IN, fill: 'forwards' });
   });
   ctx.interactions.push({ trigger: 'viewEnter', key: boxKey, selector: '.' + boxKey, params: { threshold: 0.2 }, conditions: C, effects });
 }
