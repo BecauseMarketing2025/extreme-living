@@ -8,5 +8,5 @@ the page refreshes within about 5 minutes; changed images and videos come throug
 
 Changes made for the embed (keep them when replacing `site/index.html` with a new prototype export):
 - CSS `vh` units are `svh` (stable on iPhone while the browser bars move).
-- `var(--hh)` offsets add `var(--xlb,0px)`, the height of the Wix banner; `#hdr` sits at `top: var(--xlb)`.
+- Pinned (sticky) tops, pinned heights and the scroll padding add `var(--xlb,0px)`, the height of the Wix banner; `header#hdr` sits at `top: var(--xlb)`. The header height and page paddings keep plain `var(--hh)`.
 - The How it works "settle" glide is off on touch screens (it fought momentum scrolling on iPhone).
