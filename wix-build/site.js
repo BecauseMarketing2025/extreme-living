@@ -50,7 +50,7 @@ pages.push({
       blocks: [
         { t: 'eyebrow', x: 'How it works' },
         { t: 'h2', x: 'From raw land to rent, in five steps', w: '70%', mb: 40 },
-        { t: 'steps', mb: 64, mmb: 40, items: [
+        { t: 'explainer', mb: 64, mmb: 40, items: [
           { img: 'sheet-1.png', title: 'Land partners', text: 'We partner with land owners on development-ready parcels, starting with 160 homes in Houston.', list: [['Development-ready land', 'Parcels are ready to build, so you carry no land risk'], ['A growth market', 'The first 160 homes are in Houston, Texas'], ['Homes held for you', 'Each yearly package is reserved in the build pipeline']] },
           { img: 'sheet-2.png', title: 'Built by Beyond Brix', text: 'Homes are made in the Austin factory and assembled on site in 21 to 30 days.', list: [['Speed to rent', 'Assembled on site in 21 to 30 days, so income starts sooner'], ['Factory precision', '95% automated production modeled on aircraft manufacturing'], ['Built to last', 'IRC-coded, 100-year homes that qualify for conventional mortgages']] },
           { img: 'sheet-3.png', title: 'Solar installed', text: 'Each home gets a green energy system, which qualifies your package for subsidies.', list: [['Unlocks the subsidy', 'The solar system is what qualifies your package for green subsidies'], ['Lower running costs', 'Designed to cut energy bills, a selling point for tenants'], ['Installed for you', 'About 7 days after closing, weather permitting']] },

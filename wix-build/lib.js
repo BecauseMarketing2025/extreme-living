@@ -43,6 +43,7 @@ class Ctx {
     this.mstyle = [];
     this.imports = new Set();
     this.anchors = {};
+    this.interactions = [];
   }
   id(tag) {
     this.n += 1;
@@ -119,6 +120,7 @@ function renderBlock(ctx, b, tone, opts = {}) {
   if (b.t === 'form') return renderForm(ctx, b);
   if (b.t === 'embed') return renderEmbed(ctx, b);
   if (b.t === 'steps') return renderSteps(ctx, b, tone);
+  if (b.t === 'explainer') return renderExplainer(ctx, b, tone);
   throw new Error('unknown block ' + b.t);
 }
 
@@ -236,6 +238,63 @@ function renderSteps(ctx, b, tone) {
   ctx.L(ic, `    min-width: --spx(0);\n${icWrap(`display: grid;\ngrid-template-columns: minmax(0px, 1fr);\ngrid-template-rows: ${Array(b.items.length).fill('auto').join(' ')};\npadding-top: --spx(0);\npadding-bottom: --spx(0);\npadding-left: --spx(0);\npadding-right: --spx(0)`)}`);
   ctx.ML(ic, `    min-width: --spx(0);\n${icWrap(`display: grid;\ngrid-template-columns: minmax(0px, 1fr);\ngrid-template-rows: ${Array(b.items.length).fill('auto').join(' ')};\npadding-top: 0px;\npadding-bottom: 0px;\npadding-left: 0px;\npadding-right: 0px`)}`);
   return { cls: box, jsx: `<BoxContainer className="${box}" children={<InternalContainer className="${ic}">\n${out.join('\n')}\n</InternalContainer>} />`, mb: b.mb ?? 0, mmb: b.mmb ?? 0 };
+}
+
+// Explainer: ONE drawing container pinned with position: sticky (native, no script) holding the five
+// sheets stacked; each step's text scrolls beneath it and, as it passes, scrubs its sheet in
+// (a Wix viewProgress FadeScroll), so the drawing changes sheet by sheet in order.
+function renderExplainer(ctx, b, tone) {
+  ctx.imports.add('BoxContainer');
+  ctx.imports.add('InternalContainer');
+  const N = b.items.length, h = b.h || 420, mh = b.mh || 262;
+  const box = ctx.id('ex'), ic = box + 'ic', stage = ctx.id('exs'), sic = stage + 'ic', sbg = stage + 'bg';
+  ctx.imports.add('Background');
+  // stacked sheets
+  const sheets = b.items.map((it, i) => {
+    const im = renderImage(ctx, { src: it.img, alt: i === 0 ? 'Drawing of the program, sheet by sheet: ' + b.items.map((x) => x.title).join(', ') : '' });
+    const rule = (hh) => `    width: 100%;\n    height: ${hh};\n    min-width: 0px;\n    grid-row: 1 / 2;\n    grid-column: 1 / 2;\n    align-self: start;\n    justify-self: stretch;\n    position: relative`;
+    ctx.L(im.cls, rule(`--spx(${h})`));
+    ctx.ML(im.cls, rule(`${mh}px`));
+    return im;
+  });
+  bgLayout(ctx, sbg);
+  bgPaint(ctx, sbg, TONES[tone].bg);
+  ctx.L(stage, `    width: 100%;\n    height: auto;\n    min-width: 0px;\n    grid-row: 1 / ${N + 1};\n    grid-column: 2 / 3;\n    align-self: start;\n    justify-self: stretch;\n    position: sticky;\n    top: ${b.top ?? 16}px;\n    z-index: 1`);
+  ctx.ML(stage, `    width: 100%;\n    height: auto;\n    min-width: 0px;\n    grid-row: 1 / 2;\n    grid-column: 1 / 2;\n    align-self: start;\n    justify-self: stretch;\n    position: sticky;\n    top: ${b.mtop ?? 8}px;\n    z-index: 1`);
+  ctx.L(sic, `    min-width: --spx(0);\n${icWrap(`display: grid;\ngrid-template-columns: minmax(0px, 1fr);\ngrid-template-rows: auto;\npadding-top: --spx(0);\npadding-bottom: --spx(0);\npadding-left: --spx(0);\npadding-right: --spx(0)`)}`);
+  ctx.ML(sic, `    min-width: --spx(0);\n${icWrap(`display: grid;\ngrid-template-columns: minmax(0px, 1fr);\ngrid-template-rows: auto;\npadding-top: 0px;\npadding-bottom: 14px;\npadding-left: 0px;\npadding-right: 0px`)}`);
+  const stageJsx = `<BoxContainer className="${stage}" children={<InternalContainer className="${sic}" backgroundLayer={[<Background className="${sbg}" />]}>\n${sheets.map((x) => x.jsx).join('\n')}\n</InternalContainer>} />`;
+  // steps
+  const steps = b.items.map((it, i) => {
+    const cb = ctx.id('exp');
+    const cic = cb + 'ic';
+    const texts = [
+      { t: 'eyebrow', x: `Step ${i + 1} of ${N}`, mb: 12, mmb: 10 },
+      { t: 'h3', x: it.title, mb: 12, mmb: 10 },
+      { t: 'p', x: it.text, mb: 18, mmb: 14 },
+      { t: 'p', html: '<ul>' + it.list.map((l) => `<li><p><strong>${esc(l[0])}.</strong> ${esc(l[1])}</p></li>`).join('') + '</ul>', mb: 0, mmb: 0 },
+    ];
+    const rt = texts.map((t) => renderBlock(ctx, t, tone));
+    placeColumn(ctx, rt);
+    const last = i === N - 1;
+    ctx.L(cb, `    width: 100%;\n    height: auto;\n    min-width: 0px;\n    grid-row: ${i + 1} / ${i + 2};\n    grid-column: 1 / 2;\n    align-self: stretch;\n    justify-self: stretch;\n    position: relative`);
+    ctx.ML(cb, `    width: 100%;\n    height: auto;\n    min-width: 0px;\n    grid-row: ${i + 2} / ${i + 3};\n    grid-column: 1 / 2;\n    align-self: stretch;\n    justify-self: stretch;\n    position: relative`);
+    ctx.L(cic, `    min-width: --spx(0);\n    min-height: --spx(${last ? 420 : b.stepH || 560});\n${icWrap(`display: grid;\ngrid-template-columns: minmax(0px, 1fr);\ngrid-template-rows: ${rowsBands(rt.length)};\npadding-top: --spx(${i ? 40 : 24});\npadding-bottom: --spx(24);\npadding-left: --spx(0);\npadding-right: --spx(0)`)}`);
+    ctx.ML(cic, `    min-width: --spx(0);\n    min-height: ${last ? 300 : b.mstepH || 460}px;\n${icWrap(`display: grid;\ngrid-template-columns: minmax(0px, 1fr);\ngrid-template-rows: ${rowsBands(rt.length)};\npadding-top: ${i ? 28 : 12}px;\npadding-bottom: 12px;\npadding-left: 0px;\npadding-right: 0px`)}`);
+    if (i > 0) {
+      ctx.interactions.push({
+        trigger: 'viewProgress', key: cb, selector: '.' + cb,
+        effects: [{ key: sheets[i].cls, selector: '.' + sheets[i].cls, effectId: `effects-${sheets[i].cls}-sheet`, fill: 'both',
+          rangeStart: { name: 'cover', offset: { value: b.from ?? 26, unit: 'percentage' } },
+          rangeEnd: { name: 'cover', offset: { value: b.to ?? 36, unit: 'percentage' } },
+          namedEffect: { type: 'FadeScroll', range: 'in', opacity: 0 } }],
+      });
+    }
+    return `<BoxContainer className="${cb}" children={<InternalContainer className="${cic}">\n${rt.map((x) => x.jsx).join('\n')}\n</InternalContainer>} />`;
+  });
+  ctx.L(ic, `    min-width: --spx(0);\n${icWrap(`display: grid;\ngrid-template-columns: minmax(0px, 5fr) minmax(0px, 7fr);\ngrid-template-rows: ${Array(N).fill('auto').join(' ')};\ncolumn-gap: --spx(64);\nrow-gap: --spx(0);\npadding-top: --spx(0);\npadding-bottom: --spx(0);\npadding-left: --spx(0);\npadding-right: --spx(0)`)}`);
+  ctx.ML(ic, `    min-width: --spx(0);\n${icWrap(`display: grid;\ngrid-template-columns: minmax(0px, 1fr);\ngrid-template-rows: ${Array(N + 1).fill('auto').join(' ')};\ncolumn-gap: 0px;\nrow-gap: 0px;\npadding-top: 0px;\npadding-bottom: 0px;\npadding-left: 0px;\npadding-right: 0px`)}`);
+  return { cls: box, jsx: `<BoxContainer className="${box}" children={<InternalContainer className="${ic}">\n${stageJsx}\n${steps.join('\n')}\n</InternalContainer>} />`, mb: b.mb ?? 0, mmb: b.mmb ?? 0 };
 }
 
 // Cards: a grid of boxes, each a column of text blocks.
@@ -495,7 +554,10 @@ ${secs.join('\n')}
   const comps = {};
   for (const [sid, name] of Object.entries(ctx.anchors)) comps[sid] = { anchors: { type: 'AnchorInfo', id: 'anchors-' + sid, name } };
   const unmapped = JSON.stringify({ export: {}, components: comps }, null, 4);
-  return { structure, layout, style, unmapped };
+  const interactions = ctx.interactions.length
+    ? `import type {IInteractionsServiceConfig} from '@wix/site-service-interactions'\n\nexport const interactions: IInteractionsServiceConfig = ${JSON.stringify({ version: 'v2', effects: {}, interactions: ctx.interactions }, null, 4)}\n`
+    : null;
+  return { structure, layout, style, unmapped, interactions };
 }
 
 module.exports = { buildPage, img, MEDIA };
