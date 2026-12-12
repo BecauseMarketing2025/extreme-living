@@ -167,7 +167,7 @@ function renderVideo(ctx, b) {
   const vid = MEDIA._video[b.video];
   const poster = img(b.poster);
   ctx.S('.' + cls, '    --boxShadow: none');
-  const v = `{ type: 'Builder.Video', name: ${jstr(b.video + '.mp4')}, uri: ${jstr(vid)}, hasAudio: ${b.audio ? 'true' : 'false'}, url: media.getVideoUrl(${jstr('wix:video://v1/' + vid + '/' + b.video + '.mp4')}).url, sources: [], adaptiveSources: [], poster: { name: ${jstr(b.poster)}, uri: ${jstr(poster.uri)}, width: ${poster.w}, height: ${poster.h}, type: 'Builder.Image' } }`;
+  const v = `{ type: 'Builder.Video', name: ${jstr(b.video + '.mp4')}, uri: ${jstr(vid)}, hasAudio: ${b.audio ? 'true' : 'false'}, url: media.getVideoUrl(${jstr('wix:video://v1/' + vid)}).url, sources: [], adaptiveSources: [], poster: { name: ${jstr(b.poster)}, uri: ${jstr(poster.uri)}, width: ${poster.w}, height: ${poster.h}, type: 'Builder.Image' } }`;
   return {
     cls,
     jsx: `<VideoUpload className="${cls}" enableControls={true} autoplay={${b.autoplay ? 'true' : 'false'}} mute={${b.autoplay ? 'true' : 'false'}} loop={${b.autoplay ? 'true' : 'false'}} video={${v}} />`,
@@ -285,8 +285,8 @@ function section(ctx, spec, idx) {
       ctx.L(cb, cellRule('1 / 2', `${ci + 1} / ${ci + 2}`));
       ctx.ML(cb, cellRule(`${ci + 1} / ${ci + 2}`, '1 / 2'));
       const vAlign = spec.valign === 'center' ? 'center' : 'start';
-      ctx.L(cic, `    min-width: --spx(0);\n${icWrap(`display: grid;\ngrid-template-columns: minmax(0px, 1fr);\ngrid-template-rows: ${rowsBands(rendered.length)};\nalign-content: ${vAlign};\npadding-top: --spx(0);\npadding-bottom: --spx(0);\npadding-left: --spx(0);\npadding-right: --spx(0)`)}`);
-      ctx.ML(cic, `    min-width: --spx(0);\n${icWrap(`display: grid;\ngrid-template-columns: minmax(0px, 1fr);\ngrid-template-rows: ${rowsBands(rendered.length)};\nalign-content: start;\npadding-top: 0px;\npadding-bottom: 0px;\npadding-left: 0px;\npadding-right: 0px`)}`);
+      ctx.L(cic, `    min-width: --spx(0);\n${icWrap(`display: grid;\ngrid-template-columns: minmax(0px, 1fr);\ngrid-template-rows: ${rowsBands(rendered.length)};\npadding-top: --spx(0);\npadding-bottom: --spx(0);\npadding-left: --spx(0);\npadding-right: --spx(0)`)}`);
+      ctx.ML(cic, `    min-width: --spx(0);\n${icWrap(`display: grid;\ngrid-template-columns: minmax(0px, 1fr);\ngrid-template-rows: ${rowsBands(rendered.length)};\npadding-top: 0px;\npadding-bottom: 0px;\npadding-left: 0px;\npadding-right: 0px`)}`);
       return `<BoxContainer className="${cb}" children={<InternalContainer className="${cic}">\n${rendered.map((x) => x.jsx).join('\n')}\n</InternalContainer>} />`;
     });
     ctx.imports.add('BoxContainer');
@@ -301,8 +301,8 @@ function section(ctx, spec, idx) {
       if (spec.center) r.center = true;
     });
     placeColumn(ctx, rendered);
-    ctx.L(ic, `    width: 100%;\n    min-height: --spx(${spec.minH || 0});\n${icWrap(`display: grid;\ngrid-template-columns: minmax(0px, 1fr);\ngrid-template-rows: ${rowsBands(rendered.length)};\n${spec.vcenter ? 'align-content: center;\n' : ''}padding-top: --spx(${padT});\npadding-bottom: --spx(${padB});\npadding-left: --spx(${padX});\npadding-right: --spx(${padX});\n--content-max-width: var(--contentMaxWidth, 99999999999px)`)}`);
-    ctx.ML(ic, `    width: 100%;\n    min-height: ${spec.mminH || 0}px;\n${icWrap(`display: grid;\ngrid-template-columns: minmax(0px, 1fr);\ngrid-template-rows: ${rowsBands(rendered.length)};\n${spec.vcenter ? 'align-content: center;\n' : ''}padding-top: ${mpadT}px;\npadding-bottom: ${mpadB}px;\npadding-left: 20px;\npadding-right: 20px;\n--content-max-width: var(--contentMaxWidth, 99999999999px)`)}`);
+    ctx.L(ic, `    width: 100%;\n    min-height: --spx(${spec.minH || 0});\n${icWrap(`display: grid;\ngrid-template-columns: minmax(0px, 1fr);\ngrid-template-rows: ${rowsBands(rendered.length)};\npadding-top: --spx(${padT});\npadding-bottom: --spx(${padB});\npadding-left: --spx(${padX});\npadding-right: --spx(${padX});\n--content-max-width: var(--contentMaxWidth, 99999999999px)`)}`);
+    ctx.ML(ic, `    width: 100%;\n    min-height: ${spec.mminH || 0}px;\n${icWrap(`display: grid;\ngrid-template-columns: minmax(0px, 1fr);\ngrid-template-rows: ${rowsBands(rendered.length)};\npadding-top: ${mpadT}px;\npadding-bottom: ${mpadB}px;\npadding-left: 20px;\npadding-right: 20px;\n--content-max-width: var(--contentMaxWidth, 99999999999px)`)}`);
     inner = rendered.map((x) => x.jsx).join('\n');
   }
   return `<Section id="${sid}" className="${sid}">\n<InternalContainer className="${ic}" backgroundLayer={[${bgJsx}]}>\n${inner}\n</InternalContainer>\n</Section>`;
