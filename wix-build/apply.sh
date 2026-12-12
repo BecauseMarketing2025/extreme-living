@@ -12,7 +12,7 @@ done
 D="/user-code/packages/site-app/src/pages/$PG"
 N="/tmp/g/$NEW/out/pages/$PG"; O="/tmp/g/$OLD/out/pages/$PG"
 cp "$N/structure.jsx" "$N/layout.css" "$N/style.css" "$D/"
-if [ -d "$N/servicesConfigs" ]; then mkdir -p "$D/servicesConfigs"; cp "$N/servicesConfigs/"* "$D/servicesConfigs/"; fi
+if [ -d "$N/servicesConfigs" ]; then mkdir -p "$D/servicesConfigs"; cp "$N/servicesConfigs/"* "$D/servicesConfigs/"; else rm -rf "$D/servicesConfigs"; fi
 node -e '
 const fs=require("fs");const [d,n,o]=process.argv.slice(1);
 const M=JSON.parse(fs.readFileSync(d+"/unmapped.json"));const Nn=JSON.parse(fs.readFileSync(n+"/unmapped.json.new"));const Oo=JSON.parse(fs.readFileSync(o+"/unmapped.json.new"));

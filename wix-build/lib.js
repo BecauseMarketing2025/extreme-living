@@ -45,6 +45,7 @@ class Ctx {
     this.anchors = {};
     this.interactions = [];
     this.conditions = {};
+    this.row0 = 2;
   }
   id(tag) {
     this.n += 1;
@@ -159,6 +160,12 @@ function renderBlock(ctx, b, tone, opts = {}) {
   if (b.t === 'embed') return renderEmbed(ctx, b);
   if (b.t === 'steps') return renderSteps(ctx, b, tone);
   if (b.t === 'explainer') return renderExplainer(ctx, b, tone);
+  if (b.t === 'xlsite') {
+    // the whole site as one custom element (site code component, loads site/ from GitHub)
+    const cls = ctx.id('xl');
+    ctx.imports.add('XlSite');
+    return { cls, jsx: `<XlSite id="${cls}" className="${cls}" />`, mb: 0, mmb: 0 };
+  }
   throw new Error('unknown block ' + b.t);
 }
 
@@ -444,7 +451,7 @@ function section(ctx, spec, idx) {
   ctx.imports.add('InternalContainer');
   ctx.imports.add('Background');
   ctx.anchors[sid] = spec.anchor || sid;
-  const secLayout = (ref) => `    width: auto;\n    height: auto;\n    min-width: 0px;\n    min-height: 0px;\n    grid-row: ${idx + 2} / ${idx + 3};\n    grid-column: 1 / 2;\n    align-self: stretch;\n    justify-self: stretch;\n    position: relative`;
+  const secLayout = (ref) => `    width: auto;\n    height: auto;\n    min-width: 0px;\n    min-height: 0px;\n    grid-row: ${idx + ctx.row0} / ${idx + ctx.row0 + 1};\n    grid-column: 1 / 2;\n    align-self: stretch;\n    justify-self: stretch;\n    position: relative`;
   ctx.L(sid, secLayout(D));
   ctx.ML(sid, secLayout(M));
   bgLayout(ctx, bg);
@@ -488,7 +495,7 @@ function section(ctx, spec, idx) {
     });
     placeColumn(ctx, rendered);
     ctx.L(ic, `    width: 100%;\n    min-height: --spx(${spec.minH || 0});\n${icWrap(`display: grid;\ngrid-template-columns: minmax(0px, 1fr);\ngrid-template-rows: ${rowsBands(rendered.length)};\npadding-top: --spx(${padT});\npadding-bottom: --spx(${padB});\npadding-left: --spx(${padX});\npadding-right: --spx(${padX});\n--content-max-width: var(--contentMaxWidth, 99999999999px)`)}`);
-    ctx.ML(ic, `    width: 100%;\n    min-height: ${spec.mminHcss || (spec.mminH || (spec.bgImage ? 520 : 0)) + 'px'};\n${icWrap(`display: grid;\ngrid-template-columns: minmax(0px, 1fr);\ngrid-template-rows: ${rowsBands(rendered.length)};\npadding-top: ${mpadT}px;\npadding-bottom: ${mpadB}px;\npadding-left: 20px;\npadding-right: 20px;\n--content-max-width: var(--contentMaxWidth, 99999999999px)`)}`);
+    ctx.ML(ic, `    width: 100%;\n    min-height: ${spec.mminHcss || (spec.mminH || (spec.bgImage ? 520 : 0)) + 'px'};\n${icWrap(`display: grid;\ngrid-template-columns: minmax(0px, 1fr);\ngrid-template-rows: ${rowsBands(rendered.length)};\npadding-top: ${mpadT}px;\npadding-bottom: ${mpadB}px;\npadding-left: ${spec.mpadX ?? 20}px;\npadding-right: ${spec.mpadX ?? 20}px;\n--content-max-width: var(--contentMaxWidth, 99999999999px)`)}`);
     inner = rendered.map((x) => x.jsx).join('\n');
   }
   return `<Section id="${sid}" className="${sid}">\n<InternalContainer className="${ic}" backgroundLayer={[${bgJsx}]}>\n${inner}\n</InternalContainer>\n</Section>`;
@@ -506,6 +513,7 @@ const IMPORTS = {
   media: "import { media } from '@wix/sdk'",
   Form: "import { Form } from '@origami-wrappers/FormsFormApp/form'",
   HTMLComponent: "import { HTMLComponent } from '@origami-wrappers/wixEditorElements/htmlcomponent'",
+  XlSite: "import XlSite from '@site/site-code/XlSite'",
 };
 
 function pageData(id, title, seo) {
@@ -534,13 +542,14 @@ function pageData(id, title, seo) {
 
 function buildPage(p) {
   const ctx = new Ctx(p.prefix);
+  if (p.bare) ctx.row0 = 1;
   const secs = p.sections.map((s, i) => section(ctx, s, i));
   const n = p.sections.length;
   const header = 'comp-mb7ogqrp';
   const footer = 'comp-kbgakxmn';
   const pageBg = p.id + 'pbg';
   ctx.imports.add('Background');
-  const imports = ["import Footer_kbgakgyt from '../../global/components/Footer_kbgakgyt'", "import Header_mb7ogqqn from '../../global/components/Header_mb7ogqqn'", "import { Page } from '@wix/origami-system-components/Page'"]
+  const imports = (p.bare ? [] : ["import Footer_kbgakgyt from '../../global/components/Footer_kbgakgyt'", "import Header_mb7ogqqn from '../../global/components/Header_mb7ogqqn'"]).concat(["import { Page } from '@wix/origami-system-components/Page'"])
     .concat([...ctx.imports].map((k) => IMPORTS[k]));
   const structure = `${imports.join('\n')}
 
@@ -549,15 +558,15 @@ export const Structure = () => (
         id="${p.id}"
         className="${p.id}"
         data={${pageData(p.id, p.title, p.seo || {})}}
-        header={<Header_mb7ogqqn id="${header}" className="${header}" />}
+${p.bare ? '' : `        header={<Header_mb7ogqqn id="${header}" className="${header}" />}
         footer={<Footer_kbgakgyt id="${footer}" className="${footer}" />}
-        backgroundLayer={[<Background id="${pageBg}" className="${pageBg}" />]}
+`}        backgroundLayer={[<Background id="${pageBg}" className="${pageBg}" />]}
     >
 ${secs.join('\n')}
     </Page>
 )
 `;
-  const rows = Array(n + 2).fill('auto').join(' ');
+  const rows = Array(n + (p.bare ? 0 : 2)).fill('auto').join(' ');
   const pageRules = `.${p.id} {
     --spx-ref-width: 1265;
     --spx-resolver-type: scale;
@@ -569,7 +578,7 @@ ${secs.join('\n')}
     overflow-y: clip;
     --spx-stopper-max: var(--scaling_stopper_max, 9999px)
 }
-.${header} {
+${p.bare ? '' : `.${header} {
     height: auto;
     min-width: 0px;
     min-height: --spx(0);
@@ -607,7 +616,7 @@ ${secs.join('\n')}
     padding-left: --spx(0);
     padding-right: --spx(0)
 }
-.${pageBg} {
+`}.${pageBg} {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     width: auto;
