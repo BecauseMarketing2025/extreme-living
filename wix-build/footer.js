@@ -29,7 +29,7 @@ export const Structure = ({ id, className }) => (
                     className="comp-mu1b192l"
                     richText={{
                         id: 'dataItem-mu1b192z',
-                        html: '<p>&copy; 2026 Xtreme Living. Figures shown are illustrations and projections from program materials, not guarantees of returns. Actual financing, rent, credits and program terms depend on each transaction.</p>',
+                        html: '<p>&copy; 2026 Xtreme Living. Information on this site is illustrative and is not an offer to sell securities, investment, tax or legal advice. Figures are examples, not guarantees. Program terms, incentives and eligibility are subject to change and depend on each transaction.</p>',
                     }}
                 />
             </InternalContainer>
