@@ -102,13 +102,21 @@ function bandItem(ctx, cls, row, o) {
 // (a looping Wix time effect started when the box enters view). On desktop the entry is disabled.
 const ROT_S = 4;
 const MOBILE_Q = '(max-width: 1023px)';
+// Phones only (media condition). Each item fades in, holds and fades out (one FadeIn played forward then
+// back, eased so it holds), then hands over to the next with an animationEnd chain; the last hands back to the box,
+// whose short no-fill effect restarts the loop. Each item has a single effect, so its rest state stays hidden.
 function rotLoop(ctx, boxKey, keys) {
-  const n = keys.length, T = ROT_S * 1000, f = 1 / n, r = (x) => +x.toFixed(4);
-  const kf = [{ offset: 0, opacity: 0 }, { offset: r(f * 0.12), opacity: 1 }, { offset: r(f * 0.88), opacity: 1 }, { offset: r(f), opacity: 0 }, { offset: 1, opacity: 0 }];
   ctx.conditions.mobile = { type: 'media', predicate: MOBILE_Q };
-  ctx.interactions.push({ trigger: 'viewEnter', key: boxKey, selector: '.' + boxKey, params: { threshold: 0.01 }, conditions: ['mobile'],
-    effects: keys.map((k, i) => ({ key: k, selector: '.' + k, effectId: `effects-${k}-rot`, conditions: ['mobile'], duration: n * T, delay: i * T, iterations: 1000, fill: 'both', easing: 'linear',
-      keyframeEffect: { name: `xl-rot-${k}`, keyframes: kf } })) });
+  const C = ['mobile'];
+  const S = `effects-${boxKey}-rotstart`;
+  const E = (k) => `effects-${k}-rot`;
+  const start = () => ({ key: boxKey, selector: '.' + boxKey, effectId: S, conditions: C, namedEffect: { type: 'FadeIn' }, duration: 300, fill: 'none' });
+  const item = (k) => ({ key: k, selector: '.' + k, effectId: E(k), conditions: C, namedEffect: { type: 'FadeIn' }, duration: ROT_S * 500, iterations: 2, alternate: true, easing: 'expoOut', fill: 'both' });
+  ctx.interactions.push({ trigger: 'viewEnter', key: boxKey, selector: '.' + boxKey, params: { threshold: 0.01 }, conditions: C, effects: [start()] });
+  ctx.interactions.push({ trigger: 'animationEnd', key: boxKey, selector: '.' + boxKey, params: { effectId: S }, conditions: C, effects: [item(keys[0])] });
+  keys.forEach((k, i) => {
+    ctx.interactions.push({ trigger: 'animationEnd', key: k, selector: '.' + k, params: { effectId: E(k) }, conditions: C, effects: [i < keys.length - 1 ? item(keys[i + 1]) : start()] });
+  });
 }
 
 // ---- block renderers: return { jsx, mb, mmb } and register CSS; placement done by caller via place(row,last)
