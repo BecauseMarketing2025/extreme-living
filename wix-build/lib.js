@@ -116,6 +116,20 @@ function rotStarter(ctx, key) {
   ctx.ML(key + 'ic', `    min-width: --spx(0);\n${icWrap('display: grid;\ngrid-template-columns: minmax(0px, 1fr);\ngrid-template-rows: auto;\npadding-top: 0px;\npadding-bottom: 0px;\npadding-left: 0px;\npadding-right: 0px')}`);
   return `<BoxContainer id="${key}" className="${key}" children={<InternalContainer className="${key}ic" />} />`;
 }
+// Wrap a rotating item: the wrapper fades in, the item itself fades out (two elements, so the two effects never
+// fight over one element's opacity). The wrapper takes the item's placement; the item fills it.
+function rotWrap(ctx, key, jsx, placeD, placeM) {
+  const w = key + 'w';
+  ctx.L(w, placeD);
+  ctx.ML(w, placeM);
+  const fill = `    width: 100%;\n    height: auto;\n    min-width: 0px;\n    grid-row: 1 / 2;\n    grid-column: 1 / 2;\n    align-self: stretch;\n    justify-self: stretch;\n    position: relative`;
+  ctx.L(key, fill);
+  ctx.ML(key, fill);
+  const g = `    min-width: --spx(0);\n${icWrap('display: grid;\ngrid-template-columns: minmax(0px, 1fr);\ngrid-template-rows: auto;\npadding-top: 0px;\npadding-bottom: 0px;\npadding-left: 0px;\npadding-right: 0px')}`;
+  ctx.L(w + 'ic', g);
+  ctx.ML(w + 'ic', g);
+  return `<BoxContainer id="${w}" className="${w}" children={<InternalContainer className="${w}ic">\n${jsx}\n</InternalContainer>} />`;
+}
 function rotLoop(ctx, boxKey, keys) {
   ctx.conditions['variants-mqxfr2bo1'] = { type: 'media', predicate: MOBILE_Q };
   const C = ['variants-mqxfr2bo1']; // condition key must be the site's breakpoint variant id
@@ -123,11 +137,15 @@ function rotLoop(ctx, boxKey, keys) {
   const S = `effects-${st}-rotstart`;
   const E = (k) => `effects-${k}-rot`;
   const start = () => ({ key: st, selector: '.' + st, effectId: S, conditions: C, namedEffect: { type: 'FadeIn' }, duration: 300, fill: 'none' });
-  const item = (k) => ({ key: k, selector: '.' + k, effectId: E(k), conditions: C, namedEffect: { type: 'FadeIn' }, duration: ROT_S * 500, iterations: 2, alternate: true, easing: 'expoOut', fill: 'both' });
+  const IN = 600, HOLD = ROT_S * 1000 - 2 * IN;
+  const item = (k) => [
+    { key: k + 'w', selector: '.' + k + 'w', effectId: `effects-${k}w-rotin`, conditions: C, namedEffect: { type: 'FadeIn' }, duration: IN, fill: 'backwards' },
+    { key: k, selector: '.' + k, effectId: E(k), conditions: C, namedEffect: { type: 'FadeIn' }, reversed: true, delay: IN + HOLD, duration: IN, fill: 'forwards' },
+  ];
   ctx.interactions.push({ trigger: 'viewEnter', key: boxKey, selector: '.' + boxKey, params: { threshold: 0.01 }, conditions: C, effects: [start()] });
-  ctx.interactions.push({ trigger: 'animationEnd', key: st, selector: '.' + st, params: { effectId: S }, conditions: C, effects: [item(keys[0])] });
+  ctx.interactions.push({ trigger: 'animationEnd', key: st, selector: '.' + st, params: { effectId: S }, conditions: C, effects: item(keys[0]) });
   keys.forEach((k, i) => {
-    ctx.interactions.push({ trigger: 'animationEnd', key: k, selector: '.' + k, params: { effectId: E(k) }, conditions: C, effects: [i < keys.length - 1 ? item(keys[i + 1]) : start()] });
+    ctx.interactions.push({ trigger: 'animationEnd', key: k, selector: '.' + k, params: { effectId: E(k) }, conditions: C, effects: i < keys.length - 1 ? item(keys[i + 1]) : [start()] });
   });
 }
 
@@ -341,9 +359,7 @@ function renderRotator(ctx, htmls, tone, row) {
   const items = htmls.map((h, i) => {
     const r = renderBlock(ctx, { t: 'p', html: h }, tone);
     const rule = (row, mb) => `    width: 100%;\n    height: auto;\n    min-width: 0px;\n    grid-row: ${row} / ${row + 1};\n    grid-column: 1 / 2;\n    align-self: start;\n    justify-self: stretch;\n    margin-bottom: ${mb};\n    position: relative`;
-    ctx.L(r.cls, rule(i + 1, i === htmls.length - 1 ? '--spx(0)' : '--spx(8)'));
-    ctx.ML(r.cls, rule(1, '0px'));
-    r.jsx = r.jsx.replace('<WRichText className=', `<WRichText id="${r.cls}" className=`);
+    r.jsx = rotWrap(ctx, r.cls, r.jsx.replace('<WRichText className=', `<WRichText id="${r.cls}" className=`), rule(i + 1, i === htmls.length - 1 ? '--spx(0)' : '--spx(8)'), rule(1, '0px'));
     return r;
   });
   const place = `    width: 100%;\n    height: auto;\n    min-width: 0px;\n    grid-row: ${row} / ${row + 1};\n    grid-column: 1 / 2;\n    align-self: start;\n    justify-self: stretch;\n    position: relative`;
@@ -369,6 +385,7 @@ function renderCards(ctx, b, tone) {
   const cardTone = b.cardTone || (TONES[tone].dark ? 'dark' : 'paper');
   const gap = b.gap ?? 24;
   const pad = b.pad ?? 36;
+  const rotKeys = [];
   const out = items.map((it, i) => {
     const r = Math.floor(i / n) + 1;
     const c = (i % n) + 1;
@@ -396,16 +413,20 @@ function renderCards(ctx, b, tone) {
     ctx.ML(cic, `    min-width: --spx(0);\n${icWrap(`display: grid;\ngrid-template-columns: minmax(0px, 1fr);\ngrid-template-rows: ${rowsBands(rendered.length)};\npadding-top: ${imgFlush ? 0 : 24}px;\npadding-bottom: 24px;\npadding-left: ${imgFlush ? 0 : 22}px;\npadding-right: ${imgFlush ? 0 : 22}px`)}`);
     bgLayout(ctx, cbg);
     bgPaint(ctx, cbg, imgFlush && b.flush ? 'transparent' : cardColor);
-    ctx.L(cb, `    width: 100%;\n    height: auto;\n    min-width: 0px;\n    grid-row: ${r} / ${r + 1};\n    grid-column: ${c} / ${c + 1};\n    align-self: stretch;\n    justify-self: stretch;\n    position: relative`);
+    const placeD = `    width: 100%;\n    height: auto;\n    min-width: 0px;\n    grid-row: ${r} / ${r + 1};\n    grid-column: ${c} / ${c + 1};\n    align-self: stretch;\n    justify-self: stretch;\n    position: relative`;
+    const cardJsx = `<BoxContainer ${b.mrotate ? `id="${cb}" ` : ''}className="${cb}" children={<InternalContainer className="${cic}" backgroundLayer={[<Background className="${cbg}" />]}>\n${rendered.map((x) => x.jsx).join('\n')}\n</InternalContainer>} />`;
     if (b.mrotate) {
-      ctx.ML(cb, `    width: 100%;\n    height: auto;\n    min-width: 0px;\n    grid-row: 1 / 2;\n    grid-column: 1 / 2;\n    align-self: stretch;\n    justify-self: stretch;\n    position: relative`);
-    } else ctx.ML(cb, `    width: 100%;\n    height: auto;\n    min-width: 0px;\n    grid-row: ${Math.floor(i / (b.mcols || 1)) + 1} / ${Math.floor(i / (b.mcols || 1)) + 2};\n    grid-column: ${(i % (b.mcols || 1)) + 1} / ${(i % (b.mcols || 1)) + 2};\n    align-self: stretch;\n    justify-self: stretch;\n    position: relative`);
-    return `<BoxContainer ${b.mrotate ? `id="${cb}" ` : ''}className="${cb}" children={<InternalContainer className="${cic}" backgroundLayer={[<Background className="${cbg}" />]}>\n${rendered.map((x) => x.jsx).join('\n')}\n</InternalContainer>} />`;
+      rotKeys.push(cb);
+      return rotWrap(ctx, cb, cardJsx, placeD, `    width: 100%;\n    height: auto;\n    min-width: 0px;\n    grid-row: 1 / 2;\n    grid-column: 1 / 2;\n    align-self: stretch;\n    justify-self: stretch;\n    position: relative`);
+    }
+    ctx.L(cb, placeD);
+    ctx.ML(cb, `    width: 100%;\n    height: auto;\n    min-width: 0px;\n    grid-row: ${Math.floor(i / (b.mcols || 1)) + 1} / ${Math.floor(i / (b.mcols || 1)) + 2};\n    grid-column: ${(i % (b.mcols || 1)) + 1} / ${(i % (b.mcols || 1)) + 2};\n    align-self: stretch;\n    justify-self: stretch;\n    position: relative`);
+    return cardJsx;
   });
   const mcols = b.mrotate ? 1 : b.mcols || 1;
   ctx.L(ic, `    min-width: --spx(0);\n${icWrap(`display: grid;\ngrid-template-columns: ${cols(n)};\ngrid-template-rows: ${Array(rowsN).fill('auto').join(' ')};\nrow-gap: --spx(${gap});\ncolumn-gap: --spx(${gap});\npadding-top: --spx(0);\npadding-bottom: --spx(0);\npadding-left: --spx(0);\npadding-right: --spx(0)`)}`);
   ctx.ML(ic, `    min-width: --spx(0);\n${icWrap(`display: grid;\ngrid-template-columns: ${cols(mcols)};\ngrid-template-rows: ${b.mrotate ? 'auto' : Array(Math.ceil(items.length / mcols)).fill('auto').join(' ')};\nrow-gap: 14px;\ncolumn-gap: 14px;\npadding-top: 0px;\npadding-bottom: 0px;\npadding-left: 0px;\npadding-right: 0px`)}`);
-  if (b.mrotate) { rotLoop(ctx, box, out.map((x) => x.match(/id="([^"]+)"/)[1])); out.push(rotStarter(ctx, box + 'st')); }
+  if (b.mrotate) { rotLoop(ctx, box, rotKeys); out.push(rotStarter(ctx, box + 'st')); }
   return { cls: box, jsx: `<BoxContainer ${b.mrotate ? `id="${box}" ` : ''}className="${box}" children={<InternalContainer className="${ic}">\n${out.join('\n')}\n</InternalContainer>} />`, mb: b.mb ?? 0, mmb: b.mmb ?? 0 };
 }
 
