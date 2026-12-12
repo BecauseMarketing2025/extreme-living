@@ -106,8 +106,8 @@ const MOBILE_Q = '(max-width: 1023px)';
 // back, eased so it holds), then hands over to the next with an animationEnd chain; the last hands back to the box,
 // whose short no-fill effect restarts the loop. Each item has a single effect, so its rest state stays hidden.
 function rotLoop(ctx, boxKey, keys) {
-  ctx.conditions.mobile = { type: 'media', predicate: MOBILE_Q };
-  const C = ['mobile'];
+  ctx.conditions.tablet = { type: 'media', predicate: MOBILE_Q };
+  const C = ['tablet'];
   const S = `effects-${boxKey}-rotstart`;
   const E = (k) => `effects-${k}-rot`;
   const start = () => ({ key: boxKey, selector: '.' + boxKey, effectId: S, conditions: C, namedEffect: { type: 'FadeIn' }, duration: 300, fill: 'none' });
