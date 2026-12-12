@@ -511,7 +511,7 @@ pages.push({
           { t: 'lead', x: 'No credit check to start. Tell us who you are and what you are interested in, and a program advisor will follow up with your options.' },
           { t: 'note', x: 'Investors, realtors, land owners, tenants and service providers can all use this form. We only use your details to respond to you.' },
         ],
-        [ { t: 'p', x: 'FORM_PLACEHOLDER' } ],
+        [ { t: 'form' } ],
       ] },
   ],
 });

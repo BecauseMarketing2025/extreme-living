@@ -112,7 +112,7 @@ const layout = `.comp-kbgakgyt {
     grid-column: 1 / -1;
     position: relative
 }
-${item('ftlogo', 1, 28, 0, '--spx(150)')}
+${item('ftlogo', 1, 28, 0, '--spx(150)').replace('height: auto', 'height: --spx(83)')}
 ${item('fttag', 2, 24, 0, '50%')}
 ${item('ftlinks', 3, 40, 0, '100%')}
 ${item('comp-mu1b192l', 4, 0, 0, '70%')}
@@ -155,7 +155,7 @@ ${item('comp-mu1b192l', 4, 0, 0, '70%')}
         grid-column: 1 / -1;
         position: relative
     }
-${mitem('ftlogo', 1, 22, '120px')}
+${mitem('ftlogo', 1, 22, '120px').replace('height: auto', 'height: 66px')}
 ${mitem('fttag', 2, 18, '100%')}
 ${mitem('ftlinks', 3, 28, '100%')}
 ${mitem('comp-mu1b192l', 4, 0, '100%')}

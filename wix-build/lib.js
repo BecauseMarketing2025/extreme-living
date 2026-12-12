@@ -116,6 +116,7 @@ function renderBlock(ctx, b, tone, opts = {}) {
   if (b.t === 'cards') return renderCards(ctx, b, tone);
   if (b.t === 'image') return renderImage(ctx, b);
   if (b.t === 'video') return renderVideo(ctx, b);
+  if (b.t === 'form') return renderForm(ctx, b);
   throw new Error('unknown block ' + b.t);
 }
 
@@ -177,6 +178,12 @@ function renderVideo(ctx, b) {
     mh: b.mh || 210,
     image: true,
   };
+}
+
+function renderForm(ctx, b) {
+  ctx.imports.add('Form');
+  const cls = ctx.id('form');
+  return { cls, jsx: `<Form className="${cls}" />`, mb: 0, mmb: 0 };
 }
 
 // Cards: a grid of boxes, each a column of text blocks.
@@ -302,7 +309,7 @@ function section(ctx, spec, idx) {
     });
     placeColumn(ctx, rendered);
     ctx.L(ic, `    width: 100%;\n    min-height: --spx(${spec.minH || 0});\n${icWrap(`display: grid;\ngrid-template-columns: minmax(0px, 1fr);\ngrid-template-rows: ${rowsBands(rendered.length)};\npadding-top: --spx(${padT});\npadding-bottom: --spx(${padB});\npadding-left: --spx(${padX});\npadding-right: --spx(${padX});\n--content-max-width: var(--contentMaxWidth, 99999999999px)`)}`);
-    ctx.ML(ic, `    width: 100%;\n    min-height: ${spec.mminH || 0}px;\n${icWrap(`display: grid;\ngrid-template-columns: minmax(0px, 1fr);\ngrid-template-rows: ${rowsBands(rendered.length)};\npadding-top: ${mpadT}px;\npadding-bottom: ${mpadB}px;\npadding-left: 20px;\npadding-right: 20px;\n--content-max-width: var(--contentMaxWidth, 99999999999px)`)}`);
+    ctx.ML(ic, `    width: 100%;\n    min-height: ${spec.mminH || (spec.bgImage ? 520 : 0)}px;\n${icWrap(`display: grid;\ngrid-template-columns: minmax(0px, 1fr);\ngrid-template-rows: ${rowsBands(rendered.length)};\npadding-top: ${mpadT}px;\npadding-bottom: ${mpadB}px;\npadding-left: 20px;\npadding-right: 20px;\n--content-max-width: var(--contentMaxWidth, 99999999999px)`)}`);
     inner = rendered.map((x) => x.jsx).join('\n');
   }
   return `<Section id="${sid}" className="${sid}">\n<InternalContainer className="${ic}" backgroundLayer={[${bgJsx}]}>\n${inner}\n</InternalContainer>\n</Section>`;
@@ -318,6 +325,7 @@ const IMPORTS = {
   Image: "import { Image } from '@origami-wrappers/wixEditorElements/image'",
   VideoUpload: "import { VideoUpload } from '@origami-wrappers/wixEditorElements/videoupload'",
   media: "import { media } from '@wix/sdk'",
+  Form: "import { Form } from '@origami-wrappers/FormsPlatform/form'",
 };
 
 function pageData(id, title, seo) {
