@@ -117,6 +117,7 @@ function renderBlock(ctx, b, tone, opts = {}) {
   if (b.t === 'image') return renderImage(ctx, b);
   if (b.t === 'video') return renderVideo(ctx, b);
   if (b.t === 'form') return renderForm(ctx, b);
+  if (b.t === 'embed') return renderEmbed(ctx, b);
   throw new Error('unknown block ' + b.t);
 }
 
@@ -183,7 +184,19 @@ function renderVideo(ctx, b) {
 function renderForm(ctx, b) {
   ctx.imports.add('Form');
   const cls = ctx.id('form');
-  return { cls, jsx: `<Form className="${cls}" />`, mb: 0, mmb: 0 };
+  const fid = b.formId ? ` formId={${jstr(b.formId)}}` : '';
+  return { cls, jsx: `<Form className="${cls}"${fid} />`, mb: 0, mmb: 0 };
+}
+
+// An HTML embed (iframe) of a hosted page, sized like an image band.
+function renderEmbed(ctx, b) {
+  ctx.imports.add('HTMLComponent');
+  const cls = ctx.id('emb');
+  return {
+    cls,
+    jsx: `<HTMLComponent className="${cls}" sourceType="external" url={${jstr(b.url)}} scrolling="no" a11y={{ ariaLabel: ${jstr(b.label || '')} }} />`,
+    mb: b.mb ?? 0, mmb: b.mmb ?? 0, h: b.h || 600, mh: b.mh || 600, image: true,
+  };
 }
 
 // Cards: a grid of boxes, each a column of text blocks.
@@ -228,12 +241,12 @@ function renderCards(ctx, b, tone) {
     bgLayout(ctx, cbg);
     bgPaint(ctx, cbg, imgFlush && b.flush ? 'transparent' : cardColor);
     ctx.L(cb, `    width: 100%;\n    height: auto;\n    min-width: 0px;\n    grid-row: ${r} / ${r + 1};\n    grid-column: ${c} / ${c + 1};\n    align-self: stretch;\n    justify-self: stretch;\n    position: relative`);
-    ctx.ML(cb, `    width: 100%;\n    height: auto;\n    min-width: 0px;\n    grid-row: ${i + 1} / ${i + 2};\n    grid-column: 1 / 2;\n    align-self: stretch;\n    justify-self: stretch;\n    position: relative`);
+    ctx.ML(cb, `    width: 100%;\n    height: auto;\n    min-width: 0px;\n    grid-row: ${Math.floor(i / (b.mcols || 1)) + 1} / ${Math.floor(i / (b.mcols || 1)) + 2};\n    grid-column: ${(i % (b.mcols || 1)) + 1} / ${(i % (b.mcols || 1)) + 2};\n    align-self: stretch;\n    justify-self: stretch;\n    position: relative`);
     return `<BoxContainer className="${cb}" children={<InternalContainer className="${cic}" backgroundLayer={[<Background className="${cbg}" />]}>\n${rendered.map((x) => x.jsx).join('\n')}\n</InternalContainer>} />`;
   });
   const mcols = b.mcols || 1;
   ctx.L(ic, `    min-width: --spx(0);\n${icWrap(`display: grid;\ngrid-template-columns: ${cols(n)};\ngrid-template-rows: ${Array(rowsN).fill('auto').join(' ')};\nrow-gap: --spx(${gap});\ncolumn-gap: --spx(${gap});\npadding-top: --spx(0);\npadding-bottom: --spx(0);\npadding-left: --spx(0);\npadding-right: --spx(0)`)}`);
-  ctx.ML(ic, `    min-width: --spx(0);\n${icWrap(`display: grid;\ngrid-template-columns: ${cols(mcols)};\ngrid-template-rows: ${Array(items.length).fill('auto').join(' ')};\nrow-gap: 14px;\ncolumn-gap: 14px;\npadding-top: 0px;\npadding-bottom: 0px;\npadding-left: 0px;\npadding-right: 0px`)}`);
+  ctx.ML(ic, `    min-width: --spx(0);\n${icWrap(`display: grid;\ngrid-template-columns: ${cols(mcols)};\ngrid-template-rows: ${Array(Math.ceil(items.length / mcols)).fill('auto').join(' ')};\nrow-gap: 14px;\ncolumn-gap: 14px;\npadding-top: 0px;\npadding-bottom: 0px;\npadding-left: 0px;\npadding-right: 0px`)}`);
   return { cls: box, jsx: `<BoxContainer className="${box}" children={<InternalContainer className="${ic}">\n${out.join('\n')}\n</InternalContainer>} />`, mb: b.mb ?? 0, mmb: b.mmb ?? 0 };
 }
 
@@ -325,7 +338,8 @@ const IMPORTS = {
   Image: "import { Image } from '@origami-wrappers/wixEditorElements/image'",
   VideoUpload: "import { VideoUpload } from '@origami-wrappers/wixEditorElements/videoupload'",
   media: "import { media } from '@wix/sdk'",
-  Form: "import { Form } from '@origami-wrappers/FormsPlatform/form'",
+  Form: "import { Form } from '@origami-wrappers/FormsFormApp/form'",
+  HTMLComponent: "import { HTMLComponent } from '@origami-wrappers/wixEditorElements/htmlcomponent'",
 };
 
 function pageData(id, title, seo) {

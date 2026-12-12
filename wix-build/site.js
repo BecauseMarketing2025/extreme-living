@@ -1,5 +1,6 @@
 'use strict';
 // Page content for the Xtreme Living Studio Two site, taken from the approved prototype.
+const EXPLAINER = 'https://headless-xpimtxyomkx-becausemarketing-1410.wix-site-host.com';
 const APPLY = '/apply';
 
 const pages = [];
@@ -49,13 +50,8 @@ pages.push({
       blocks: [
         { t: 'eyebrow', x: 'How it works' },
         { t: 'h2', x: 'From raw land to rent, in five steps', w: '70%', mb: 40 },
-        { t: 'video', video: 'how-it-works', poster: 'how-it-works-poster.jpg', h: 610, mh: 210, mb: 48, mmb: 32 },
-        { t: 'cards', cols: 5, mcols: 1, pad: 24, gap: 16, items: [
-          { k: 'Step 1', title: 'Land partners', text: 'We partner with land owners on development-ready parcels, starting with 160 homes in Houston.' },
-          { k: 'Step 2', title: 'Built by Beyond Brix', text: 'Homes are made in the Austin factory and assembled on site in 21 to 30 days.' },
-          { k: 'Step 3', title: 'Solar installed', text: 'Each home gets a green energy system, which qualifies your package for subsidies.' },
-          { k: 'Step 4', title: 'You buy, subsidies applied', text: 'Your equity, closing costs and a cash incentive are covered by the subsidy package.' },
-          { k: 'Step 5', title: 'Tenants placed', text: 'Xtreme Leasing finds your tenants and manages the home from day one.' }] },
+        { t: 'embed', url: EXPLAINER, label: 'Interactive drawing of the five steps, from land to tenants', h: 640, mh: 1150, mb: 56, mmb: 32 },
+        { t: 'video', video: 'how-it-works', poster: 'how-it-works-poster.jpg', h: 610, mh: 210 },
       ] },
     { tone: 'dark', anchor: 'Portfolio',
       blocks: [
@@ -103,7 +99,7 @@ pages.push({
         { t: 'eyebrow', x: 'Already moving' },
         { t: 'h2', x: 'The 30-day beta test beat its target five times over', w: '70%' },
         { t: 'lead', x: 'Realtors offered the program to their clients for 30 days. Because every buyer commits to three homes a year for five years, a baseline of 100 sales became 500 committed homes.', w: '64%' },
-        { t: 'cards', cols: 4, mcols: 2, pad: 28, gap: 16, card: '#F3F4F6', mb: 40, items: [
+        { t: 'cards', cols: 2, mcols: 2, pad: 28, gap: 16, card: '#F3F4F6', mb: 40, items: [
           { stat: '34', text: 'Investors credit-approved and signed in the beta' }, { stat: '500', text: 'Homes committed' },
           { stat: '160', text: 'Homes underway in Houston' }, { stat: 'July', text: 'First 10 homes complete' }] },
         { t: 'video', video: 'film-site', poster: 'film-site.jpg', h: 560, mh: 210 },
@@ -498,7 +494,7 @@ pages.push({
           { t: 'lead', x: 'No credit check to start. Tell us who you are and what you are interested in, and a program advisor will follow up with your options.' },
           { t: 'note', x: 'Investors, realtors, land owners, tenants and service providers can all use this form. We only use your details to respond to you.' },
         ],
-        [ { t: 'form' } ],
+        [ { t: 'form', formId: '62c24c1e-21cb-4b19-8c1c-de23ec8fcccd' } ],
       ] },
   ],
 });
