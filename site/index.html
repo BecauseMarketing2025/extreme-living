@@ -1130,6 +1130,10 @@ header.mega .btn{background:var(--ink);color:var(--paper);border-color:var(--ink
 
 /* embed: sit below the host page banner (Wix free plan); --xlb is set by the embed */
 header#hdr{top:var(--xlb,0px)}
+.big .q8{display:block;font:600 11px/1 Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
+.q8l{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--nline)}
+.q8l li{padding:14px 0 14px 22px;border-bottom:1px solid var(--nline);position:relative;font-size:15px;line-height:1.5}
+.q8l li::before{content:"";position:absolute;left:0;top:22px;width:8px;height:8px;border-radius:50%;background:#8fb0d8}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1181,7 +1185,7 @@ if(RMq||(b&&b!=='home'&&['program','homes','realtors','tenants','providers','com
           <a href="#company"><b>Our vision</b><small>A repeatable investment platform</small></a>
           <a href="#company-team"><b>The joint venture</b><small>The people behind the program</small></a>
           <a href="#company-land"><b>Land partners</b><small>160 homes underway in Houston</small></a>
-          <a href="#company-growth"><b>Growth and outlook</b><small>Where the platform is headed</small></a>
+          <a href="#company-growth"><b>Growth</b><small>How the program scales</small></a>
         </div>
         <a class="mfeat" href="#company-land"><img src="img/bb-courtyard.jpg" alt=""><span><b>Partner your land</b><small>We bring homes, buyers and tenants</small></span></a>
       </div></div></div>
@@ -1214,7 +1218,7 @@ if(RMq||(b&&b!=='home'&&['program','homes','realtors','tenants','providers','com
     <p class="say" id="say">Most people never own one investment home. This program helps you own fifteen in five years, with the down payment covered and the tenants found for you.</p>
     <div class="three">
       <div class="rv"><svg viewBox="0 0 40 40"><path d="M5 34V18L20 6l15 12v16H5z"/><path d="M15 34V24h10v10"/></svg><h3>We build</h3><p class="mute">Luxury homes made by Beyond Brix, delivered in weeks and fitted with solar.</p></div>
-      <div class="rv"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="7"/><path d="M20 4v5M20 31v5M4 20h5M31 20h5M8.7 8.7l3.5 3.5M27.8 27.8l3.5 3.5M8.7 31.3l3.5-3.5M27.8 12.2l3.5-3.5"/></svg><h3>Subsidies fund your start</h3><p class="mute">The solar systems qualify each package for Ideal Green subsidies, applied to your equity and closing costs.</p></div>
+      <div class="rv"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="7"/><path d="M20 4v5M20 31v5M4 20h5M31 20h5M8.7 8.7l3.5 3.5M27.8 27.8l3.5 3.5M8.7 31.3l3.5-3.5M27.8 12.2l3.5-3.5"/></svg><h3>Subsidies fund your start</h3><p class="mute">The solar systems qualify each package for green energy subsidies, applied to your equity and closing costs.</p></div>
       <div class="rv"><svg viewBox="0 0 40 40"><path d="M14 22a6 6 0 1 1 0-.1"/><path d="M19 22h16v5M30 22v4"/></svg><h3>We fill them</h3><p class="mute">Xtreme Leasing finds tenants and manages every home for you.</p></div>
     </div>
   </div></div>
@@ -1245,33 +1249,33 @@ if(RMq||(b&&b!=='home'&&['program','homes','realtors','tenants','providers','com
   <div class="pfstats">
     <div class="rv" style="--d:.0s"><b>15</b><span>homes</span></div>
     <div class="rv" style="--d:.12s"><b>5</b><span>years</span></div>
-    <div class="rv" style="--d:.24s"><b class="chk" data-c="Planner uses $215k equity + $40k incentive a year ($1,275,000). GAP guide 5-year table uses $207k + $50k ($1,285,000). Shown as $1.2M+ until one set is confirmed.">$1.2M+</b><span>equity and cash</span></div>
-    <div class="rv" style="--d:.36s"><b>$15M</b><span>retirement potential</span></div>
+    <div class="rv" style="--d:.24s"><b>$200k+</b><span>equity package a year, approx.</span></div>
+    <div class="rv" style="--d:.36s"><b>12 mo</b><span>rent protection, up to</span></div>
   </div>
 
   <div class="pftitle"><span class="label">Before and after</span><p class="lede">Fifteen homes in five years, funded by green energy subsidies. Then take the cash, or grow a retirement fund.</p></div>
   <div class="pfchart" id="pfchart">
     <div class="pfside">
-      <dl class="pfv"><dt><i class="t"></i>Traditional</dt><dd id="pfT">$1,550,000</dd><dt><i class="g"></i>With green subsidies</dt><dd id="pfG">$3,150,000</dd></dl>
+      <dl class="pfv"><dt><i class="t"></i>Traditional</dt><dt><i class="g"></i>With green subsidies</dt></dl>
       <div class="seg" role="group" aria-label="Horizon"><button data-pf="0" aria-pressed="true">3 homes, 30 yrs</button><button data-pf="1" aria-pressed="false">15 homes, 35 yrs</button></div>
       <a class="btn pfbtn" href="#home-planner">Plan your five years</a>
     </div>
     <div class="pfplot"><svg id="pfsvg" viewBox="0 0 640 380" role="img" aria-label="Projected value over time, traditional vs with green subsidies, with four milestones"></svg>
     <div class="pfms" id="pfms"></div></div>
   </div>
-  <p class="fine pffine">Illustrative projection from the program's SDIRA model, attributed to American IRA. Not a guarantee of returns.</p>
+  <p class="fine pffine">Conceptual illustration of the long-term option, not to scale. Not a projection or a guarantee of returns. Self-directed IRAs are subject to IRS rules.</p>
 </div></div>
   <div class="ch" id="home-get" data-ch="What you get"><div class="wrap">
     <div class="g2" style="align-items:end"><div><span class="label">What you get</span><h2>Four things that change the math</h2></div><p class="lede">Each year you buy a three-townhome package. Here is what comes with it.</p></div>
     <div class="ben">
-      <div class="rv"><span class="big chk" data-c="Overview: $215,000 (20% equity). Other pages say $210,000 or $207,000 a year. Which one should the site use?">$215,000</span><h3>Equity package</h3><p>Your 20% down payment, covered by the subsidy.</p></div>
+      <div class="rv"><span class="big"><small class="q8">approx.</small>$200k+</span><h3>Equity package</h3><p>Approximately $200k+ toward your 20% down payment, covered by the subsidy.</p></div>
       <div class="rv"><span class="big">3%</span><h3>Closing costs</h3><p>A 3% contribution covers your closing costs.</p></div>
-      <div class="rv"><span class="big chk" data-c="Overview: $40,000. Investor Package sheet: $50,000 a year. Also says both 'within 45 days' and 'annually'.">$40,000</span><h3>Green cash incentive</h3><p>Paid to you once the solar systems are installed.</p></div>
-      <div class="rv"><span class="big chk" data-c="GAP Funding Guide (Dec 2026) and the brief: 100% rent-loss protection for the first 12 months. The older Overview deck said 60 days, up to two mortgage payments. Using 12 months; confirm.">12 months</span><h3>Rent-loss protection</h3><p>Your first 12 months of rent are fully protected while tenants are placed.</p></div>
+      <div class="rv"><span class="big"><small class="q8">up to</small>$40k</span><h3>Green cash incentive</h3><p>Paid to you once the solar systems are installed.</p></div>
+      <div class="rv"><span class="big"><small class="q8">up to</small>12 mo</span><h3>Rent-loss protection</h3><p>Rent is protected for up to your first 12 months while tenants are placed.</p></div>
     </div>
     <div class="acc2">
-      <details class="acc"><summary>Projected cash flow</summary><div class="body"><p>About $350 a month per home, based on 7.5% DSCR in-house financing.</p></div></details>
-      <details class="acc"><summary>The long-term option</summary><div class="body"><p>Apply the subsidy inside a self-directed IRA with a certified consultant from American IRA. The overview projects a $1.5 million asset growing to $3.2 million over 30 years.</p></div></details>
+      <details class="acc"><summary>Estimated cash flow</summary><div class="body"><p>About $350 a month per home, estimated, based on 7.5% DSCR in-house financing.</p></div></details>
+      <details class="acc"><summary>The long-term option</summary><div class="body"><p>Apply the subsidy inside a self-directed IRA with a certified IRA consultant. Over time it may combine rent, principal reduction and appreciation with potential tax-advantaged growth, subject to IRS rules.</p></div></details>
       <details class="acc"><summary>Your commitment</summary><div class="body"><p>Buy three townhomes a year for five consecutive years. This is what reserves the subsidy package for you as homes are completed.</p></div></details>
       <details class="acc"><summary>The home itself</summary><div class="body"><div class="specs"><div><b>1,500</b><span>Square feet</span></div><div><b>3</b><span>Bedrooms</span></div><div><b>3.5</b><span>Bathrooms</span></div><div><b>2-car</b><span>Garage</span></div><div><b>Solar</b><span>Installed</span></div></div></div></details>
     </div>
@@ -1285,12 +1289,11 @@ if(RMq||(b&&b!=='home'&&['program','homes','realtors','tenants','providers','com
         <div class="yrbtns" id="yrbtns" role="group" aria-label="Program year"></div></div>
       <div class="pout">
         <div class="seg" role="group" aria-label="Option"><button data-opt="s" aria-pressed="true">Short term</button><button data-opt="l" aria-pressed="false">Long term (IRA)</button></div>
-        <div id="optS"><span class="mute" id="pyl">After year 5</span><div class="total" id="ptotal">$1,275,000</div><span class="mute">in equity and cash incentives</span>
-          <dl><dt>Homes owned</dt><dd id="ph">15</dd><dt>Equity packages</dt><dd id="pe">$1,075,000</dd><dt>Green cash incentives</dt><dd id="pc">$200,000</dd></dl></div>
-        <div id="optL" hidden><span class="mute">Projected value inside a self-directed IRA</span>
-          <div class="seg" role="group" aria-label="Scenario" style="margin:18px 0 0"><button data-sc="0" aria-pressed="true">3 homes, 30 years</button><button data-sc="1" aria-pressed="false">15 homes, 35 years</button></div>
-          <div class="cmp" id="cmp"></div></div>
-        <p class="fine chk" data-c="Short-term figures use the Overview's $215k equity and $40k incentive per year. The Investor Package sheet uses $207k and $50k ($1,285,000 total). Pick one set.">Illustration based on Xtreme Living's program materials. Long-term figures are projections attributed to American IRA. Not a guarantee of returns.</p>
+        <div id="optS"><span class="mute" id="pyl">After year 5</span><div class="total" id="ptotal">$1,200,000+</div><span class="mute">in equity and cash incentives, approximately</span>
+          <dl><dt>Homes owned</dt><dd id="ph">15</dd><dt>Equity packages</dt><dd id="pe">$1,000,000+</dd><dt>Green cash incentives, up to</dt><dd id="pc">$200,000</dd></dl></div>
+        <div id="optL" hidden><span class="mute">Grow it inside a self-directed IRA</span>
+          <ul class="q8l"><li>Work with a certified self-directed IRA consultant</li><li>Rent, principal reduction and appreciation build inside the account</li><li>Potential tax-advantaged growth, subject to IRS rules</li></ul></div>
+        <p class="fine chk">Approximate figures for illustration, based on an equity package of about $200k+ and a cash incentive of up to $40k a year. Not a guarantee of returns.</p>
       </div>
     </div>
   </div></div>
@@ -1302,7 +1305,7 @@ if(RMq||(b&&b!=='home'&&['program','homes','realtors','tenants','providers','com
       <div class="qmeter"><i id="qm"></i></div><div class="qtop"><span class="mute" id="qct">Question 1 of 3</span><button type="button" class="qback" id="qback" hidden>&larr; Back</button></div>
       <div class="q"><p>Is your credit score 680 or higher?</p><span class="qctx">We check with a soft credit pull, so it won't affect your score. There's no income or asset verification.</span><div class="yn" data-q="0"><button>Yes</button><button>No</button><button>Not sure</button></div></div>
       <div class="q"><p>Are you a U.S. citizen, green card holder or on a work visa?</p><span class="qctx">All you'll need is a current government ID.</span><div class="yn" data-q="1"><button>Yes</button><button>No</button></div></div>
-      <div class="q"><p>With all of this included, could you add three homes a year for five years?</p><ul class="qinc"><li><b>20%</b>down payment covered by the equity package</li><li><b>3%</b>toward your closing costs</li><li><b>12 mo</b>of rent fully protected while tenants are placed</li><li><b class="chk" data-c="$40k (Overview) vs $50k (Investor Package, GAP guide 5-year table) vs $30k (GAP guide package page). Confirm.">$40k</b>green cash incentive on each package</li></ul><div class="yn" data-q="2"><button>Yes</button><button>No</button></div></div>
+      <div class="q"><p>With all of this included, could you add three homes a year for five years?</p><ul class="qinc"><li><b>20%</b>down payment covered by the equity package</li><li><b>3%</b>toward your closing costs</li><li><b>12 mo</b>of rent protected, up to, while tenants are placed</li><li><b>$40k</b>green cash incentive, up to, on each package</li></ul><div class="yn" data-q="2"><button>Yes</button><button>No</button></div></div>
       <div class="qres" id="qres" aria-live="polite"></div>
     </div>
   </div></div>
@@ -1320,7 +1323,7 @@ if(RMq||(b&&b!=='home'&&['program','homes','realtors','tenants','providers','com
       <div class="rv"><b>Sears Group</b><span>Real estate brokerage. Your agent.</span></div>
       <div class="rv"><b>Countryside Mortgage</b><span>In-house financing.</span></div>
       <div class="rv"><b>Beyond Brix</b><span>Builds the homes.</span></div>
-      <div class="rv"><b>Ideal Green</b><span>Applies the green subsidies.</span></div>
+      <div class="rv"><b>Green energy partner</b><span>Applies the green subsidies.</span></div>
       <div class="rv"><b>Xtreme Leasing</b><span>Finds tenants and manages.</span></div>
     </div>
     <a class="more" href="#company-team" style="margin-top:36px">Meet the people</a>
@@ -1333,15 +1336,15 @@ if(RMq||(b&&b!=='home'&&['program','homes','realtors','tenants','providers','com
       <details class="acc" data-t="money"><summary>What's the catch?</summary><div class="body"><ul class="catch"><li><b>Spots are limited.</b> Incentives for early adopters are high, and we can't guarantee the same incentives for people who join the program later.</li><li><b>You have to qualify.</b> You also complete the XL Training certification program. The course is online, and we've paid for it for our early adopters.</li><li><b>Every deal is different.</b> Outcomes depend on each deal's own merits: the home's finishes, the borrower's interest rate and terms, market conditions and subsidies. The structure is similar for everyone in the program.</li></ul></div></details>
       <details class="acc" data-t="money"><summary>Do I need money for the down payment?</summary><div class="body"><p>On qualifying packages, no. The subsidy's equity package covers your 20% down payment and a 3% contribution covers closing costs.</p></div></details>
       <details class="acc" data-t="qualify"><summary>Why three homes a year for five years?</summary><div class="body"><p>The recurring commitment is what qualifies buyers for the subsidy package and lets homes be built ahead for you.</p></div></details>
-      <details class="acc" data-t="after"><summary>What if a home isn't rented?</summary><div class="body"><p class="chk" data-c="GAP Funding Guide (Dec 2026) and the brief: 100% rent-loss protection for the first 12 months. The older Overview deck said 60 days, up to two mortgage payments. Using 12 months; confirm.">Your first 12 months are covered by 100% rent-loss protection while Xtreme Leasing places tenants and manages the home.</p></div></details>
-      <details class="acc" data-t="after"><summary>What happens after closing?</summary><div class="body"><p class="chk" data-c="GAP guide says both about 30 days and about 60 days for subsidy funding after installation. Confirm.">Solar is installed about a week after closing, weather permitting. The subsidy is funded about 60 days later, as cash or into your self-directed IRA. Xtreme Leasing begins renting the homes, and you get portal access to each home's profit-and-loss reporting.</p></div></details>
+      <details class="acc" data-t="after"><summary>What if a home isn't rented?</summary><div class="body"><p class="chk">Rent-loss protection covers up to your first 12 months while Xtreme Leasing places tenants and manages the home.</p></div></details>
+      <details class="acc" data-t="after"><summary>What happens after closing?</summary><div class="body"><p class="chk">Solar is installed about a week after closing, weather permitting. The subsidy is funded about 60 days later, as cash or into your self-directed IRA. Xtreme Leasing begins renting the homes, and you get portal access to each home's profit-and-loss reporting.</p></div></details>
       <details class="acc" data-t="homes"><summary>Who manages the homes?</summary><div class="body"><p>Xtreme Leasing and Management is the designated leasing company for program homes. It finds tenants and handles management.</p></div></details>
       <details class="acc" data-t="homes"><summary>Where are the homes?</summary><div class="body"><p>The first 160 homes are in Houston, Texas, at Dolly Wright and Little York.</p></div></details>
             <details class="acc" data-t="money"><summary>What cash flow can I expect?</summary><div class="body"><p>Projected cash flow is about $350 a month per home, with 7.5% DSCR in-house financing. Actual figures depend on each transaction.</p></div></details>
       <details class="acc" data-t="qualify"><summary>What credit score do I need?</summary><div class="body"><p>680 or higher, checked with a soft credit pull. Income is stated, with no income or asset verification.</p></div></details>
       <details class="acc" data-t="qualify"><summary>Who can apply?</summary><div class="body"><p>U.S. citizens, green card holders and work visa holders with a current government ID.</p></div></details>
       <details class="acc" data-t="homes"><summary>How fast are the homes built?</summary><div class="body"><p>Beyond Brix assembles each home in about 21 to 30 days in a 95% automated factory. The homes are permanent, IRC-coded and built to last 100 years.</p></div></details>
-      <details class="acc" data-t="ira"><summary>Can I hold the homes in my IRA?</summary><div class="body"><p>Yes, through the long-term option with a certified American IRA consultant, subject to IRS rules on self-directed IRAs.</p></div></details>
+      <details class="acc" data-t="ira"><summary>Can I hold the homes in my IRA?</summary><div class="body"><p>Yes, through the long-term option with a certified self-directed IRA consultant, subject to IRS rules on self-directed IRAs.</p></div></details>
     </div>
   </div></div>
 
@@ -1364,15 +1367,14 @@ if(RMq||(b&&b!=='home'&&['program','homes','realtors','tenants','providers','com
   <div class="ch" id="program-package"><div class="wrap">
     <span class="label">What's included</span><h2>Every part of the package</h2>
     <div class="scroll" style="margin-top:36px"><table class="stack"><thead><tr><th>Benefit</th><th>What it means</th><th class="r">Value</th></tr></thead><tbody>
-      <tr><td><b>Equity package</b></td><td>Covers your 20% down payment</td><td class="r chk" data-c="$215k (Overview, GAP guide package page) vs $207k a year (GAP guide 5-year table) vs $210k. Confirm one figure.">$215,000</td></tr>
+      <tr><td><b>Equity package</b></td><td>Covers your 20% down payment</td><td class="r">Approx. $200k+</td></tr>
       <tr><td><b>Closing contribution</b></td><td>Covers closing costs</td><td class="r">3%</td></tr>
-      <tr><td><b>Short-term green incentive</b></td><td>Cash paid to you once systems are installed</td><td class="r chk" data-c="$40k (Overview) vs $50k (Investor Package, GAP guide 5-year table) vs $30k (GAP guide package page). Confirm.">$40,000</td></tr>
-      <tr><td><b>Rent-loss protection</b></td><td>100% of rent covered for the first 12 months</td><td class="r chk" data-c="GAP Funding Guide (Dec 2026) and the brief: 100% rent-loss protection for the first 12 months. The older Overview deck said 60 days, up to two mortgage payments. Using 12 months; confirm.">12 months</td></tr>
-      <tr><td><b>Projected cash flow</b></td><td>Per home, 7.5% DSCR in-house financing</td><td class="r">$350/mo</td></tr>
-      <tr><td><b>Long-term green option</b></td><td>Subsidy applied in a self-directed IRA, 30 years</td><td class="r">$3.2M</td></tr>
+      <tr><td><b>Short-term green incentive</b></td><td>Cash paid to you once systems are installed</td><td class="r">Up to $40,000</td></tr>
+      <tr><td><b>Rent-loss protection</b></td><td>Rent covered while tenants are placed</td><td class="r">Up to 12 months</td></tr>
+      <tr><td><b>Projected cash flow</b></td><td>Per home, 7.5% DSCR in-house financing, estimated</td><td class="r">About $350/mo</td></tr>
       <tr><td><b>Repeat program</b></td><td>Unlocked after 12 on-time months</td><td class="r">12 months</td></tr>
     </tbody></table></div>
-    <p class="fine">Ideal Green organizes the green requirements for subsidy implementation. Xtreme Living holds exclusive rights to this subsidy application program.</p>
+    <p class="fine">Our green energy partner organizes the requirements for subsidy implementation. Xtreme Living holds exclusive rights to this subsidy application program.</p>
   </div></div>
   <div class="ch paper" id="program-value"><div class="wrap">
     <div class="g2" style="align-items:end"><div><span class="label">Where the value comes from</span><h2>Three parts, one transaction</h2></div>
@@ -1389,14 +1391,14 @@ if(RMq||(b&&b!=='home'&&['program','homes','realtors','tenants','providers','com
     <div class="phase"><h4><em>Phase 1</em>Application and approval</h4><ol class="path"><li class="rv"><i>01</i><b>Overview</b><span>Your agent walks you through the program.</span></li><li class="rv"><i>02</i><b>Apply online</b><span>A short application and a soft credit pull.</span></li><li class="rv"><i>03</i><b>Decision</b><span>Your account manager reports approval.</span></li><li class="rv"><i>04</i><b>Documents</b><span>Government ID and a few supporting documents.</span></li><li class="rv"><i>05</i><b>Letter of intent</b><span>Signed. You receive an investor allotment number and an estimated completion date.</span></li><li class="rv"><i>06</i><b>Check-ins</b><span>A short credit verification call every 90 days until your homes are complete.</span></li></ol>
       <p class="fine">About 60 days before your homes are complete, updated contracts and documents are requested and loan disclosures are sent for signature.</p></div>
     <div class="phase"><h4><em>Phase 2</em>Closing and management</h4><ol class="path"><li class="rv"><i>07</i><b>Contracts</b><span>Real estate contracts are executed.</span></li><li class="rv"><i>08</i><b>Disclosures</b><span>You return updates and sign loan disclosures.</span></li><li class="rv"><i>09</i><b>Solar documents</b><span>Separate solar loan documents for each home.</span></li><li class="rv"><i>10</i><b>Closing day</b><span>All three homes close together, with a mobile notary.</span></li><li class="rv"><i>11</i><b>Solar installed</b><span>About 7 days after closing, weather permitting.</span></li><li class="rv"><i>12</i><b>Funded and leased</b><span>About 60 days later the subsidy is funded, as cash or into your IRA. Leasing begins, with portal access to each home's reporting.</span></li></ol>
-      <p class="fine chk" data-c="GAP guide gives both about 30 days and about 60 days for subsidy funding. Confirm.">Installation and funding times are estimates and depend on weather, documents and program terms.</p></div>
+      <p class="fine chk">Installation and funding times are estimates and depend on weather, documents and program terms.</p></div>
   </div></div>
   <div class="ch dark" id="program-sdira"><div class="wrap g2" style="align-items:start">
     <div><span class="label">Short or long term</span><h2>Two ways to use the subsidy</h2></div>
     <div>
-      <details class="acc" open><summary>Short term: cash and equity now</summary><div class="body"><p>Take the cash incentive once solar systems are installed. Over five years, $200,000 in cash incentives plus your equity packages build over a million dollars in real estate equity.</p></div></details>
-      <details class="acc"><summary>Long term: grow it inside an IRA</summary><div class="body"><p>Pair the subsidy with a certified IRA consultant from American IRA. A self-directed IRA may let eligible investors hold qualifying real estate, subject to IRS rules, combining rent, principal reduction, appreciation and potential tax-advantaged growth.</p><p>The overview projects a portfolio of about $15 million over 30 to 35 years.</p></div></details>
-      <div class="specs" style="border-color:var(--nline)"><div style="border-color:var(--nline)"><b>$200k</b><span class="mute">Instant</span></div><div style="border-color:var(--nline)"><b>$1.2M</b><span class="mute">In 5 years</span></div><div style="border-color:var(--nline)"><b>$15M</b><span class="mute">In 35 years</span></div></div>
+      <details class="acc" open><summary>Short term: cash and equity now</summary><div class="body"><p>Take the cash incentive once solar systems are installed. Over five years, up to $40k a year in cash incentives plus equity packages of approximately $200k+ a year build real estate equity.</p></div></details>
+      <details class="acc"><summary>Long term: grow it inside an IRA</summary><div class="body"><p>Pair the subsidy with a certified self-directed IRA consultant. A self-directed IRA may let eligible investors hold qualifying real estate, subject to IRS rules, combining rent, principal reduction, appreciation and potential tax-advantaged growth.</p></div></details>
+      <div class="specs" style="border-color:var(--nline)"><div style="border-color:var(--nline)"><b>$40k</b><span class="mute">Cash incentive a year, up to</span></div><div style="border-color:var(--nline)"><b>15</b><span class="mute">Homes in 5 years</span></div><div style="border-color:var(--nline)"><b>IRA</b><span class="mute">Long-term option</span></div></div>
     </div>
   </div></div>
   <div class="ch final"><div class="wrap"><h2>See where you stand</h2><p class="lede">Three questions tell you if the program fits.</p><a class="btn" href="#home-qualify">Take the eligibility check</a></div></div>
@@ -1439,7 +1441,7 @@ if(RMq||(b&&b!=='home'&&['program','homes','realtors','tenants','providers','com
       <label style="margin-top:30px" for="rn">Investors signed: <span id="rnl">3</span></label>
       <input type="range" id="rn" min="1" max="20" value="3">
       <div class="total" id="rtot" style="margin-top:14px">$300,000</div><span class="mute">over five years</span>
-      <p class="fine chk" data-c="Overview and one GAP guide table: $100,000 per investor. Investor Package sheet and a second GAP guide table: $150,000. Confirm.">Based on $20,000 a year per signed investor for five years. Illustration only.</p></div>
+      <p class="fine">Example only: about $100,000 per signed investor over five years. Actual commissions vary by deal and program terms.</p></div>
     <div><div class="yrsbar" id="ybar"></div><div class="yrlab"><span>Year 1</span><span>Year 2</span><span>Year 3</span><span>Year 4</span><span>Year 5</span></div><p class="mute" style="margin-top:24px">Cumulative commission, paid each year as your investors buy their next three homes.</p></div>
   </div></div>
   <div class="ch paper" id="realtors-steps"><div class="wrap">
@@ -1524,7 +1526,7 @@ if(RMq||(b&&b!=='home'&&['program','homes','realtors','tenants','providers','com
   <div class="ch" id="company-team"><div class="wrap">
     <span class="label">The joint venture</span><h2>The people behind the program</h2>
     <div class="g3 col3" style="margin-top:48px">
-      <div class="rv"><h3>Will Williams</h3><p class="mute">Ideal Green, equipment leasing. 30 years in development, mortgage and green energy finance. Leads Xtreme Living.</p></div>
+      <div class="rv"><h3>Will Williams</h3><p class="mute">Green energy and equipment leasing. 30 years in development, mortgage and green energy finance. Leads Xtreme Living.</p></div>
       <div class="rv"><h3>Chris Sears</h3><p class="mute">Broker and CEO, Sears Group. 30-year broker leading 400 agents.</p></div>
       <div class="rv"><h3>Ramaj Bally</h3><p class="mute">Countryside Mortgage. Executive board member with 40 years in finance.</p></div>
       <div class="rv"><h3>Arthur Miller</h3><p class="mute">Beyond Brix. Aerospace engineer, formerly with Boeing.</p></div>
@@ -1539,22 +1541,21 @@ if(RMq||(b&&b!=='home'&&['program','homes','realtors','tenants','providers','com
       <details class="acc" open><summary>Phase 1: 80 homes</summary><div class="body"><p>1757 Dolly Wright and Little York. A secured 2.2-acre parcel being replatted for about 40 homes, plus a negotiated adjoining parcel for 40 more. A $4M construction line of credit is approved. The first 10 homes are scheduled for July.</p></div></details>
       <details class="acc"><summary>Phase 2: 80 homes</summary><div class="body"><p>2202 Dolly Wright Street. Two replatted, permitted parcels of about 39 homes each, under negotiation for a potential January construction start.</p></div></details>
       <details class="acc"><summary>Build pace</summary><div class="body"><p>About 10 homes per 60-day rotation today, moving toward 30-day cycles by year end.</p></div></details>
-      <div class="specs" style="margin-top:24px"><div><b>160</b><span>Homes</span></div><div><b>$58M</b><span>Projected value (ARV)</span></div><div><b>$11.2M</b><span>Projected net profit</span></div></div>
+      <div class="specs" style="margin-top:24px"><div><b>160</b><span>Homes</span></div><div><b>2</b><span>Phases</span></div><div><b>$4M</b><span>Construction line approved</span></div></div>
     </div>
   </div></div>
   <div class="ch dark" id="company-growth"><div class="wrap">
-    <span class="label">Growth and outlook</span><h2 style="max-width:18ch">A recurring model that grows with every certified agent</h2>
+    <span class="label">Growth</span><h2 style="max-width:18ch">A recurring model that grows with every certified agent</h2>
     <div class="g2" style="margin-top:48px;align-items:start">
       <div><p class="lede">Revenue comes from home sales, recurring investment purchases, long-term leasing, property management, green energy implementation and the agent network.</p><p class="mute">Xtreme Leasing is the designated leasing company for program homes, capturing revenue across each property's life.</p></div>
       <div class="scroll"><table class="stack" style="color:var(--nink)"><thead><tr><th>When</th><th>Milestone</th></tr></thead><tbody>
         <tr><td>Jan to Apr 2027</td><td>500 Sears Group agents certify, targeting about 500 annual sales</td></tr>
         <tr><td>2027</td><td>About 600 sales a year, a five-year pipeline of 3,000 homes</td></tr>
-        <tr><td>2030</td><td>About 3,000 homes a year, roughly $222M in potential net earnings</td></tr>
-        <tr><td>2034</td><td>About 9,000 homes a year, on a projected path toward $800M in net profit</td></tr>
+        <tr><td>2030</td><td>Target: about 3,000 homes a year</td></tr>
+        <tr><td>2034</td><td>Target: about 9,000 homes a year</td></tr>
       </tbody></table></div>
     </div>
-    <div class="specs" style="margin-top:40px"><div style="border-color:var(--nline)"><b>$41M</b><span class="mute">Signed contracts</span></div><div style="border-color:var(--nline)"><b class="chk" data-c="Deck shows both 25,000 and 25,100.">25,000</b><span class="mute">Homes over 7 years</span></div><div style="border-color:var(--nline)"><b>$2B</b><span class="mute">7-year EBITDA</span></div><div style="border-color:var(--nline)"><b>$40M</b><span class="mute">Leasing profit</span></div></div>
-    <p class="fine chk" data-c="Forward-looking company projections. Confirm they should be public and get a legal review. The capital raise ('The Ask') is intentionally left off the public site.">Forward-looking projections from Xtreme Living management, based on its beta test. Actual results may differ. Capital partners can contact the company directly.</p>
+    <p class="fine chk">Targets are forward-looking goals from Xtreme Living management, not guarantees. Actual results may differ.</p>
   </div></div>
 </section>
 
@@ -1576,7 +1577,7 @@ if(RMq||(b&&b!=='home'&&['program','homes','realtors','tenants','providers','com
   <div><h4>Program</h4><a href="#home-portfolio">Portfolio Program</a><a href="#home-how">How it works</a><a href="#program-package">What's included</a><a href="#home-planner">Plan five years</a><a href="#home-qualify">Do I qualify?</a></div>
   <div><h4>Homes</h4><a href="#homes">Beyond Brix</a><a href="#homes-build">The build</a><a href="#homes-plan">The townhome</a></div>
   <div><h4>Partners</h4><a href="#realtors">Realtors</a><a href="#company-land">Land owners</a><a href="#company-team">The team</a><a href="#tenants">Tenants</a><a href="#providers">Service providers</a><a href="#portal" data-role="realtor">Realtor login</a><a href="#portal" data-role="investor">Investor login</a></div>
-  <div class="ftb"><div><small>Project</small>Xtreme Luxury Living</div><div><small>Drawing</small>Street elevation at dusk</div><div><small>Sheet</small>End of set</div><div><small>Location</small>Houston, Texas</div>
+  <div class="ftb"><div><small>Project</small>Xtreme Luxury Living</div><div><small>Drawing</small>Street elevation at dusk</div><div><small>Sheet</small>End of set</div><div><small>Location</small>Houston, Texas</div><p class="legal">&copy; 2026 Xtreme Living. Figures are approximate and for illustration only. They are not an offer, a projection or a guarantee of returns. Equity packages, incentives, rent protection and subsidies are subject to qualification, availability and program terms, and may change. Self-directed IRAs are subject to IRS rules. Xtreme Living does not provide tax, legal or investment advice; speak with a qualified advisor.</p>
   </div>
 </div></footer>
 
@@ -1625,7 +1626,7 @@ const steps=[
  ['Solar installed','Each home gets a green energy system, which qualifies your package for subsidies.','img/timber.jpg'],
  ['You buy, subsidies applied','Your equity, closing costs and a cash incentive are covered by the subsidy package.','img/tri.jpg'],
  ['Tenants placed','Xtreme Leasing finds your tenants and manages the home from day one.','img/bb-interior.jpg']];
-const ADV=[[["Development-ready land", "Parcels are ready to build, so you carry no land risk."], ["A growth market", "The first 160 homes are in Houston, Texas."], ["Homes held for you", "Each yearly package is reserved in the build pipeline."]], [["Speed to rent", "Assembled on site in 21 to 30 days, so income starts sooner."], ["Factory precision", "95% automated production modeled on aircraft manufacturing."], ["Built to last", "IRC-coded, 100-year homes that qualify for conventional mortgages."]], [["Unlocks the subsidy", "The solar system is what qualifies your package for green subsidies."], ["Lower running costs", "Designed to cut energy bills, a selling point for tenants."], ["Installed for you", "About 7 days after closing, weather permitting."]], [["$0 down", "The equity package covers your 20% down payment."], ["Closing costs covered", "A 3% contribution takes care of closing."], ["Cash or retirement", "Take the incentive as cash, or grow it in a self-directed IRA."]], [["Protected income", "100% rent-loss protection for the first 12 months."], ["Hands-off ownership", "Xtreme Leasing places tenants and manages every home."], ["Clear reporting", "Portal access to profit-and-loss for each property."]]];
+const ADV=[[["Development-ready land", "Parcels are ready to build, so you carry no land risk."], ["A growth market", "The first 160 homes are in Houston, Texas."], ["Homes held for you", "Each yearly package is reserved in the build pipeline."]], [["Speed to rent", "Assembled on site in 21 to 30 days, so income starts sooner."], ["Factory precision", "95% automated production modeled on aircraft manufacturing."], ["Built to last", "IRC-coded, 100-year homes that qualify for conventional mortgages."]], [["Unlocks the subsidy", "The solar system is what qualifies your package for green subsidies."], ["Lower running costs", "Designed to cut energy bills, a selling point for tenants."], ["Installed for you", "About 7 days after closing, weather permitting."]], [["$0 down", "The equity package covers your 20% down payment."], ["Closing costs covered", "A 3% contribution takes care of closing."], ["Cash or retirement", "Take the incentive as cash, or grow it in a self-directed IRA."]], [["Protected income", "Rent-loss protection for up to your first 12 months."], ["Hands-off ownership", "Xtreme Leasing places tenants and manages every home."], ["Clear reporting", "Portal access to profit-and-loss for each property."]]];
 let cur=-1;const wide=()=>matchMedia('(min-width: 901px)').matches;
 $('#steps').innerHTML=steps.map((s,i)=>`<li data-i="${i}"><button data-i="${i}"><span class="n">${i+1}</span><span><strong>${s[0]}</strong><small>${s[1]}</small><span class="adv">${ADV[i].map(a=>`<span class="av"><b>${a[0]}</b>${a[1]}</span>`).join('')}</span></span></button></li>`).join('');
 /* ===== axonometric program drawing ===== */
@@ -1728,8 +1729,8 @@ const WALLFIG=`<svg viewBox="0 0 220 120" class="wfig" aria-hidden="true"><rect 
 const HS=[
  {at:[52,8,0],st:.75,t:'Development-ready land',b:'We partner with land owners on parcels that are ready to build. The first pipeline is 160 homes in Houston, Texas.'},
  {at:[16.5,24,4.5],st:1.95,t:'TESS® timber panels',b:'Wall, floor and roof panels are made in the factory and assembled on site in 21 to 30 days. IRC-coded homes that qualify for conventional mortgages.',fig:WALLFIG},
- {at:[56,22,12.6],st:2.6,t:'Solar arrays',b:'Every home gets a solar system. That is what qualifies each package for Ideal Green subsidies.'},
- {at:[31,37,0],st:3.4,t:'One yearly package: 3 homes',b:'Covered by the subsidy package:',tbl:[['Equity package\n(your 20% down)','$215,000'],['Closing costs','3%'],['Green cash incentive','$40,000']]},
+ {at:[56,22,12.6],st:2.6,t:'Solar arrays',b:'Every home gets a solar system. That is what qualifies each package for green energy subsidies.'},
+ {at:[31,37,0],st:3.4,t:'One yearly package: 3 homes',b:'Covered by the subsidy package:',tbl:[['Equity package\n(your 20% down)','Approx. $200k+'],['Closing costs','3%'],['Green cash incentive','Up to $40k']]},
  {at:[9.5,35.5,0],st:4.5,t:'Tenants placed',b:'Xtreme Leasing finds tenants and manages every home for you.'}];
 HS.forEach((h,i)=>{const g=mk('g',{class:'hot',tabindex:0,role:'button','aria-label':h.t+', open details'});g.innerHTML='<circle class="hring" r="13"/><circle class="hdot" r="10"/><path class="hplus" d="M-4.5 0H4.5M0 -4.5V4.5"/>';h.g=g;IT.push({e:g,ty:'hot',h,st:h.st,du:.25,en:i<4?i+1.35:99})});
 const hcardEl=document.createElement('div');hcardEl.className='hcard';hcardEl.hidden=true;$('#stage').appendChild(hcardEl);
@@ -1790,7 +1791,7 @@ const say=$('#say');say.innerHTML=say.textContent.trim().split(/\s+/).map(w=>`<s
 const sayW=$$('.wd',say);const ideaS=$('#home-idea'),ideaT=$('#home-idea .three');$$(':scope>div',ideaT).forEach((d,i)=>d.style.setProperty('--i',i));if(RM)sayW.forEach(w=>w.classList.add('lit'));
 
 /* ---------- planner ---------- */
-const EQ=215000,CASH=40000;let yr=5,newYr=0;
+const EQ=200000,CASH=40000;let yr=5,newYr=0;
 {const th=.3,ct=Math.cos(th),st=Math.sin(th),KK=5.2,D=.55;const P=(x,y,z)=>[34+KK*(x*ct-y*st),52+KK*((x*st+y*ct)*D-z)];
  const pts=a=>a.map(q=>P(...q).map(v=>v.toFixed(1)).join(',')).join(' ');const pth=a=>'M'+pts(a).replace(/ /g,'L')+'Z';
  let o='<svg viewBox="0 0 560 232" role="img" aria-label="Site plan: five plots, one per program year, each with three townhomes">';
@@ -1806,15 +1807,10 @@ $('#yrbtns').innerHTML=[1,2,3,4,5].map(y=>`<button data-y="${y}" aria-pressed="$
 function plan(y){const prev=yr;yr=y;
   $$('#street .hs').forEach(h=>{const hy=+h.dataset.y;h.classList.toggle('own',hy<=y);h.classList.remove('new');if(hy===y&&y>prev){void h.getBBox();h.classList.add('new')}});$$('#street .ylab').forEach(t=>t.classList.toggle('on',+t.dataset.y<=y));
   $$('#yrbtns button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.y===y));
-  $('#pyl').textContent='After year '+y;$('#ph').textContent=y*3;$('#pe').textContent=usd(EQ*y);$('#pc').textContent=usd(CASH*y);$('#ptotal').textContent=usd((EQ+CASH)*y);}
+  $('#pyl').textContent='After year '+y;$('#ph').textContent=y*3;$('#pe').textContent=usd(EQ*y)+'+';$('#pc').textContent=usd(CASH*y);$('#ptotal').textContent=usd((EQ+CASH)*y)+'+';}
 $('#yrbtns').onclick=e=>{const b=e.target.closest('button');if(b)plan(+b.dataset.y)};
 yr=0;plan(1);
-const SC=[[['Traditional',1550000],['Gateway Green',3150000]],[['Traditional',7550000],['Gateway Green',15450000]]];
-const fm=n=>'$'+(n/1e6).toFixed(2).replace(/0$/,'')+'M';
-function cmp(i){const d=SC[i],mx=Math.max(...d.map(x=>x[1]));$('#cmp').innerHTML=d.map((x,k)=>`<div class="row ${k?'g':''}"><span>${x[0]}</span><i style="width:0"></i><em>${fm(x[1])}</em></div>`).join('');
-  requestAnimationFrame(()=>requestAnimationFrame(()=>$$('#cmp i').forEach((el,k)=>el.style.width=(d[k][1]/mx*100)+'%')));
-  $$('[data-sc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sc==i))}
-$$('[data-sc]').forEach(b=>b.onclick=()=>cmp(+b.dataset.sc));
+function cmp(){}
 $$('[data-opt]').forEach(b=>b.onclick=()=>{const l=b.dataset.opt==='l';$$('[data-opt]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#optS').hidden=l;$('#optL').hidden=!l;if(l)cmp(0)});
 const planIO=new IntersectionObserver(es=>{if(es[0].isIntersecting){planIO.disconnect();if(RM){plan(5);return}let y=1;const t=setInterval(()=>{y++;plan(y);if(y>=5)clearInterval(t)},450)}},{threshold:.4});
 planIO.observe($('#street'));
@@ -1954,7 +1950,7 @@ window.playIntro=()=>{if(RM||!window.__introTpl||window.__intro)return;const old
 {const sv=$('#pfsvg'),W=640,H=380,L=56,B=330,T=40,Rr=600;
  const YRS=[1,7,14,18,25,30],TR=[1.10,1.18,1.28,1.36,1.47,1.55],GG=[1.10,1.30,1.58,1.85,2.45,3.15];
  const MS=[[1,'Subsidy covers the down payment'],[5,'15 homes earning rent'],[10,'Held in a self-directed IRA'],[18,'Mortgages paid off']];
- const SCN=[{k:1,end:'Year 30',t:'$1,550,000',g:'$3,150,000'},{k:4.9,end:'Year 35',t:'$7,550,000',g:'$15,450,000'}];
+ const SCN=[{k:1,end:'Year 30'},{k:4.9,end:'Year 35'}];
  const fmM=v=>'$'+(v>=10?v.toFixed(0):v.toFixed(1))+'M';
  const gAt=yr=>{for(let j=1;j<YRS.length;j++)if(yr<=YRS[j]){const f=(yr-YRS[j-1])/(YRS[j]-YRS[j-1]);return GG[j-1]+(GG[j]-GG[j-1])*f}return GG[5]};
  let prog=RM?1:0,rot=null,ai=-1,hov=false;
@@ -1963,13 +1959,13 @@ window.playIntro=()=>{if(RM||!window.__introTpl||window.__intro)return;const old
  const bind=()=>$$('#pfms button').forEach((b,k)=>{b.onmouseenter=b.onfocus=()=>{hov=true;act(k)};b.onmouseleave=b.onblur=()=>{hov=false};b.onclick=()=>act(k)});
  function draw(i){const sc=SCN[i],mx=GG[5]*sc.k*1.1,xY=yr=>L+(Rr-L)*(yr-1)/29,x=j=>xY(YRS[j]),y=v=>B-(B-T)*(v*sc.k)/mx;
   let h=`<defs><linearGradient id="pfgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb0d8" stop-opacity=".42"/><stop offset="1" stop-color="#8fb0d8" stop-opacity=".02"/></linearGradient><clipPath id="pfclip"><rect id="pfcr" x="0" y="0" width="${W}" height="${H}"/></clipPath></defs>`;
-  for(let g=0;g<=4;g++){const v=mx/1.1*g/4,yy=B-(B-T)*v/mx;h+=`<line class="ax" x1="${L}" x2="${Rr}" y1="${yy}" y2="${yy}" stroke-opacity="${g?.45:1}"/><text x="${L-10}" y="${yy+4}" text-anchor="end">${g?fmM(v):'0'}</text>`}
+  for(let g=0;g<=4;g++){const v=mx/1.1*g/4,yy=B-(B-T)*v/mx;h+=`<line class="ax" x1="${L}" x2="${Rr}" y1="${yy}" y2="${yy}" stroke-opacity="${g?.45:1}"/>`}
   [['Year 1',1],['Year 10',10],['Year 20',20],[sc.end,30]].forEach(([l,yr])=>h+=`<text x="${xY(yr)}" y="${B+22}" text-anchor="middle">${l}</text>`);
   const pts=a=>a.map((v,j)=>`${x(j)},${y(v)}`).join(' ');
   h+=`<g clip-path="url(#pfclip)"><polygon class="ag" points="${L},${B} ${pts(GG)} ${Rr},${B}"/><polygon class="at" points="${L},${B} ${pts(TR)} ${Rr},${B}"/><polyline class="lg" points="${pts(GG)}"/><polyline class="lt" points="${pts(TR)}"/>
-   <circle cx="${x(5)}" cy="${y(GG[5])}" r="5" fill="#8fb0d8"/><text class="end" x="${x(5)-12}" y="${y(GG[5])-14}" text-anchor="end">${sc.g}</text></g>`;
+   <circle cx="${x(5)}" cy="${y(GG[5])}" r="5" fill="#8fb0d8"/></g>`;
   const msH=MS.map(([yr,c],k)=>{const cx=xY(yr),cy=y(gAt(yr));return `<button type="button" data-x="${cx}" style="left:${cx/W*100}%;top:${cy/H*100}%" aria-label="${c}">${k+1}<span class="bub"><b>Year ${yr}</b>${c}</span></button>`}).join('');
-  sv.innerHTML=h;$('#pfms').innerHTML=msH;bind();if(ai>=0)act(ai);$('#pfT').textContent=sc.t;$('#pfG').textContent=sc.g;paint()}
+  sv.innerHTML=h;$('#pfms').innerHTML=msH;bind();if(ai>=0)act(ai);paint()}
  function paint(){const w=L+(Rr-L+30)*prog;sv.querySelector('#pfcr').setAttribute('width',prog>=1?W:w);$$('#pfms button').forEach(m=>m.classList.toggle('on',+m.dataset.x<=w+2));if(prog>=1)start()}
  draw(0);
  if(!RM){const tick=()=>{const r=sv.getBoundingClientRect(),vh=innerHeight;const p=Math.min(1,Math.max(0,(vh*.92-r.top)/(r.height+vh*.25)));if(p>prog){prog=p;paint()}};addEventListener('scroll',tick,{passive:true});tick()}
@@ -2084,7 +2080,7 @@ function render(){const m=$('#main');
   m.innerHTML=`<div class="ptool"><h2>Commission</h2></div>${kpis()}<div class="scroll"><table><thead><tr><th>Investor</th>${[2027,2028,2029,2030,2031].map(y=>`<th class="r">${y}</th>`).join('')}<th class="r">Total</th></tr></thead><tbody>
   ${s.map(d=>`<tr><td>${esc(d.name)}</td>${[0,1,2,3,4].map(()=>`<td class="r">${usd(ANNUAL)}</td>`).join('')}<td class="r">${usd(ANNUAL*5)}</td></tr>`).join('')}
   <tr><td><b>Total</b></td>${[0,1,2,3,4].map(()=>`<td class="r"><b>${usd(ANNUAL*s.length)}</b></td>`).join('')}<td class="r"><b>${usd(ANNUAL*5*s.length)}</b></td></tr></tbody></table></div>
-  <p class="sample chk" data-c="Uses $20,000/yr per investor from the Overview; the Investor Package sheet says $150k total.">Assumes $20,000 a year per signed investor for five years. Sample data.</p>`;
+  <p class="sample chk">Assumes $20,000 a year per signed investor for five years. Sample data.</p>`;
  }
  const qi=$('#q');if(qi){qi.oninput=()=>{q=qi.value.toLowerCase();const p=qi.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(p,p)}}
  const ad=$('#add');if(ad)ad.onclick=()=>openM('#leadM');
@@ -2243,7 +2239,7 @@ function invR(){const m=$('#main');const leased=IH.filter(h=>h[2]==='Leased').le
   <div class="pcard" style="margin-top:18px"><h3>Your homes <a data-go="i-homes">View all</a></h3><div class="ffeat">${IH.slice(0,3).map(h=>`<figure><img src="${h[1]}" alt="" loading="lazy"><figcaption><b>${h[0]}</b>${h[2]} · ${h[3]}</figcaption></figure>`).join('')}</div></div><p class="sample">Sample data. Rent figures are placeholders.</p>`}
  else if(tab==='i-homes'){m.innerHTML=`<div class="ptool"><h2>My homes</h2><span class="mute" style="font-size:14px">Dolly Wright Phase 1, Houston</span></div><div class="hgal">${IH.map(h=>`<article class="hcd"><figure><img src="${h[1]}" alt="" loading="lazy"><span class="tag ${h[2]==='Leased'?'ok':''}">${h[2]}</span></figure><div class="bd"><h4>${h[0]}<small>$2,400/mo est.</small></h4><span class="who">Year ${h[4]} package · ${h[3]}</span><div class="bprog">${[1,2,3,4,5].map(i=>`<i class="${i<=(h[2]==='Leased'?5:h[2]==='Listing for rent'?4:2)?'on':''}"></i>`).join('')}</div><small><span>${h[2]==='Leased'?'Managed by Xtreme Leasing':h[2]}</span><span></span></small></div></article>`).join('')}</div><p class="sample">Sample data. Photos are renders.</p>`}
  else if(tab==='i-income'){const rows=MON.map((mo,i)=>{const n=INC[i],r=n*2400,net=n*350;return [mo,n,r,net]});const tot=rows.reduce((a,r)=>[a[0]+r[2],a[1]+r[3]],[0,0]);
-  m.innerHTML=`<div class="ptool"><h2>Income</h2></div>`+kp([[usd(tot[0]),'Rent collected, 2026'],[usd(tot[1]),'Net cash flow, est.'],['$350','Net per home per month, est.'],['100%','Rent protected, first 12 months']])+
+  m.innerHTML=`<div class="ptool"><h2>Income</h2></div>`+kp([[usd(tot[0]),'Rent collected, 2026'],[usd(tot[1]),'Net cash flow, est.'],['$350','Net per home per month, est.'],['12 mo','Rent protection, up to']])+
   `<div class="pcard">${'<h3>Net cash flow by month</h3>'}<div class="vbars">${rows.map((r,i)=>`<div><i style="--h:${(r[3]/(6*350)*100).toFixed(0)}%;--d:${(i*.05).toFixed(2)}s"></i><span>${r[0]}</span></div>`).join('')}</div></div>
   <div class="scroll" style="margin-top:18px"><table><thead><tr><th>Month</th><th class="r">Homes earning</th><th class="r">Rent collected</th><th class="r">Net cash flow</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]} 2026</td><td class="r">${r[1]}</td><td class="r">${usd(r[2])}</td><td class="r">${usd(r[3])}</td></tr>`).join('')}<tr><td><b>Total</b></td><td></td><td class="r"><b>${usd(tot[0])}</b></td><td class="r"><b>${usd(tot[1])}</b></td></tr></tbody></table></div><p class="sample">Sample data. Uses the program's projected $350 a month net per home. Actual figures depend on each transaction.</p>`}
  else if(tab==='i-sub'){const yr=(y,st)=>card2(`Year ${y} package`,`<ul class="ptl">${[['Equity package applied','Covers your 20% down payment'],['Closing contribution','3% toward closing costs'],['Solar installed, subsidy filed','Qualifies the package'],['Green cash incentive','Deposited to your self-directed IRA']].map((x,i)=>`<li class="${i<st?'ok':i===st?'now':''}"><i></i><span>${x[0]}<small>${x[1]}</small></span><em>${i<st?'Done':i===st?'In progress':'Pending'}</em></li>`).join('')}</ul>`);
@@ -2270,7 +2266,7 @@ function admR(){const m=$('#main');const tS=RLT.reduce((a,r)=>a+r.s,0),tP=RLT.re
   m.innerHTML=`<div class="ptool"><h2>Inventory</h2><span class="mute" style="font-size:14px">160 homes, Houston pipeline</span></div><div class="pcard"><h3>By phase</h3><div class="plgd" style="margin:6px 0 0">${lb.map((l,i)=>`<span><i style="background:${col[i]};height:8px;width:8px"></i>${l}</span>`).join('')}</div><div class="pphase">${PH.map(p=>`<div class="row"><b style="font-weight:600">${p[0]}</b><div class="stk">${p[2].map((v,i)=>`<i style="width:${(v/p[1]*100).toFixed(1)}%;background:${col[i]}"></i>`).join('')}</div><span class="mute">${p[1]} homes</span></div>`).join('')}</div></div>
   <div class="hgal" style="margin-top:18px">${homeList().slice(0,8).map(x=>`<article class="hcd"><figure><img src="${x.img}" alt="" loading="lazy"><span class="tag ${x.st==='Leased'?'ok':''}">${x.st}</span></figure><div class="bd"><h4>${esc(x.h)}<small>Phase 1</small></h4><span class="who">${esc(x.d.name)}</span></div></article>`).join('')}</div><p class="sample">Sample data. Phase splits are illustrative.</p>`}
  else if(tab==='a-sub'){const S=deals.filter(d=>d.stage>=4).map((d,i)=>({d,st:['Equity applied','Solar installed','Filed','Awaiting funding','Funded'][i%5]}));
-  m.innerHTML=`<div class="ptool"><h2>Subsidies</h2></div>`+kp([[S.length,'Packages this year'],[S.filter(x=>x.st==='Funded').length,'Funded'],[S.filter(x=>x.st==='Awaiting funding').length,'Awaiting funding'],['~30 days','Typical funding after install']])+`<div class="scroll"><table><thead><tr><th>Investor</th><th>Package</th><th>Option</th><th>Status</th><th class="r">Homes</th></tr></thead><tbody>${S.map(x=>`<tr><td><b>${esc(x.d.name)}</b></td><td>Year ${x.d.year||1}</td><td>${esc(x.d.option)}</td><td><span class="tag ${x.st==='Funded'?'ok':''}">${x.st}</span></td><td class="r">3</td></tr>`).join('')}</tbody></table></div><p class="sample chk" data-c="Subsidy funding timing: ~30 vs ~60 days after install across documents. Confirm.">Sample data. Funding timing to be confirmed.</p>`}
+  m.innerHTML=`<div class="ptool"><h2>Subsidies</h2></div>`+kp([[S.length,'Packages this year'],[S.filter(x=>x.st==='Funded').length,'Funded'],[S.filter(x=>x.st==='Awaiting funding').length,'Awaiting funding'],['~30 days','Typical funding after install']])+`<div class="scroll"><table><thead><tr><th>Investor</th><th>Package</th><th>Option</th><th>Status</th><th class="r">Homes</th></tr></thead><tbody>${S.map(x=>`<tr><td><b>${esc(x.d.name)}</b></td><td>Year ${x.d.year||1}</td><td>${esc(x.d.option)}</td><td><span class="tag ${x.st==='Funded'?'ok':''}">${x.st}</span></td><td class="r">3</td></tr>`).join('')}</tbody></table></div><p class="sample chk">Sample data. Funding timing to be confirmed.</p>`}
  else{m.innerHTML=`<div class="ptool"><h2>Content</h2><button class="btn" data-demo>New item</button></div><div class="scroll"><table><thead><tr><th>Type</th><th>Title</th><th>Status</th><th class="r">Published</th></tr></thead><tbody>${CMS.map((c,i)=>`<tr><td>${c[0]}</td><td><b>${c[1]}</b></td><td><span class="tag ${c[2]?'ok':''}">${c[2]?'Live':'Draft'}</span></td><td class="r"><button class="tog" data-cms="${i}" aria-pressed="${!!c[2]}" aria-label="Publish ${c[1]}"></button></td></tr>`).join('')}</tbody></table></div><p class="sample">Sample content. Toggles publish to the realtor training area.</p>`;
   $$('[data-cms]',m).forEach(b=>b.onclick=()=>{const c=CMS[+b.dataset.cms];c[2]=c[2]?0:1;render()})}
  bindCommon(m)}
