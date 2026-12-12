@@ -286,8 +286,8 @@ function renderExplainer(ctx, b, tone) {
       ctx.interactions.push({
         trigger: 'viewProgress', key: rt[0].cls, selector: '.' + rt[0].cls,
         effects: [{ key: sheets[i].cls, selector: '.' + sheets[i].cls, effectId: `effects-${sheets[i].cls}-sheet`, fill: 'both',
-          rangeStart: { name: 'cover', offset: { value: b.from ?? 36, unit: 'percentage' } },
-          rangeEnd: { name: 'cover', offset: { value: b.to ?? 46, unit: 'percentage' } },
+          rangeStart: { name: 'cover', offset: { value: b.from ?? 22, unit: 'percentage' } },
+          rangeEnd: { name: 'cover', offset: { value: b.to ?? 32, unit: 'percentage' } },
           namedEffect: { type: 'FadeScroll', range: 'in', opacity: 0 } }],
       });
     }
