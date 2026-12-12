@@ -2173,7 +2173,7 @@ const WEBS=[
 const DL='<svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
 const KIT=[
  ['Logos and brand',[['XL logo, ink','PNG · transparent','png','img/logo-ink.png'],['XL logo, bone','PNG · for dark backgrounds','png','img/logo-bone.png'],['Full logo pack','ZIP · PNG, SVG, EPS','zip'],['Brand guide','PDF · colors, type, usage','pdf']]],
- ['Sales',[['Program pitch deck','PPTX · 18 slides','ppt'],['One-pager','PDF · Letter','pdf'],['Investor FAQ','PDF · 4 pages','pdf'],['How it works film','MP4 · 1:26','mp4','img/how-it-works.mp4','img/how-it-works-poster.jpg']]],
+ ['Sales',[['Program pitch deck','PPTX · 18 slides','ppt'],['One-pager','PDF · Letter','pdf'],['Investor FAQ','PDF · 4 pages','pdf'],['How it works film','MP4 · 1:26','mp4','img/how-it-works-v3.mp4','img/how-it-works-poster.jpg']]],
  ['Print',[['Program flyer','PDF · print-ready, bleed','pdf'],['Open-house postcard','PDF · 6 x 4 in','pdf'],['Yard sign','PDF · 24 x 18 in','pdf']]],
  ['Digital',[['HTML email template','HTML · co-branded','html'],['Social graphics','ZIP · 12 posts and stories','zip'],['Email signature banner','PNG · 600 x 120','png','img/bb-dusk.jpg']]]];
 function toast(t){let e=$('.ptoast');if(!e){e=document.createElement('div');e.className='ptoast';document.body.appendChild(e)}e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
@@ -2302,7 +2302,7 @@ $('#leadForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
 route();
 }
 </script>
-<div class="hvm" id="hvm" hidden role="dialog" aria-modal="true" aria-label="How it works film"><div class="hvbox"><button class="hvx" type="button" aria-label="Close film">&#215;</button><video id="hvv" controls playsinline preload="none" poster="img/how-it-works-poster.jpg"><source src="img/how-it-works.mp4?v=2" type="video/mp4"></video></div></div>
+<div class="hvm" id="hvm" hidden role="dialog" aria-modal="true" aria-label="How it works film"><div class="hvbox"><button class="hvx" type="button" aria-label="Close film">&#215;</button><video id="hvv" controls playsinline preload="none" poster="img/how-it-works-poster.jpg"><source src="img/how-it-works-v3.mp4" type="video/mp4"></video></div></div>
 <script>
 {const m=document.getElementById('hvm'),v=document.getElementById('hvv');let last=null;
  const open=()=>{last=document.activeElement;m.hidden=false;document.documentElement.style.overflow='hidden';requestAnimationFrame(()=>m.classList.add('on'));v.currentTime=0;v.play().catch(()=>{});m.querySelector('.hvx').focus({preventScroll:true})};
