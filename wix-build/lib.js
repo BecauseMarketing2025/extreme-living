@@ -118,6 +118,7 @@ function renderBlock(ctx, b, tone, opts = {}) {
   if (b.t === 'video') return renderVideo(ctx, b);
   if (b.t === 'form') return renderForm(ctx, b);
   if (b.t === 'embed') return renderEmbed(ctx, b);
+  if (b.t === 'steps') return renderSteps(ctx, b, tone);
   throw new Error('unknown block ' + b.t);
 }
 
@@ -197,6 +198,44 @@ function renderEmbed(ctx, b) {
     jsx: `<HTMLComponent className="${cls}" sourceType="external" url={${jstr(b.url)}} scrolling="no" a11y={{ ariaLabel: ${jstr(b.label || '')} }} />`,
     mb: b.mb ?? 0, mmb: b.mmb ?? 0, h: b.h || 600, mh: b.mh || 600, image: true,
   };
+}
+
+// Steps: one box per step. The drawing pins (position: sticky) while that step's text scrolls
+// beneath it; the next step's drawing then pushes it away, so the sheets advance in order.
+function renderSteps(ctx, b, tone) {
+  ctx.imports.add('BoxContainer');
+  ctx.imports.add('InternalContainer');
+  const top = b.top ?? 64, mtop = b.mtop ?? 58;
+  const out = b.items.map((it, i) => {
+    const cb = ctx.id('st');
+    const cic = cb + 'ic';
+    const im = renderImage(ctx, { src: it.img, alt: it.alt || it.title });
+    const texts = [];
+    texts.push({ t: 'eyebrow', x: `Step ${i + 1} of ${b.items.length}`, mb: 12, mmb: 10 });
+    texts.push({ t: 'h3', x: it.title, mb: 12, mmb: 10 });
+    texts.push({ t: 'p', x: it.text, mb: it.list ? 18 : 0, mmb: it.list ? 14 : 0 });
+    if (it.list) texts.push({ t: 'p', html: '<ul>' + it.list.map((l) => `<li><p><strong>${esc(l[0])}.</strong> ${esc(l[1])}</p></li>`).join('') + '</ul>', mb: 0, mmb: 0 });
+    const rt = texts.map((t) => renderBlock(ctx, t, tone));
+    const n = rt.length;
+    rt.forEach((r, j) => {
+      const last = j === n - 1;
+      ctx.L(r.cls, `    width: 100%;\n    height: auto;\n    min-width: 0px;\n    grid-row: ${j + 1} / ${j + 2};\n    grid-column: 1 / 2;\n    align-self: start;\n    justify-self: start;\n    margin-top: --spx(0);\n    margin-bottom: --spx(${last ? 0 : r.mb});\n    margin-left: --spx(0);\n    margin-right: --spx(0);\n    position: relative`);
+      ctx.ML(r.cls, `    width: 100%;\n    height: auto;\n    min-width: 0px;\n    grid-row: ${j + 2} / ${j + 3};\n    grid-column: 1 / 2;\n    align-self: start;\n    justify-self: start;\n    margin-top: 0px;\n    margin-bottom: ${last ? 0 : r.mmb}px;\n    margin-left: 0px;\n    margin-right: 0px;\n    position: relative`);
+    });
+    ctx.L(im.cls, `    width: 100%;\n    height: --spx(${b.h || 420});\n    min-width: 0px;\n    grid-row: 1 / ${n + 1};\n    grid-column: 2 / 3;\n    align-self: start;\n    justify-self: stretch;\n    margin-top: 0px;\n    margin-bottom: 0px;\n    margin-left: 0px;\n    margin-right: 0px;\n    position: sticky;\n    top: ${top}px;\n    z-index: 2`);
+    ctx.ML(im.cls, `    width: 100%;\n    height: ${b.mh || 262}px;\n    min-width: 0px;\n    grid-row: 1 / 2;\n    grid-column: 1 / 2;\n    align-self: start;\n    justify-self: stretch;\n    margin-top: 0px;\n    margin-bottom: 20px;\n    margin-left: 0px;\n    margin-right: 0px;\n    position: sticky;\n    top: ${mtop}px;\n    z-index: 2`);
+    const lastStep = i === b.items.length - 1;
+    ctx.L(cb, `    width: 100%;\n    height: auto;\n    min-width: 0px;\n    grid-row: ${i + 1} / ${i + 2};\n    grid-column: 1 / 2;\n    align-self: stretch;\n    justify-self: stretch;\n    position: relative`);
+    ctx.ML(cb, `    width: 100%;\n    height: auto;\n    min-width: 0px;\n    grid-row: ${i + 1} / ${i + 2};\n    grid-column: 1 / 2;\n    align-self: stretch;\n    justify-self: stretch;\n    position: relative`);
+    ctx.L(cic, `    min-width: --spx(0);\n${icWrap(`display: grid;\ngrid-template-columns: minmax(0px, 5fr) minmax(0px, 7fr);\ngrid-template-rows: ${Array(n).fill('min-content').join(' ')};\ncolumn-gap: --spx(64);\nrow-gap: --spx(0);\npadding-top: --spx(${i ? 64 : 0});\npadding-bottom: --spx(${lastStep ? 0 : 160});\npadding-left: --spx(0);\npadding-right: --spx(0)`)}`);
+    ctx.ML(cic, `    min-width: --spx(0);\n${icWrap(`display: grid;\ngrid-template-columns: minmax(0px, 1fr);\ngrid-template-rows: ${Array(n + 1).fill('min-content').join(' ')};\ncolumn-gap: 0px;\nrow-gap: 0px;\npadding-top: ${i ? 28 : 0}px;\npadding-bottom: ${lastStep ? 8 : 72}px;\npadding-left: 0px;\npadding-right: 0px`)}`);
+    return `<BoxContainer className="${cb}" children={<InternalContainer className="${cic}">\n${im.jsx}\n${rt.map((x) => x.jsx).join('\n')}\n</InternalContainer>} />`;
+  });
+  const box = ctx.id('sts');
+  const ic = box + 'ic';
+  ctx.L(ic, `    min-width: --spx(0);\n${icWrap(`display: grid;\ngrid-template-columns: minmax(0px, 1fr);\ngrid-template-rows: ${Array(b.items.length).fill('auto').join(' ')};\npadding-top: --spx(0);\npadding-bottom: --spx(0);\npadding-left: --spx(0);\npadding-right: --spx(0)`)}`);
+  ctx.ML(ic, `    min-width: --spx(0);\n${icWrap(`display: grid;\ngrid-template-columns: minmax(0px, 1fr);\ngrid-template-rows: ${Array(b.items.length).fill('auto').join(' ')};\npadding-top: 0px;\npadding-bottom: 0px;\npadding-left: 0px;\npadding-right: 0px`)}`);
+  return { cls: box, jsx: `<BoxContainer className="${box}" children={<InternalContainer className="${ic}">\n${out.join('\n')}\n</InternalContainer>} />`, mb: b.mb ?? 0, mmb: b.mmb ?? 0 };
 }
 
 // Cards: a grid of boxes, each a column of text blocks.
