@@ -105,17 +105,6 @@ const MOBILE_Q = '(max-width: 1023px)';
 // Phones only (media condition). Each item fades in, holds and fades out (one FadeIn played forward then
 // back, eased so it holds), then hands over to the next with an animationEnd chain; the last hands back to the box,
 // whose short no-fill effect restarts the loop. Each item has a single effect, so its rest state stays hidden.
-// The loop's starter is an empty sibling of the items: animationend bubbles, so it must not be their ancestor.
-function rotStarter(ctx, key) {
-  ctx.imports.add('BoxContainer');
-  ctx.imports.add('InternalContainer');
-  const rule = `    width: 100%;\n    height: 0px;\n    min-width: 0px;\n    grid-row: 1 / 2;\n    grid-column: 1 / 2;\n    align-self: start;\n    justify-self: stretch;\n    position: relative`;
-  ctx.L(key, rule);
-  ctx.ML(key, rule);
-  ctx.L(key + 'ic', `    min-width: --spx(0);\n${icWrap('display: grid;\ngrid-template-columns: minmax(0px, 1fr);\ngrid-template-rows: auto;\npadding-top: 0px;\npadding-bottom: 0px;\npadding-left: 0px;\npadding-right: 0px')}`);
-  ctx.ML(key + 'ic', `    min-width: --spx(0);\n${icWrap('display: grid;\ngrid-template-columns: minmax(0px, 1fr);\ngrid-template-rows: auto;\npadding-top: 0px;\npadding-bottom: 0px;\npadding-left: 0px;\npadding-right: 0px')}`);
-  return `<BoxContainer id="${key}" className="${key}" children={<InternalContainer className="${key}ic" />} />`;
-}
 // Wrap a rotating item: the wrapper fades in, the item itself fades out (two elements, so the two effects never
 // fight over one element's opacity). The wrapper takes the item's placement; the item fills it.
 function rotWrap(ctx, key, jsx, placeD, placeM) {
@@ -130,23 +119,20 @@ function rotWrap(ctx, key, jsx, placeD, placeM) {
   ctx.ML(w + 'ic', g);
   return `<BoxContainer id="${w}" className="${w}" children={<InternalContainer className="${w}ic">\n${jsx}\n</InternalContainer>} />`;
 }
+// One pass each time the box comes into view (replays on re-entry): item i fades in at i*ROT_S, holds, then fades
+// out as the next fades in; the last one stays. (A chained endless loop proved unreliable: Wix's animationEnd fires
+// at once on replays.)
 function rotLoop(ctx, boxKey, keys) {
-  ctx.conditions['variants-mqxfr2bo1'] = { type: 'media', predicate: MOBILE_Q };
-  const C = ['variants-mqxfr2bo1']; // condition key must be the site's breakpoint variant id
-  const st = boxKey + 'st';
-  const S = `effects-${st}-rotstart`;
-  const E = (k) => `effects-${k}-rot`;
-  const start = () => ({ key: st, selector: '.' + st, effectId: S, conditions: C, namedEffect: { type: 'FadeIn' }, duration: 300, fill: 'none' });
-  const IN = 600, HOLD = ROT_S * 1000 - 2 * IN;
-  const item = (k) => [
-    { key: k + 'w', selector: '.' + k + 'w', effectId: `effects-${k}w-rotin`, conditions: C, namedEffect: { type: 'FadeIn' }, duration: IN, fill: 'backwards' },
-    { key: k, selector: '.' + k, effectId: E(k), conditions: C, namedEffect: { type: 'FadeIn' }, reversed: true, delay: IN + HOLD, duration: IN, fill: 'forwards' },
-  ];
-  ctx.interactions.push({ trigger: 'viewEnter', key: boxKey, selector: '.' + boxKey, params: { threshold: 0.01 }, conditions: C, effects: [start()] });
-  ctx.interactions.push({ trigger: 'animationEnd', key: st, selector: '.' + st, params: { effectId: S }, conditions: C, effects: item(keys[0]) });
+  const K = 'variants-mqxfr2bo1'; // condition key must be the site's breakpoint variant id
+  ctx.conditions[K] = { type: 'media', predicate: MOBILE_Q };
+  const C = [K];
+  const T = ROT_S * 1000, IN = 600;
+  const effects = [];
   keys.forEach((k, i) => {
-    ctx.interactions.push({ trigger: 'animationEnd', key: k, selector: '.' + k, params: { effectId: E(k) }, conditions: C, effects: i < keys.length - 1 ? item(keys[i + 1]) : [start()] });
+    effects.push({ key: k + 'w', selector: '.' + k + 'w', effectId: `effects-${k}w-rotin`, conditions: C, namedEffect: { type: 'FadeIn' }, delay: i * T, duration: IN, fill: 'backwards', triggerType: 'repeat' });
+    if (i < keys.length - 1) effects.push({ key: k, selector: '.' + k, effectId: `effects-${k}-rotout`, conditions: C, namedEffect: { type: 'FadeIn' }, reversed: true, delay: (i + 1) * T - IN, duration: IN, fill: 'forwards', triggerType: 'repeat' });
   });
+  ctx.interactions.push({ trigger: 'viewEnter', key: boxKey, selector: '.' + boxKey, params: { threshold: 0.2 }, conditions: C, effects });
 }
 
 // ---- block renderers: return { jsx, mb, mmb } and register CSS; placement done by caller via place(row,last)
@@ -368,7 +354,7 @@ function renderRotator(ctx, htmls, tone, row) {
   const g = (pad, rows) => `    min-width: --spx(0);\n${icWrap(`display: grid;\ngrid-template-columns: minmax(0px, 1fr);\ngrid-template-rows: ${rows};\npadding-top: ${pad};\npadding-bottom: ${pad};\npadding-left: ${pad};\npadding-right: ${pad}`)}`;
   ctx.L(ic, g('--spx(0)', htmls.map(() => 'auto').join(' ')));
   ctx.ML(ic, g('0px', 'auto'));
-  return { cls: box, keys: items.map((x) => x.cls), jsx: `<BoxContainer id="${box}" className="${box}" children={<InternalContainer className="${ic}">\n${items.map((x) => x.jsx).join('\n')}\n${rotStarter(ctx, box + 'st')}\n</InternalContainer>} />` };
+  return { cls: box, keys: items.map((x) => x.cls), jsx: `<BoxContainer id="${box}" className="${box}" children={<InternalContainer className="${ic}">\n${items.map((x) => x.jsx).join('\n')}\n</InternalContainer>} />` };
 }
 
 // Cards: a grid of boxes, each a column of text blocks.
@@ -426,7 +412,7 @@ function renderCards(ctx, b, tone) {
   const mcols = b.mrotate ? 1 : b.mcols || 1;
   ctx.L(ic, `    min-width: --spx(0);\n${icWrap(`display: grid;\ngrid-template-columns: ${cols(n)};\ngrid-template-rows: ${Array(rowsN).fill('auto').join(' ')};\nrow-gap: --spx(${gap});\ncolumn-gap: --spx(${gap});\npadding-top: --spx(0);\npadding-bottom: --spx(0);\npadding-left: --spx(0);\npadding-right: --spx(0)`)}`);
   ctx.ML(ic, `    min-width: --spx(0);\n${icWrap(`display: grid;\ngrid-template-columns: ${cols(mcols)};\ngrid-template-rows: ${b.mrotate ? 'auto' : Array(Math.ceil(items.length / mcols)).fill('auto').join(' ')};\nrow-gap: 14px;\ncolumn-gap: 14px;\npadding-top: 0px;\npadding-bottom: 0px;\npadding-left: 0px;\npadding-right: 0px`)}`);
-  if (b.mrotate) { rotLoop(ctx, box, rotKeys); out.push(rotStarter(ctx, box + 'st')); }
+  if (b.mrotate) rotLoop(ctx, box, rotKeys);
   return { cls: box, jsx: `<BoxContainer ${b.mrotate ? `id="${box}" ` : ''}className="${box}" children={<InternalContainer className="${ic}">\n${out.join('\n')}\n</InternalContainer>} />`, mb: b.mb ?? 0, mmb: b.mmb ?? 0 };
 }
 
