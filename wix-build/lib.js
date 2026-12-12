@@ -555,7 +555,7 @@ ${secs.join('\n')}
   for (const [sid, name] of Object.entries(ctx.anchors)) comps[sid] = { anchors: { type: 'AnchorInfo', id: 'anchors-' + sid, name } };
   const unmapped = JSON.stringify({ export: {}, components: comps }, null, 4);
   const interactions = ctx.interactions.length
-    ? `import type {IInteractionsServiceConfig} from '@wix/site-service-interactions'\n\nexport const interactions: IInteractionsServiceConfig = ${JSON.stringify({ version: 'v2', effects: {}, interactions: ctx.interactions }, null, 4)}\n`
+    ? `import type {IInteractionsServiceConfig} from '@wix/site-service-interactions'\n\nexport const interactions: IInteractionsServiceConfig = ${JSON.stringify({ effects: {}, interactions: ctx.interactions }, null, 4)}\n`
     : null;
   return { structure, layout, style, unmapped, interactions };
 }
