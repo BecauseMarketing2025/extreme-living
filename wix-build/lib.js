@@ -205,7 +205,7 @@ function renderEmbed(ctx, b) {
 function renderSteps(ctx, b, tone) {
   ctx.imports.add('BoxContainer');
   ctx.imports.add('InternalContainer');
-  const top = b.top ?? 64, mtop = b.mtop ?? 58;
+  const top = b.top ?? 16, mtop = b.mtop ?? 8; // Wix already offsets sticky items by its 50px banner
   const out = b.items.map((it, i) => {
     const cb = ctx.id('st');
     const cic = cb + 'ic';
