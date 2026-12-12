@@ -50,7 +50,7 @@ pages.push({
       blocks: [
         { t: 'eyebrow', x: 'How it works' },
         { t: 'h2', x: 'From raw land to rent, in five steps', w: '70%', mb: 40 },
-        { t: 'embed', url: EXPLAINER, label: 'Interactive drawing of the five steps, from land to tenants', h: 640, mh: 1150, mb: 56, mmb: 32 },
+        { t: 'embed', url: EXPLAINER, label: 'Interactive drawing of the five steps, from land to tenants', h: 1700, mh: 2300, mb: 56, mmb: 32 },
         { t: 'video', video: 'how-it-works', poster: 'how-it-works-poster.jpg', h: 610, mh: 210 },
       ] },
     { tone: 'dark', anchor: 'Portfolio',
