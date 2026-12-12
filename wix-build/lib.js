@@ -44,7 +44,7 @@ class Ctx {
     this.imports = new Set();
     this.anchors = {};
     this.interactions = [];
-    this.rot = new Set();
+    this.entries = [];
   }
   id(tag) {
     this.n += 1;
@@ -98,15 +98,22 @@ function bandItem(ctx, cls, row, o) {
   ctx.ML(cls, `    width: ${mw};\n    height: ${o.mh || 'auto'};\n    min-width: 0px;\n    grid-row: ${row} / ${row + 1};\n    grid-column: 1 / 2;\n    align-self: start;\n    justify-self: ${js};\n    margin-top: 0px;\n    margin-bottom: ${o.mmb}px;\n    margin-left: 0px;\n    margin-right: 0px;\n    position: relative${o.mextra ? ';\n' + o.mextra : ''}`);
 }
 
-// Mobile-only rotator: items stacked in one grid cell, each fading in for ROT_S seconds in turn.
+// Mobile-only rotator: items stacked in one grid cell; on phones each fades in for ROT_S seconds in turn
+// (a looping Wix time effect started when the box enters view). On desktop the entry is disabled.
 const ROT_S = 4;
-function rotateItem(ctx, cls, i, n) {
-  ctx.rot.add(n);
-  ctx.MS('.' + cls, `    animation: xlrot${n} ${n * ROT_S}s linear ${i * ROT_S}s infinite both`);
-}
-function rotKeyframes(n) {
-  const f = 100 / n, a = (x) => +(x).toFixed(2);
-  return `@keyframes xlrot${n} {\n    0% {\n        opacity: 0\n    }\n    ${a(f * 0.12)}% {\n        opacity: 1\n    }\n    ${a(f * 0.88)}% {\n        opacity: 1\n    }\n    ${a(f)}% {\n        opacity: 0\n    }\n    100% {\n        opacity: 0\n    }\n}`;
+const MOBILE_Q = '(max-width: 1023px)';
+const DESKTOP_Q = '(min-width: 1024px)';
+function rotEntry(ctx, ns, boxKey, keys, extraStyles = []) {
+  const n = keys.length, T = ROT_S * 1000, f = 1 / n, r = (x) => +x.toFixed(4);
+  const kf = [{ offset: 0, opacity: 0 }, { offset: r(f * 0.12), opacity: 1 }, { offset: r(f * 0.88), opacity: 1 }, { offset: r(f), opacity: 0 }, { offset: 1, opacity: 0 }];
+  ctx.entries.push({
+    namespace: ns,
+    disableWhen: [{ mediaQuery: DESKTOP_Q }],
+    styles: keys.slice(1).map((k) => ({ key: k, properties: { opacity: '0' } })).concat(extraStyles),
+    interact: { effects: {}, interactions: [{ trigger: 'viewEnter', key: boxKey, selector: '.' + boxKey, params: { threshold: 0.01 },
+      effects: keys.map((k, i) => ({ key: k, selector: '.' + k, effectId: `effects-${k}-rot`, duration: n * T, delay: i * T, iterations: 1000, fill: 'both', easing: 'linear',
+        keyframeEffect: { name: `xl-rot-${k}`, keyframes: kf } })) }] },
+  });
 }
 
 // ---- block renderers: return { jsx, mb, mmb } and register CSS; placement done by caller via place(row,last)
@@ -288,11 +295,13 @@ function renderExplainer(ctx, b, tone) {
     ];
     const rt = texts.map((t) => renderBlock(ctx, t, tone));
     rt[0].jsx = rt[0].jsx.replace('<WRichText className=', `<WRichText id="${rt[0].cls}" className=`);
-    // phones: the bullet list becomes one line at a time, fading to the next
-    rt[3].mextra = '    display: none';
     placeColumn(ctx, rt);
+    // phones: the bullet list becomes one line at a time, fading to the next
+    rt[3].jsx = rt[3].jsx.replace('<WRichText className=', `<WRichText id="${rt[3].cls}" className=`);
     const rot = renderRotator(ctx, it.list.map((l) => `<p><strong>${esc(l[0])}.</strong> ${esc(l[1])}</p>`), tone, 4);
     rt.push(rot);
+    rotEntry(ctx, cb, rot.cls, rot.keys, [{ key: rt[3].cls, properties: { display: 'none' } }]);
+    ctx.entries.push({ namespace: cb, disableWhen: [{ mediaQuery: MOBILE_Q }], styles: [{ key: rot.cls, properties: { display: 'none' } }], interact: { effects: {}, interactions: [] } });
     const last = i === N - 1;
     ctx.L(cb, `    width: 100%;\n    height: auto;\n    min-width: 0px;\n    grid-row: ${i + 1} / ${i + 2};\n    grid-column: 1 / 2;\n    align-self: stretch;\n    justify-self: stretch;\n    position: relative`);
     ctx.ML(cb, `    width: 100%;\n    height: auto;\n    min-width: 0px;\n    grid-row: ${i + 2} / ${i + 3};\n    grid-column: 1 / 2;\n    align-self: stretch;\n    justify-self: stretch;\n    position: relative`);
@@ -322,16 +331,16 @@ function renderRotator(ctx, htmls, tone, row) {
     const rule = `    width: 100%;\n    height: auto;\n    min-width: 0px;\n    grid-row: 1 / 2;\n    grid-column: 1 / 2;\n    align-self: start;\n    justify-self: stretch;\n    position: relative`;
     ctx.L(r.cls, rule);
     ctx.ML(r.cls, rule);
-    rotateItem(ctx, r.cls, i, htmls.length);
+    r.jsx = r.jsx.replace('<WRichText className=', `<WRichText id="${r.cls}" className=`);
     return r;
   });
   const place = `    width: 100%;\n    height: auto;\n    min-width: 0px;\n    grid-row: ${row} / ${row + 1};\n    grid-column: 1 / 2;\n    align-self: start;\n    justify-self: stretch;\n    position: relative`;
-  ctx.L(box, place + ';\n    display: none');
-  ctx.ML(box, place + ';\n    display: grid');
+  ctx.L(box, place);
+  ctx.ML(box, place);
   const g = (pad) => `    min-width: --spx(0);\n${icWrap(`display: grid;\ngrid-template-columns: minmax(0px, 1fr);\ngrid-template-rows: auto;\npadding-top: ${pad};\npadding-bottom: ${pad};\npadding-left: ${pad};\npadding-right: ${pad}`)}`;
   ctx.L(ic, g('--spx(0)'));
   ctx.ML(ic, g('0px'));
-  return { cls: box, jsx: `<BoxContainer className="${box}" children={<InternalContainer className="${ic}">\n${items.map((x) => x.jsx).join('\n')}\n</InternalContainer>} />` };
+  return { cls: box, keys: items.map((x) => x.cls), jsx: `<BoxContainer id="${box}" className="${box}" children={<InternalContainer className="${ic}">\n${items.map((x) => x.jsx).join('\n')}\n</InternalContainer>} />` };
 }
 
 // Cards: a grid of boxes, each a column of text blocks.
@@ -378,14 +387,14 @@ function renderCards(ctx, b, tone) {
     ctx.L(cb, `    width: 100%;\n    height: auto;\n    min-width: 0px;\n    grid-row: ${r} / ${r + 1};\n    grid-column: ${c} / ${c + 1};\n    align-self: stretch;\n    justify-self: stretch;\n    position: relative`);
     if (b.mrotate) {
       ctx.ML(cb, `    width: 100%;\n    height: auto;\n    min-width: 0px;\n    grid-row: 1 / 2;\n    grid-column: 1 / 2;\n    align-self: stretch;\n    justify-self: stretch;\n    position: relative`);
-      rotateItem(ctx, cb, i, items.length);
     } else ctx.ML(cb, `    width: 100%;\n    height: auto;\n    min-width: 0px;\n    grid-row: ${Math.floor(i / (b.mcols || 1)) + 1} / ${Math.floor(i / (b.mcols || 1)) + 2};\n    grid-column: ${(i % (b.mcols || 1)) + 1} / ${(i % (b.mcols || 1)) + 2};\n    align-self: stretch;\n    justify-self: stretch;\n    position: relative`);
-    return `<BoxContainer className="${cb}" children={<InternalContainer className="${cic}" backgroundLayer={[<Background className="${cbg}" />]}>\n${rendered.map((x) => x.jsx).join('\n')}\n</InternalContainer>} />`;
+    return `<BoxContainer ${b.mrotate ? `id="${cb}" ` : ''}className="${cb}" children={<InternalContainer className="${cic}" backgroundLayer={[<Background className="${cbg}" />]}>\n${rendered.map((x) => x.jsx).join('\n')}\n</InternalContainer>} />`;
   });
   const mcols = b.mrotate ? 1 : b.mcols || 1;
   ctx.L(ic, `    min-width: --spx(0);\n${icWrap(`display: grid;\ngrid-template-columns: ${cols(n)};\ngrid-template-rows: ${Array(rowsN).fill('auto').join(' ')};\nrow-gap: --spx(${gap});\ncolumn-gap: --spx(${gap});\npadding-top: --spx(0);\npadding-bottom: --spx(0);\npadding-left: --spx(0);\npadding-right: --spx(0)`)}`);
   ctx.ML(ic, `    min-width: --spx(0);\n${icWrap(`display: grid;\ngrid-template-columns: ${cols(mcols)};\ngrid-template-rows: ${b.mrotate ? 'auto' : Array(Math.ceil(items.length / mcols)).fill('auto').join(' ')};\nrow-gap: 14px;\ncolumn-gap: 14px;\npadding-top: 0px;\npadding-bottom: 0px;\npadding-left: 0px;\npadding-right: 0px`)}`);
-  return { cls: box, jsx: `<BoxContainer className="${box}" children={<InternalContainer className="${ic}">\n${out.join('\n')}\n</InternalContainer>} />`, mb: b.mb ?? 0, mmb: b.mmb ?? 0 };
+  if (b.mrotate) rotEntry(ctx, box, box, out.map((x) => x.match(/id="([^"]+)"/)[1]));
+  return { cls: box, jsx: `<BoxContainer ${b.mrotate ? `id="${box}" ` : ''}className="${box}" children={<InternalContainer className="${ic}">\n${out.join('\n')}\n</InternalContainer>} />`, mb: b.mb ?? 0, mmb: b.mmb ?? 0 };
 }
 
 // Place a list of rendered blocks into a one-column grid container (section canvas or cell)
@@ -590,12 +599,15 @@ ${secs.join('\n')}
     grid-column: 1 / -1
 }`;
   const layout = `${pageRules}\n${ctx.layout.join('\n')}\n@media (${MQ}) {\n${ctx.mlayout.join('\n')}\n}\n`;
-  const style = `.${pageBg} {\n    --spx-ref-width: 1280;\n    --spx-resolver-type: scale;\n    --backgroundColor: var(--wst-base-1-color);\n    --backgroundImage: none\n}\n${ctx.style.join('\n')}\n${[...ctx.rot].map(rotKeyframes).join('\n')}${ctx.rot.size ? '\n' : ''}${ctx.mstyle.length ? `@media (${MQ}) {\n${ctx.mstyle.join('\n')}\n}\n` : ''}`;
+  const style = `.${pageBg} {\n    --spx-ref-width: 1280;\n    --spx-resolver-type: scale;\n    --backgroundColor: var(--wst-base-1-color);\n    --backgroundImage: none\n}\n${ctx.style.join('\n')}\n${ctx.mstyle.length ? `@media (${MQ}) {\n${ctx.mstyle.join('\n')}\n}\n` : ''}`;
   const comps = {};
   for (const [sid, name] of Object.entries(ctx.anchors)) comps[sid] = { anchors: { type: 'AnchorInfo', id: 'anchors-' + sid, name } };
   const unmapped = JSON.stringify({ export: {}, components: comps }, null, 4);
-  const interactions = ctx.interactions.length
-    ? `import type {IInteractionsServiceConfig} from '@wix/site-service-interactions'\n\nexport const interactions: IInteractionsServiceConfig = ${JSON.stringify({ effects: {}, interactions: ctx.interactions }, null, 4)}\n`
+  const cfg = ctx.entries.length
+    ? { entries: [{ interact: { effects: {}, interactions: ctx.interactions } }, ...ctx.entries] }
+    : { effects: {}, interactions: ctx.interactions };
+  const interactions = ctx.interactions.length || ctx.entries.length
+    ? `import type {IInteractionsServiceConfig} from '@wix/site-service-interactions'\n\nexport const interactions: IInteractionsServiceConfig = ${JSON.stringify(cfg, null, 4)}\n`
     : null;
   return { structure, layout, style, unmapped, interactions };
 }

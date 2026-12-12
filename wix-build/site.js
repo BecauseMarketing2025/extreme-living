@@ -10,7 +10,7 @@ pages.push({
   slug: '(home)', id: 'c1dmp', prefix: 'h', title: 'Home',
   seo: { title: 'Xtreme Living | The Million Dollar Portfolio Program', description: 'Self-funded luxury rentals. Down payment subsidized, tenants found for you, portfolio built. Fifteen Beyond Brix homes in five years.' },
   sections: [
-    { tone: 'dark', bgImage: 'hero.jpg', mediaOpacity: 0.55, focusX: 70, minH: 720, mminHcss: 'min(560px, calc(100svh - 120px))', vcenter: true, padT: 140, padB: 120, mpadT: 48, mpadB: 40, anchor: 'Top',
+    { tone: 'dark', bgImage: 'hero.jpg', mediaOpacity: 0.55, focusX: 70, minH: 720, mminHcss: '0px', vcenter: true, padT: 140, padB: 120, mpadT: 48, mpadB: 40, anchor: 'Top',
       blocks: [
         { t: 'eyebrow', x: 'The Million Dollar Portfolio Program' },
         { t: 'h1', x: 'Self-funded luxury rentals.', w: '62%' },
