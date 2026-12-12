@@ -21,12 +21,12 @@ const { chromium } = require('playwright-core');
     const r = { errs };
     r.hero = await page.evaluate(() => { const s = document.querySelector('h1').closest('section'); const b = s.getBoundingClientRect(); const btn = [...document.querySelectorAll('a,button')].find((a) => /Check eligibility/.test(a.textContent) && a.getBoundingClientRect().height > 0); return { top: Math.round(b.top), bottom: Math.round(b.bottom), cta: btn ? Math.round(btn.getBoundingClientRect().bottom) : null, vh: innerHeight }; });
     r.stats = [];
-    for (let t = 0; t < 6; t++) { r.stats.push(await page.evaluate(eff, stats)); if (name === 'phone' && t === 0) await page.screenshot({ path: `${out}/hero.jpg`, type: 'jpeg', quality: 70 }); await page.waitForTimeout(1500); }
+    for (let t = 0; t < 18; t++) { r.stats.push(await page.evaluate(eff, stats)); if (name === 'phone' && t === 0) await page.screenshot({ path: `${out}/hero.jpg`, type: 'jpeg', quality: 70 }); await page.waitForTimeout(500); }
     const y = await page.evaluate((t) => { const el = [...document.querySelectorAll('strong')].find((e) => e.textContent.startsWith(t)); return el ? el.getBoundingClientRect().top + scrollY : -1; }, b1[0]);
     await page.evaluate((yy) => window.scrollTo(0, yy - innerHeight + 160), y);
     await page.waitForTimeout(800);
     r.bullets = [];
-    for (let t = 0; t < 8; t++) { r.bullets.push(await page.evaluate(eff, b1)); if (name === 'phone' && t === 1) await page.screenshot({ path: `${out}/bullets.jpg`, type: 'jpeg', quality: 70 }); await page.waitForTimeout(1500); }
+    for (let t = 0; t < 18; t++) { r.bullets.push(await page.evaluate(eff, b1)); if (name === 'phone' && t === 3) await page.screenshot({ path: `${out}/bullets.jpg`, type: 'jpeg', quality: 70 }); await page.waitForTimeout(500); }
     r.sw = await page.evaluate(() => document.documentElement.scrollWidth);
     res[name] = r;
     await ctx.close();
