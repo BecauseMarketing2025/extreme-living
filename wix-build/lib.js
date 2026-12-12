@@ -156,7 +156,7 @@ function renderImage(ctx, b) {
   ctx.S('.' + cls, '    --opacity: 1');
   return {
     cls,
-    jsx: `<Image id="${cls}" className="${cls}" displayMode={"fill"} image={{ name: ${jstr(b.src)}, uri: ${jstr(m.uri)}, width: ${m.w}, height: ${m.h}, alt: ${jstr(b.alt || '')}, type: 'Builder.Image' }} />`,
+    jsx: `<Image id="${cls}" className="${cls}" displayMode={${jstr(b.fit ? 'fit' : 'fill')}} image={{ name: ${jstr(b.src)}, uri: ${jstr(m.uri)}, width: ${m.w}, height: ${m.h}, alt: ${jstr(b.alt || '')}, type: 'Builder.Image' }} />`,
     mb: b.mb ?? 0,
     mmb: b.mmb ?? 0,
     h: b.h || 480,
@@ -246,12 +246,12 @@ function renderSteps(ctx, b, tone) {
 function renderExplainer(ctx, b, tone) {
   ctx.imports.add('BoxContainer');
   ctx.imports.add('InternalContainer');
-  const N = b.items.length, h = b.h || 420, mh = b.mh || 262;
+  const N = b.items.length, h = b.h || 560, mh = b.mh || 380;
   const box = ctx.id('ex'), ic = box + 'ic', stage = ctx.id('exs'), sic = stage + 'ic', sbg = stage + 'bg';
   ctx.imports.add('Background');
   // stacked sheets
   const sheets = b.items.map((it, i) => {
-    const im = renderImage(ctx, { src: it.img, alt: i === 0 ? 'Drawing of the program, sheet by sheet: ' + b.items.map((x) => x.title).join(', ') : '' });
+    const im = renderImage(ctx, { fit: true, src: it.img, alt: i === 0 ? 'Drawing of the program, sheet by sheet: ' + b.items.map((x) => x.title).join(', ') : '' });
     const rule = (hh) => `    width: 100%;\n    height: ${hh};\n    min-width: 0px;\n    grid-row: 1 / 2;\n    grid-column: 1 / 2;\n    align-self: start;\n    justify-self: stretch;\n    position: relative`;
     ctx.L(im.cls, rule(`--spx(${h})`));
     ctx.ML(im.cls, rule(`${mh}px`));
@@ -260,9 +260,9 @@ function renderExplainer(ctx, b, tone) {
   bgLayout(ctx, sbg);
   bgPaint(ctx, sbg, TONES[tone].bg);
   ctx.L(stage, `    width: 100%;\n    height: auto;\n    min-width: 0px;\n    grid-row: 1 / ${N + 1};\n    grid-column: 2 / 3;\n    align-self: start;\n    justify-self: stretch;\n    position: sticky;\n    top: ${b.top ?? 16}px;\n    z-index: 1`);
-  ctx.ML(stage, `    width: 100%;\n    height: auto;\n    min-width: 0px;\n    grid-row: 1 / 2;\n    grid-column: 1 / 2;\n    align-self: start;\n    justify-self: stretch;\n    position: sticky;\n    top: ${b.mtop ?? 8}px;\n    z-index: 1`);
+  ctx.ML(stage, `    width: 100%;\n    height: auto;\n    min-width: 0px;\n    grid-row: 1 / 2;\n    grid-column: 1 / 2;\n    align-self: start;\n    justify-self: stretch;\n    position: sticky;\n    top: ${b.mtop ?? 0}px;\n    z-index: 1`);
   ctx.L(sic, `    min-width: --spx(0);\n${icWrap(`display: grid;\ngrid-template-columns: minmax(0px, 1fr);\ngrid-template-rows: auto;\npadding-top: --spx(0);\npadding-bottom: --spx(0);\npadding-left: --spx(0);\npadding-right: --spx(0)`)}`);
-  ctx.ML(sic, `    min-width: --spx(0);\n${icWrap(`display: grid;\ngrid-template-columns: minmax(0px, 1fr);\ngrid-template-rows: auto;\npadding-top: 0px;\npadding-bottom: 14px;\npadding-left: 0px;\npadding-right: 0px`)}`);
+  ctx.ML(sic, `    min-width: --spx(0);\n${icWrap(`display: grid;\ngrid-template-columns: minmax(0px, 1fr);\ngrid-template-rows: auto;\npadding-top: 10px;\npadding-bottom: 18px;\npadding-left: 0px;\npadding-right: 0px`)}`);
   const stageJsx = `<BoxContainer className="${stage}" children={<InternalContainer className="${sic}" backgroundLayer={[<Background className="${sbg}" />]}>\n${sheets.map((x) => x.jsx).join('\n')}\n</InternalContainer>} />`;
   // steps
   const steps = b.items.map((it, i) => {
@@ -275,18 +275,19 @@ function renderExplainer(ctx, b, tone) {
       { t: 'p', html: '<ul>' + it.list.map((l) => `<li><p><strong>${esc(l[0])}.</strong> ${esc(l[1])}</p></li>`).join('') + '</ul>', mb: 0, mmb: 0 },
     ];
     const rt = texts.map((t) => renderBlock(ctx, t, tone));
+    rt[0].jsx = rt[0].jsx.replace('<WRichText className=', `<WRichText id="${rt[0].cls}" className=`);
     placeColumn(ctx, rt);
     const last = i === N - 1;
     ctx.L(cb, `    width: 100%;\n    height: auto;\n    min-width: 0px;\n    grid-row: ${i + 1} / ${i + 2};\n    grid-column: 1 / 2;\n    align-self: stretch;\n    justify-self: stretch;\n    position: relative`);
     ctx.ML(cb, `    width: 100%;\n    height: auto;\n    min-width: 0px;\n    grid-row: ${i + 2} / ${i + 3};\n    grid-column: 1 / 2;\n    align-self: stretch;\n    justify-self: stretch;\n    position: relative`);
-    ctx.L(cic, `    min-width: --spx(0);\n    min-height: --spx(${last ? 420 : b.stepH || 560});\n${icWrap(`display: grid;\ngrid-template-columns: minmax(0px, 1fr);\ngrid-template-rows: ${rowsBands(rt.length)};\npadding-top: --spx(${i ? 40 : 24});\npadding-bottom: --spx(24);\npadding-left: --spx(0);\npadding-right: --spx(0)`)}`);
-    ctx.ML(cic, `    min-width: --spx(0);\n    min-height: ${last ? 300 : b.mstepH || 460}px;\n${icWrap(`display: grid;\ngrid-template-columns: minmax(0px, 1fr);\ngrid-template-rows: ${rowsBands(rt.length)};\npadding-top: ${i ? 28 : 12}px;\npadding-bottom: 12px;\npadding-left: 0px;\npadding-right: 0px`)}`);
+    ctx.L(cic, `    min-width: --spx(0);\n    min-height: --spx(${last ? 360 : b.stepH || 460});\n${icWrap(`display: grid;\ngrid-template-columns: minmax(0px, 1fr);\ngrid-template-rows: ${rowsBands(rt.length)};\npadding-top: --spx(${i ? 40 : 24});\npadding-bottom: --spx(24);\npadding-left: --spx(0);\npadding-right: --spx(0)`)}`);
+    ctx.ML(cic, `    min-width: --spx(0);\n    min-height: ${last ? 240 : b.mstepH || 0}px;\n${icWrap(`display: grid;\ngrid-template-columns: minmax(0px, 1fr);\ngrid-template-rows: ${rowsBands(rt.length)};\npadding-top: ${i ? 44 : 20}px;\npadding-bottom: 8px;\npadding-left: 0px;\npadding-right: 0px`)}`);
     if (i > 0) {
       ctx.interactions.push({
-        trigger: 'viewProgress', key: cb, selector: '.' + cb,
+        trigger: 'viewProgress', key: rt[0].cls, selector: '.' + rt[0].cls,
         effects: [{ key: sheets[i].cls, selector: '.' + sheets[i].cls, effectId: `effects-${sheets[i].cls}-sheet`, fill: 'both',
-          rangeStart: { name: 'cover', offset: { value: b.from ?? 26, unit: 'percentage' } },
-          rangeEnd: { name: 'cover', offset: { value: b.to ?? 36, unit: 'percentage' } },
+          rangeStart: { name: 'cover', offset: { value: b.from ?? 36, unit: 'percentage' } },
+          rangeEnd: { name: 'cover', offset: { value: b.to ?? 46, unit: 'percentage' } },
           namedEffect: { type: 'FadeScroll', range: 'in', opacity: 0 } }],
       });
     }
