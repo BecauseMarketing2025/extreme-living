@@ -290,7 +290,7 @@ function renderExplainer(ctx, b, tone) {
           namedEffect: { type: 'FadeScroll', range: 'in', opacity: 0 } }],
       });
     }
-    return `<BoxContainer className="${cb}" children={<InternalContainer className="${cic}">\n${rt.map((x) => x.jsx).join('\n')}\n</InternalContainer>} />`;
+    return `<BoxContainer id="${cb}" className="${cb}" children={<InternalContainer className="${cic}">\n${rt.map((x) => x.jsx).join('\n')}\n</InternalContainer>} />`;
   });
   ctx.L(ic, `    min-width: --spx(0);\n${icWrap(`display: grid;\ngrid-template-columns: minmax(0px, 5fr) minmax(0px, 7fr);\ngrid-template-rows: ${Array(N).fill('auto').join(' ')};\ncolumn-gap: --spx(64);\nrow-gap: --spx(0);\npadding-top: --spx(0);\npadding-bottom: --spx(0);\npadding-left: --spx(0);\npadding-right: --spx(0)`)}`);
   ctx.ML(ic, `    min-width: --spx(0);\n${icWrap(`display: grid;\ngrid-template-columns: minmax(0px, 1fr);\ngrid-template-rows: ${Array(N + 1).fill('auto').join(' ')};\ncolumn-gap: 0px;\nrow-gap: 0px;\npadding-top: 0px;\npadding-bottom: 0px;\npadding-left: 0px;\npadding-right: 0px`)}`);
