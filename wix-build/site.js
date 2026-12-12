@@ -10,13 +10,13 @@ pages.push({
   slug: '(home)', id: 'c1dmp', prefix: 'h', title: 'Home',
   seo: { title: 'Xtreme Living | The Million Dollar Portfolio Program', description: 'Self-funded luxury rentals. Down payment subsidized, tenants found for you, portfolio built. Fifteen Beyond Brix homes in five years.' },
   sections: [
-    { tone: 'dark', bgImage: 'hero.jpg', mediaOpacity: 0.55, focusX: 70, minH: 720, mminH: 560, vcenter: true, padT: 140, padB: 120, mpadT: 96, anchor: 'Top',
+    { tone: 'dark', bgImage: 'hero.jpg', mediaOpacity: 0.55, focusX: 70, minH: 720, mminHcss: 'min(560px, calc(100svh - 120px))', vcenter: true, padT: 140, padB: 120, mpadT: 48, mpadB: 40, anchor: 'Top',
       blocks: [
         { t: 'eyebrow', x: 'The Million Dollar Portfolio Program' },
         { t: 'h1', x: 'Self-funded luxury rentals.', w: '62%' },
         { t: 'lead', x: 'Down payment subsidized. Tenants found for you. Portfolio built.', w: '48%' },
         { t: 'buttons', mb: 56, mmb: 40, items: [{ label: 'Check eligibility', href: APPLY }, { label: 'How it works', href: '/program' }] },
-        { t: 'cards', cols: 3, mcols: 1, card: 'rgba(11, 23, 41, 0.55)', pad: 24, gap: 16, w: '70%', items: [
+        { t: 'cards', cols: 3, mcols: 1, mrotate: true, card: 'rgba(11, 23, 41, 0.55)', pad: 24, gap: 16, w: '70%', items: [
           { stat: '$0 down', text: 'On qualifying packages' },
           { stat: '21–30 days', text: 'To assemble each home' },
           { stat: 'Tenants placed', text: 'For you, from day one' }] },

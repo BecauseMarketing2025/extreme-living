@@ -44,6 +44,7 @@ class Ctx {
     this.imports = new Set();
     this.anchors = {};
     this.interactions = [];
+    this.rot = new Set();
   }
   id(tag) {
     this.n += 1;
@@ -95,6 +96,17 @@ function bandItem(ctx, cls, row, o) {
   const js = o.center ? 'center' : 'start';
   ctx.L(cls, `    width: ${w};\n    height: ${o.h || 'auto'};\n    min-width: 0px;\n    grid-row: ${row} / ${row + 1};\n    grid-column: 1 / 2;\n    align-self: start;\n    justify-self: ${js};\n    margin-top: --spx(0);\n    margin-bottom: --spx(${o.mb});\n    margin-left: --spx(0);\n    margin-right: --spx(0);\n    position: relative${o.extra ? ';\n' + o.extra : ''}`);
   ctx.ML(cls, `    width: ${mw};\n    height: ${o.mh || 'auto'};\n    min-width: 0px;\n    grid-row: ${row} / ${row + 1};\n    grid-column: 1 / 2;\n    align-self: start;\n    justify-self: ${js};\n    margin-top: 0px;\n    margin-bottom: ${o.mmb}px;\n    margin-left: 0px;\n    margin-right: 0px;\n    position: relative${o.mextra ? ';\n' + o.mextra : ''}`);
+}
+
+// Mobile-only rotator: items stacked in one grid cell, each fading in for ROT_S seconds in turn.
+const ROT_S = 4;
+function rotateItem(ctx, cls, i, n) {
+  ctx.rot.add(n);
+  ctx.MS('.' + cls, `    animation: xlrot${n} ${n * ROT_S}s linear ${i * ROT_S}s infinite both`);
+}
+function rotKeyframes(n) {
+  const f = 100 / n, a = (x) => +(x).toFixed(2);
+  return `@keyframes xlrot${n} {\n    0% {\n        opacity: 0\n    }\n    ${a(f * 0.12)}% {\n        opacity: 1\n    }\n    ${a(f * 0.88)}% {\n        opacity: 1\n    }\n    ${a(f)}% {\n        opacity: 0\n    }\n    100% {\n        opacity: 0\n    }\n}`;
 }
 
 // ---- block renderers: return { jsx, mb, mmb } and register CSS; placement done by caller via place(row,last)
@@ -276,7 +288,11 @@ function renderExplainer(ctx, b, tone) {
     ];
     const rt = texts.map((t) => renderBlock(ctx, t, tone));
     rt[0].jsx = rt[0].jsx.replace('<WRichText className=', `<WRichText id="${rt[0].cls}" className=`);
+    // phones: the bullet list becomes one line at a time, fading to the next
+    rt[3].mextra = '    display: none';
     placeColumn(ctx, rt);
+    const rot = renderRotator(ctx, it.list.map((l) => `<p><strong>${esc(l[0])}.</strong> ${esc(l[1])}</p>`), tone, 4);
+    rt.push(rot);
     const last = i === N - 1;
     ctx.L(cb, `    width: 100%;\n    height: auto;\n    min-width: 0px;\n    grid-row: ${i + 1} / ${i + 2};\n    grid-column: 1 / 2;\n    align-self: stretch;\n    justify-self: stretch;\n    position: relative`);
     ctx.ML(cb, `    width: 100%;\n    height: auto;\n    min-width: 0px;\n    grid-row: ${i + 2} / ${i + 3};\n    grid-column: 1 / 2;\n    align-self: stretch;\n    justify-self: stretch;\n    position: relative`);
@@ -296,6 +312,26 @@ function renderExplainer(ctx, b, tone) {
   ctx.L(ic, `    min-width: --spx(0);\n${icWrap(`display: grid;\ngrid-template-columns: minmax(0px, 5fr) minmax(0px, 7fr);\ngrid-template-rows: ${Array(N).fill('auto').join(' ')};\ncolumn-gap: --spx(64);\nrow-gap: --spx(0);\npadding-top: --spx(0);\npadding-bottom: --spx(0);\npadding-left: --spx(0);\npadding-right: --spx(0)`)}`);
   ctx.ML(ic, `    min-width: --spx(0);\n${icWrap(`display: grid;\ngrid-template-columns: minmax(0px, 1fr);\ngrid-template-rows: ${Array(N + 1).fill('auto').join(' ')};\ncolumn-gap: 0px;\nrow-gap: 0px;\npadding-top: 0px;\npadding-bottom: 0px;\npadding-left: 0px;\npadding-right: 0px`)}`);
   return { cls: box, jsx: `<BoxContainer className="${box}" children={<InternalContainer className="${ic}">\n${stageJsx}\n${steps.join('\n')}\n</InternalContainer>} />`, mb: b.mb ?? 0, mmb: b.mmb ?? 0 };
+}
+
+// A box shown on phones only: text items stacked in one cell, rotating with a fade.
+function renderRotator(ctx, htmls, tone, row) {
+  const box = ctx.id('rot'), ic = box + 'ic';
+  const items = htmls.map((h, i) => {
+    const r = renderBlock(ctx, { t: 'p', html: h }, tone);
+    const rule = `    width: 100%;\n    height: auto;\n    min-width: 0px;\n    grid-row: 1 / 2;\n    grid-column: 1 / 2;\n    align-self: start;\n    justify-self: stretch;\n    position: relative`;
+    ctx.L(r.cls, rule);
+    ctx.ML(r.cls, rule);
+    rotateItem(ctx, r.cls, i, htmls.length);
+    return r;
+  });
+  const place = `    width: 100%;\n    height: auto;\n    min-width: 0px;\n    grid-row: ${row} / ${row + 1};\n    grid-column: 1 / 2;\n    align-self: start;\n    justify-self: stretch;\n    position: relative`;
+  ctx.L(box, place + ';\n    display: none');
+  ctx.ML(box, place + ';\n    display: grid');
+  const g = (pad) => `    min-width: --spx(0);\n${icWrap(`display: grid;\ngrid-template-columns: minmax(0px, 1fr);\ngrid-template-rows: auto;\npadding-top: ${pad};\npadding-bottom: ${pad};\npadding-left: ${pad};\npadding-right: ${pad}`)}`;
+  ctx.L(ic, g('--spx(0)'));
+  ctx.ML(ic, g('0px'));
+  return { cls: box, jsx: `<BoxContainer className="${box}" children={<InternalContainer className="${ic}">\n${items.map((x) => x.jsx).join('\n')}\n</InternalContainer>} />` };
 }
 
 // Cards: a grid of boxes, each a column of text blocks.
@@ -340,12 +376,15 @@ function renderCards(ctx, b, tone) {
     bgLayout(ctx, cbg);
     bgPaint(ctx, cbg, imgFlush && b.flush ? 'transparent' : cardColor);
     ctx.L(cb, `    width: 100%;\n    height: auto;\n    min-width: 0px;\n    grid-row: ${r} / ${r + 1};\n    grid-column: ${c} / ${c + 1};\n    align-self: stretch;\n    justify-self: stretch;\n    position: relative`);
-    ctx.ML(cb, `    width: 100%;\n    height: auto;\n    min-width: 0px;\n    grid-row: ${Math.floor(i / (b.mcols || 1)) + 1} / ${Math.floor(i / (b.mcols || 1)) + 2};\n    grid-column: ${(i % (b.mcols || 1)) + 1} / ${(i % (b.mcols || 1)) + 2};\n    align-self: stretch;\n    justify-self: stretch;\n    position: relative`);
+    if (b.mrotate) {
+      ctx.ML(cb, `    width: 100%;\n    height: auto;\n    min-width: 0px;\n    grid-row: 1 / 2;\n    grid-column: 1 / 2;\n    align-self: stretch;\n    justify-self: stretch;\n    position: relative`);
+      rotateItem(ctx, cb, i, items.length);
+    } else ctx.ML(cb, `    width: 100%;\n    height: auto;\n    min-width: 0px;\n    grid-row: ${Math.floor(i / (b.mcols || 1)) + 1} / ${Math.floor(i / (b.mcols || 1)) + 2};\n    grid-column: ${(i % (b.mcols || 1)) + 1} / ${(i % (b.mcols || 1)) + 2};\n    align-self: stretch;\n    justify-self: stretch;\n    position: relative`);
     return `<BoxContainer className="${cb}" children={<InternalContainer className="${cic}" backgroundLayer={[<Background className="${cbg}" />]}>\n${rendered.map((x) => x.jsx).join('\n')}\n</InternalContainer>} />`;
   });
-  const mcols = b.mcols || 1;
+  const mcols = b.mrotate ? 1 : b.mcols || 1;
   ctx.L(ic, `    min-width: --spx(0);\n${icWrap(`display: grid;\ngrid-template-columns: ${cols(n)};\ngrid-template-rows: ${Array(rowsN).fill('auto').join(' ')};\nrow-gap: --spx(${gap});\ncolumn-gap: --spx(${gap});\npadding-top: --spx(0);\npadding-bottom: --spx(0);\npadding-left: --spx(0);\npadding-right: --spx(0)`)}`);
-  ctx.ML(ic, `    min-width: --spx(0);\n${icWrap(`display: grid;\ngrid-template-columns: ${cols(mcols)};\ngrid-template-rows: ${Array(Math.ceil(items.length / mcols)).fill('auto').join(' ')};\nrow-gap: 14px;\ncolumn-gap: 14px;\npadding-top: 0px;\npadding-bottom: 0px;\npadding-left: 0px;\npadding-right: 0px`)}`);
+  ctx.ML(ic, `    min-width: --spx(0);\n${icWrap(`display: grid;\ngrid-template-columns: ${cols(mcols)};\ngrid-template-rows: ${b.mrotate ? 'auto' : Array(Math.ceil(items.length / mcols)).fill('auto').join(' ')};\nrow-gap: 14px;\ncolumn-gap: 14px;\npadding-top: 0px;\npadding-bottom: 0px;\npadding-left: 0px;\npadding-right: 0px`)}`);
   return { cls: box, jsx: `<BoxContainer className="${box}" children={<InternalContainer className="${ic}">\n${out.join('\n')}\n</InternalContainer>} />`, mb: b.mb ?? 0, mmb: b.mmb ?? 0 };
 }
 
@@ -358,7 +397,7 @@ function placeColumn(ctx, rendered) {
     if (rb.image) {
       bandItem(ctx, rb.cls, j + 1, { mb, mmb, h: `--spx(${rb.h})`, mh: `${rb.mh}px` });
     } else {
-      bandItem(ctx, rb.cls, j + 1, { mb, mmb, w: rb.w || '100%', mw: rb.mw || '100%', center: rb.center, extra: rb.extra, mextra: rb.extra });
+      bandItem(ctx, rb.cls, j + 1, { mb, mmb, w: rb.w || '100%', mw: rb.mw || '100%', center: rb.center, extra: rb.extra, mextra: rb.mextra ?? rb.extra });
     }
   });
 }
@@ -421,7 +460,7 @@ function section(ctx, spec, idx) {
     });
     placeColumn(ctx, rendered);
     ctx.L(ic, `    width: 100%;\n    min-height: --spx(${spec.minH || 0});\n${icWrap(`display: grid;\ngrid-template-columns: minmax(0px, 1fr);\ngrid-template-rows: ${rowsBands(rendered.length)};\npadding-top: --spx(${padT});\npadding-bottom: --spx(${padB});\npadding-left: --spx(${padX});\npadding-right: --spx(${padX});\n--content-max-width: var(--contentMaxWidth, 99999999999px)`)}`);
-    ctx.ML(ic, `    width: 100%;\n    min-height: ${spec.mminH || (spec.bgImage ? 520 : 0)}px;\n${icWrap(`display: grid;\ngrid-template-columns: minmax(0px, 1fr);\ngrid-template-rows: ${rowsBands(rendered.length)};\npadding-top: ${mpadT}px;\npadding-bottom: ${mpadB}px;\npadding-left: 20px;\npadding-right: 20px;\n--content-max-width: var(--contentMaxWidth, 99999999999px)`)}`);
+    ctx.ML(ic, `    width: 100%;\n    min-height: ${spec.mminHcss || (spec.mminH || (spec.bgImage ? 520 : 0)) + 'px'};\n${icWrap(`display: grid;\ngrid-template-columns: minmax(0px, 1fr);\ngrid-template-rows: ${rowsBands(rendered.length)};\npadding-top: ${mpadT}px;\npadding-bottom: ${mpadB}px;\npadding-left: 20px;\npadding-right: 20px;\n--content-max-width: var(--contentMaxWidth, 99999999999px)`)}`);
     inner = rendered.map((x) => x.jsx).join('\n');
   }
   return `<Section id="${sid}" className="${sid}">\n<InternalContainer className="${ic}" backgroundLayer={[${bgJsx}]}>\n${inner}\n</InternalContainer>\n</Section>`;
@@ -551,7 +590,7 @@ ${secs.join('\n')}
     grid-column: 1 / -1
 }`;
   const layout = `${pageRules}\n${ctx.layout.join('\n')}\n@media (${MQ}) {\n${ctx.mlayout.join('\n')}\n}\n`;
-  const style = `.${pageBg} {\n    --spx-ref-width: 1280;\n    --spx-resolver-type: scale;\n    --backgroundColor: var(--wst-base-1-color);\n    --backgroundImage: none\n}\n${ctx.style.join('\n')}\n${ctx.mstyle.length ? `@media (${MQ}) {\n${ctx.mstyle.join('\n')}\n}\n` : ''}`;
+  const style = `.${pageBg} {\n    --spx-ref-width: 1280;\n    --spx-resolver-type: scale;\n    --backgroundColor: var(--wst-base-1-color);\n    --backgroundImage: none\n}\n${ctx.style.join('\n')}\n${[...ctx.rot].map(rotKeyframes).join('\n')}${ctx.rot.size ? '\n' : ''}${ctx.mstyle.length ? `@media (${MQ}) {\n${ctx.mstyle.join('\n')}\n}\n` : ''}`;
   const comps = {};
   for (const [sid, name] of Object.entries(ctx.anchors)) comps[sid] = { anchors: { type: 'AnchorInfo', id: 'anchors-' + sid, name } };
   const unmapped = JSON.stringify({ export: {}, components: comps }, null, 4);
