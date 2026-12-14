@@ -3,7 +3,7 @@
 # Regenerates a page from the repo at <new-sha> and merges unmapped.json against <old-sha>'s output.
 set -e
 NEW=$1; OLD=$2; PG=${3:-(home)}
-R=https://raw.githubusercontent.com/BedheadMarketing2025/extreme-living
+R=https://raw.githubusercontent.com/BecauseMarketing2025/extreme-living
 for S in $NEW $OLD; do
   mkdir -p /tmp/g/$S && cd /tmp/g/$S
   for f in lib.js site.js gen.js media.json; do [ -s $f ] || curl -sfL $R/$S/wix-build/$f -o $f; done
