@@ -4,11 +4,11 @@ import clsx from 'clsx';
 import styles from './xl-site.module.css';
 import type { XlSiteProps } from './xl-site.props';
 
-// The Xtreme Living site is kept in GitHub (BedheadMarketing/extreme-living, branch live-site, folder site/).
+// The Xtreme Living site is kept in GitHub (BedheadMarketing2025/extreme-living, branch live-site, folder site/).
 // This component defines a custom element, <xl-site>, that loads that page from GitHub and runs it in place,
 // so pushing to the branch updates the live site (raw.githubusercontent caches about 5 minutes; media comes
 // through jsDelivr).
-const REPO = 'BedheadMarketing/extreme-living';
+const REPO = 'BedheadMarketing2025/extreme-living';
 const BRANCH = 'live-site';
 const RAW = `https://raw.githubusercontent.com/${REPO}/${BRANCH}/site/`;
 const CDN = `https://cdn.jsdelivr.net/gh/${REPO}@${BRANCH}/site/`;

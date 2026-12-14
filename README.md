@@ -4,7 +4,7 @@
 (source in `embed/xl-site/`, installed in the Wix site as site code), which loads
 `site/index.html` from this branch and runs it in place. Push to `live-site` to update the live site:
 the page refreshes within about 5 minutes; changed images and videos come through jsDelivr
-(give a changed file a new name, or purge `https://purge.jsdelivr.net/gh/BedheadMarketing/extreme-living@live-site/site/<path>`).
+(give a changed file a new name, or purge `https://purge.jsdelivr.net/gh/BedheadMarketing2025/extreme-living@live-site/site/<path>`).
 
 Changes made for the embed (keep them when replacing `site/index.html` with a new prototype export):
 - CSS `vh` units are `svh` (stable on iPhone while the browser bars move).
