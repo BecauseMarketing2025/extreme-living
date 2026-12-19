@@ -10,3 +10,5 @@ Changes made for the embed (keep them when replacing `site/index.html` with a ne
 - CSS `vh` units are `svh` (stable on iPhone while the browser bars move).
 - Pinned (sticky) tops, pinned heights and the scroll padding add `var(--xlb,0px)`, the height of the Wix banner; `header#hdr` sits at `top: var(--xlb)`. The header height and page paddings keep plain `var(--hh)`.
 - The How it works "settle" glide is off on touch screens (it fought momentum scrolling on iPhone).
+
+To apply these edits to a new prototype export: `python3 tools/embed.py <prototype>/index.html site/index.html`.

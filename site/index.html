@@ -183,7 +183,7 @@ body.rail-dark #rail a{color:var(--nmute)}body.rail-dark #rail a.on{color:var(--
 .stage .cap small{font:500 13px Manrope;color:#cfd6e0}
 @media(min-width:901px){
  .story{align-items:start}
- .story .stage{position:sticky;top:calc(calc(var(--hh) + var(--xlb,0px)) + 32px);height:calc(100svh - calc(var(--hh) + var(--xlb,0px)) - 64px);max-height:none;aspect-ratio:auto}
+ .story .stage{position:sticky;top:calc(var(--hh) + var(--xlb,0px) + 32px);height:calc(100svh - var(--hh) - var(--xlb,0px) - 64px);max-height:none;aspect-ratio:auto}
  .steps li{min-height:58svh;display:flex;align-items:center;border-top:0;padding:0}
  .steps li:first-child{min-height:44svh;align-items:flex-start;padding-top:8svh}
  .steps button{opacity:.2;transition:opacity .25s linear}
@@ -385,7 +385,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .gallery figcaption small{display:block;font:500 13px Manrope;color:var(--nmute)}
 .gnav{display:flex;gap:8px}
 .gnav button{min-width:48px;min-height:48px;background:transparent;border:1px solid var(--nline);color:var(--nink);cursor:pointer;font-size:18px}
-.hscroll.pin .hsticky{position:sticky;top:calc(calc(var(--hh) + var(--xlb,0px)) + var(--xlb,0px));height:calc(100svh - calc(var(--hh) + var(--xlb,0px)));overflow:hidden;display:flex;align-items:center}
+.hscroll.pin .hsticky{position:sticky;top:calc(var(--hh) + var(--xlb,0px));height:calc(100svh - var(--hh) - var(--xlb,0px));overflow:hidden;display:flex;align-items:center}
 .hscroll.pin .hsticky>.wrap{width:100%}
 .hscroll.pin .gallery{overflow:visible;scroll-snap-type:none;will-change:transform}
 .hscroll.pin .gallery figure{flex-basis:min(460px,36vw)}
@@ -431,7 +431,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--nline);padding-top:24p
 /* portal */
 .login{display:grid;place-items:center;min-height:100svh;padding:calc(var(--hh) + 20px) 16px 40px;background:linear-gradient(rgba(11,23,41,.6),rgba(11,23,41,.75)),url(img/street.jpg) center/cover}
 .login .box{background:var(--bone);width:min(440px,100%);padding:40px}
-.app{display:none;grid-template-columns:230px minmax(0,1fr);min-height:100svh;padding-top:calc(calc(var(--hh) + var(--xlb,0px)) + var(--xlb,0px));background:var(--paper)}
+.app{display:none;grid-template-columns:230px minmax(0,1fr);min-height:100svh;padding-top:var(--hh);background:var(--paper)}
 .app.on{display:grid}
 .side{background:var(--bone);border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:2px}
 .side button{all:unset;box-sizing:border-box;padding:12px 14px;cursor:pointer;min-height:44px;font-weight:500}
@@ -572,7 +572,7 @@ footer{position:relative}
 .scol{min-width:0}
 @media(min-width:901px){
  #home-how .story{margin-top:0}
- .howhead{position:sticky;top:calc(calc(var(--hh) + var(--xlb,0px)) + 32px);z-index:3;padding-bottom:8px;background:var(--paper);box-shadow:0 -80px 0 var(--paper)}
+ .howhead{position:sticky;top:calc(var(--hh) + var(--xlb,0px) + 32px);z-index:3;padding-bottom:8px;background:var(--paper);box-shadow:0 -80px 0 var(--paper)}
  .howhead::after{content:"";position:absolute;left:0;right:0;top:100%;height:56px;background:linear-gradient(var(--paper),rgba(251,251,252,0));pointer-events:none}
  .howhead .label{margin-top:0}
  .steps button{transition:none!important}
@@ -645,7 +645,7 @@ header.mega .btn{background:var(--ink);color:var(--paper);border-color:var(--ink
 #home-idea .three p{max-width:34ch;margin-left:auto;margin-right:auto}
 @media(min-width:901px){
  #home-idea{height:250svh;padding:0}
- #home-idea .wrap{position:sticky;top:calc(calc(var(--hh) + var(--xlb,0px)) + var(--xlb,0px));height:calc(100svh - calc(var(--hh) + var(--xlb,0px)));justify-content:center;padding:0 max(5vw,20px)}
+ #home-idea .wrap{position:sticky;top:calc(var(--hh) + var(--xlb,0px));height:calc(100svh - var(--hh) - var(--xlb,0px));justify-content:center;padding:0 max(5vw,20px)}
  #home-idea .say{font-size:clamp(28px,min(3.6vw,5.4svh),50px)}
 }
 @media(prefers-reduced-motion:reduce){#home-idea .three>div{opacity:1!important;transform:none!important}}
@@ -753,8 +753,8 @@ header.mega .btn{background:var(--ink);color:var(--paper);border-color:var(--ink
 
 /* how it works on phones: drawing pins under the header, steps scroll beneath and drive it */
 @media(max-width:900px){
- #home-how .story .stage{position:sticky;top:calc(calc(var(--hh) + var(--xlb,0px)) + 6px);z-index:3;aspect-ratio:auto;height:min(44svh,105vw);box-shadow:0 18px 22px -6px var(--paper)}
- #home-how .story .stage::before{content:"";position:absolute;left:-2px;right:-2px;bottom:100%;height:calc(calc(var(--hh) + var(--xlb,0px)) + 8px);background:var(--paper)}
+ #home-how .story .stage{position:sticky;top:calc(var(--hh) + var(--xlb,0px) + 6px);z-index:3;aspect-ratio:auto;height:min(44svh,105vw);box-shadow:0 18px 22px -6px var(--paper)}
+ #home-how .story .stage::before{content:"";position:absolute;left:-2px;right:-2px;bottom:100%;height:calc(var(--hh) + var(--xlb,0px) + 8px);background:var(--paper)}
  #home-how .steps li{min-height:52svh;border-top:0;padding:28px 0 0;opacity:.18;transition:opacity .45s ease}
  #home-how .steps li.act{opacity:1}
  #home-how .steps li:last-child{min-height:62svh}
@@ -960,7 +960,7 @@ header.mega .btn{background:var(--ink);color:var(--paper);border-color:var(--ink
 .hfilt button{all:unset;cursor:pointer;padding:8px 14px;border:1px solid var(--line);font-size:13px;border-radius:999px;background:#fff}
 .hfilt button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 /* messages */
-.msg{display:grid;grid-template-columns:300px minmax(0,1fr);border:1px solid var(--line);background:#fff;height:min(680px,calc(100svh - calc(var(--hh) + var(--xlb,0px)) - 150px));min-height:460px}
+.msg{display:grid;grid-template-columns:300px minmax(0,1fr);border:1px solid var(--line);background:#fff;height:min(680px,calc(100svh - var(--hh) - var(--xlb,0px) - 150px));min-height:460px}
 .mlist{border-right:1px solid var(--line);overflow:auto}
 .mlist button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;padding:14px 16px;border-bottom:1px solid var(--line)}
 .mlist button:hover{background:#f6f7f9}.mlist button.on{background:#eef2f7;box-shadow:inset 3px 0 0 #1f3b63}
@@ -1126,15 +1126,73 @@ header.mega .btn{background:var(--ink);color:var(--paper);border-color:var(--ink
 .svgrid h3{margin-bottom:6px}
 .path.p3{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:48px}
 @media(max-width:900px){.svgrid{grid-template-columns:1fr}.svgrid>div,.svgrid>div:not(:nth-child(3n+1)){padding:22px 0;border-left:0}.path.p3{grid-template-columns:1fr}}
-.sample,.side #reset,.side #reset+br{display:none!important}
-
-/* embed: sit below the host page banner (Wix free plan); --xlb is set by the embed */
-header#hdr{top:var(--xlb,0px)}
 .big .q8{display:block;font:600 11px/1 Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
 footer .ftb .legal{max-width:none}
 .q8l{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--nline)}
 .q8l li{padding:14px 0 14px 22px;border-bottom:1px solid var(--nline);position:relative;font-size:15px;line-height:1.5}
 .q8l li::before{content:"";position:absolute;left:0;top:22px;width:8px;height:8px;border-radius:50%;background:#8fb0d8}
+.sample,.side #reset,.side #reset+br{display:none!important}
+
+.hero h1.fbh1{max-width:16ch}
+.hero .fbsub{font:italic 400 clamp(24px,2.3vw,34px)/1.2 "Cormorant Garamond",serif;color:#fff;margin:18px 0 6px;letter-spacing:.01em}
+.hero .fbsub+.lede{margin-top:4px}
+.quiz .fbans{border:1px solid var(--line);border-left:3px solid #1f3b63;background:#fbfbfc;padding:16px 18px;margin:6px 0 20px;font-size:14.5px;line-height:1.5;color:var(--mute)}
+.quiz .fbans b{display:block;font:500 24px/1.15 "Cormorant Garamond",serif;color:var(--ink);margin-bottom:6px}
+.quiz .fbqa{display:block;max-height:0;overflow:hidden;opacity:0;transition:max-height .5s var(--ease),opacity .5s var(--ease),margin .5s var(--ease);margin:0}
+.quiz .q.fbshow .fbqa{max-height:120px;opacity:1;margin-top:16px;border-left:3px solid #1f3b63;padding:10px 14px;background:#fbfbfc;color:var(--ink)}
+.fbps{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr);gap:56px;margin-top:56px;align-items:center;border-top:1px solid var(--nline);padding-top:44px}
+.fbps .fbk{font:600 11.5px/1 Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8fb0d8}
+.fbps .fbyr{font:500 30px/1 "Cormorant Garamond",serif;color:#b9c3d0;margin:18px 0 4px}
+.fbps .fbn{font:500 clamp(64px,7vw,104px)/1 "Cormorant Garamond",serif;color:#fff;font-variant-numeric:tabular-nums}
+.fbps .fbd{color:#b9c3d0;margin:10px 0 26px;font-size:15.5px}
+.fbps .fba{display:flex;gap:12px;align-items:baseline;border-top:1px solid var(--nline);padding-top:16px}
+.fbps .fba b{font:500 30px/1 "Cormorant Garamond",serif;color:#8fb0d8;min-width:2.6em}.fbps .fba span{font-size:13.5px;color:#b9c3d0}
+.fbyrs{display:flex;gap:6px;margin-top:26px;flex-wrap:wrap}
+.fbyrs button{background:none;border:1px solid var(--nline);color:#b9c3d0;font:500 13px Manrope,sans-serif;padding:8px 12px;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.fbyrs button[aria-pressed="true"]{background:#8fb0d8;border-color:#8fb0d8;color:#0b1729}
+#fbpsS{width:100%;height:auto;overflow:visible}
+#fbpsS text{fill:#8a97aa;font:11px Manrope,sans-serif;letter-spacing:.04em}
+#fbpsS .gl{stroke:var(--nline);stroke-width:1}
+#fbpsS .bar{cursor:pointer}
+#fbpsS .hb{fill:rgba(143,176,216,.16);stroke:rgba(143,176,216,.45);stroke-width:1;transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:transform 1s var(--ease) var(--d),fill .45s,stroke .45s}
+.fbps.go #fbpsS .hb{transform:none}
+#fbpsS .bar.on .hb{fill:url(#fbg);stroke:#8fb0d8}
+#fbpsS .bar .v{fill:#b9c3d0;font:500 15px "Cormorant Garamond",serif;opacity:0;transition:opacity .6s var(--ease) 1s}.fbps.go #fbpsS .v{opacity:1}
+#fbpsS .bar.on .v{fill:#fff;font-size:18px}
+#fbpsS .bar.on .yl{fill:#fff}
+#fbpsS .al{fill:none;stroke:#e8eef6;stroke-width:1.4;stroke-dasharray:4 5;opacity:.75}
+#fbpsS .ad{fill:#8a97aa;font:500 15px 'Cormorant Garamond',serif;transition:fill .4s}#fbpsS .ad.on{fill:#8fb0d8}#fbpsS .agh{fill:#6f7d92;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.fblg{display:flex;gap:22px;margin-top:14px;font-size:12.5px;color:#b9c3d0}.fblg i{display:inline-block;width:14px;height:10px;margin-right:8px;vertical-align:-1px}
+.fblg i.h{background:linear-gradient(#8fb0d8,#1f3b63)}.fblg i.a{height:0;border-top:1.5px dashed #e8eef6;width:18px;vertical-align:3px}
+.fbps2{margin-top:56px;gap:56px;align-items:start}.fbps2 h3{font-size:26px;margin-bottom:10px}
+#company-presold .fine{margin-top:40px;max-width:110ch}
+.fbw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:48px}
+.fbw>div{padding:30px 26px 30px 0;border-right:1px solid var(--line)}.fbw>div+div{padding-left:26px}.fbw>div:last-child{border-right:0}
+.fbw svg{width:72px;height:45px;fill:none;stroke:#1f3b63;stroke-width:1.3;margin-bottom:18px}.fbw h3{font-size:30px}
+.fbws{margin-top:0;border-top:1px solid var(--line)}
+@media(max-width:900px){.fbps{grid-template-columns:1fr;gap:28px}.fbps2{grid-template-columns:1fr;gap:28px}.fbw{grid-template-columns:1fr}.fbw>div,.fbw>div+div{padding:22px 0;border-right:0;border-bottom:1px solid var(--line)}}
+.fblock{border:1px solid #1f3b63;border-left:4px solid #1f3b63;background:#f3f6fa;padding:18px 22px;margin:0 0 22px}
+.fblock h4{font:500 24px/1.2 "Cormorant Garamond",serif;margin:8px 0 8px}.fblock p{font-size:14px;line-height:1.55;color:var(--mute);margin:0 0 6px}
+.fbtag{display:inline-block;font:600 10.5px/1 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#1f3b63;background:#e3eaf3;padding:6px 9px}
+.fbmap{margin-top:22px}
+.fbmap .fbmh h3{font:500 32px/1.1 "Cormorant Garamond",serif;margin:12px 0 6px}
+.fbq{font:italic 400 19px/1.4 "Cormorant Garamond",serif;color:#1f3b63;margin:0 0 18px}
+.fbmg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:30px;align-items:center}
+.fbml{list-style:none;margin:0;padding:0}
+.fbml li{display:grid;grid-template-columns:14px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
+.fbml li b{display:block;color:var(--ink);font-size:14px;font-weight:600}
+.fbml li em{font-style:normal;font:500 20px/1 "Cormorant Garamond",serif;color:var(--ink)}
+.fbml li i{width:12px;height:12px;display:block}.fbml i.own{background:#1f3b63}.fbml i.com{background:#8fb0d8}.fbml i.eq{background:#c9d5e3;border:1px solid #1f3b63}
+.fbml li.sum{grid-template-columns:1fr auto;border-bottom:1px solid var(--ink)}.fbml li.tot em{font-size:30px;color:#1f3b63}
+.fbms{width:100%;height:auto;overflow:visible}
+.fbms text{fill:#6b7787;font:11px Manrope,sans-serif}.fbms .v{fill:#0c1626;font:600 12px Manrope,sans-serif}.fbms .v.t{font:500 22px "Cormorant Garamond",serif;fill:#1f3b63}
+.fbms .gl{stroke:#e2e6ec}.fbms .tl{stroke:#1f3b63;stroke-dasharray:4 4}
+.fbms .own{fill:#1f3b63}.fbms .com{fill:#8fb0d8}.fbms .eq{fill:#c9d5e3;stroke:#1f3b63}
+.fbbk{margin:18px 0 6px;font-size:14px;color:var(--ink)}
+@media(max-width:900px){.fbmg{grid-template-columns:1fr}}
+
+/* embed: sit below the host page banner (Wix free plan); --xlb is set by the embed */
+header#hdr{top:var(--xlb,0px)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1188,7 +1246,7 @@ if(RMq||(b&&b!=='home'&&['program','homes','realtors','tenants','providers','com
           <a href="#company-land"><b>Land partners</b><small>160 homes underway in Houston</small></a>
           <a href="#company-growth"><b>Growth</b><small>How the program scales</small></a>
         </div>
-        <a class="mfeat" href="#company-land"><img src="img/bb-courtyard.jpg" alt=""><span><b>Partner your land</b><small>We bring homes, buyers and tenants</small></span></a>
+        <a class="mfeat" href="#company-presold"><img src="img/bb-courtyard.jpg" alt=""><span><b>Want presold homes assigned to your land?</b><small>For horizontal land developers</small></span></a>
       </div></div></div>
   </nav>
   <div class="cta"><div class="lgn" id="lgn"><button type="button" class="sign lgb" aria-haspopup="true" aria-expanded="false">Login<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button><div class="lgm" role="menu"><a role="menuitem" href="#portal" data-role="realtor"><b>Realtor login</b><small>Pipeline, commission and training</small></a><a role="menuitem" href="#portal" data-role="investor"><b>Investor login</b><small>Your homes, rent and subsidy</small></a><a role="menuitem" href="#portal" data-role="admin"><b>Admin login</b><small>Program operations</small></a></div></div><button class="btn" data-apply>Check eligibility</button></div>
@@ -1205,9 +1263,8 @@ if(RMq||(b&&b!=='home'&&['program','homes','realtors','tenants','providers','com
     </div>
     <i class="seam" aria-hidden="true"></i>
     <div class="in">
-      <a class="label fadein pill" href="#home-portfolio">The Million Dollar Portfolio Program</a>
-      <h1 data-lines="Self&#8209;funded|luxury rentals.">Self&#8209;funded luxury rentals.</h1>
-      <p class="lede fadein tri3"><span>Down payment subsidized.</span> <span>Tenants found for you.</span> <span>Portfolio built.</span></p>
+            <h1 class="fbh1" data-lines="The Million Dollar|Portfolio Program">The Million Dollar Portfolio Program</h1>
+      <p class="fbsub fadein">Subsidized luxury rentals</p><p class="lede fadein tri3"><span>Claim your subsidy.</span> <span>Build your portfolio today.</span></p>
       <div class="row fadein"><button class="btn" data-apply>Check eligibility</button><a class="btn line" href="#home-how">How it works</a></div>
       <div class="facts fadein"><div><b>$0 down</b>On qualifying packages</div><div><b>30 days</b>To build each home</div><div><b>Tenants placed</b>For you, from day one</div></div>
     </div>
@@ -1226,7 +1283,7 @@ if(RMq||(b&&b!=='home'&&['program','homes','realtors','tenants','providers','com
 
   <div class="homes6" id="home-homes" data-ch="The homes" data-dark>
     <div id="h6img" class="h6s"><img class="sl" src="img/white.jpg" alt="White standing-seam home with timber gable"><img class="sl" src="img/bb-row.jpg" alt="A street of ten Beyond Brix homes in white, black and timber" loading="lazy"><img class="sl" src="img/timber.jpg" alt="Timber-clad home with pool deck" loading="lazy"><img class="sl" src="img/street.jpg" alt="A street of lit homes at sunset" loading="lazy"><img class="sl" src="img/bb-interior.jpg" alt="Open living room and kitchen inside a Beyond Brix home" loading="lazy"></div>
-    <div class="in"><span class="label" style="color:var(--brass-l)">The homes</span><h2 class="h6h"><span>Built like an aircraft.</span> <span>Made to last a century.</span></h2>
+    <div class="in"><span class="label" style="color:var(--brass-l)">The homes</span><h2 class="h6h"><span>New aerospace engineering.</span> <span>Made to last a century.</span></h2>
       <div class="three" style="margin-top:56px">
         <div class="rv"><b>21–30 days</b><p>Beyond Brix's assembly process was modeled on aircraft manufacturing by a former Boeing engineer.</p></div>
         <div class="rv"><b>95% automated</b><p>Factory precision on equipment from VDL, who builds lines for Tesla and BMW.</p></div>
@@ -1251,7 +1308,7 @@ if(RMq||(b&&b!=='home'&&['program','homes','realtors','tenants','providers','com
     <div class="rv" style="--d:.0s"><b>15</b><span>homes</span></div>
     <div class="rv" style="--d:.12s"><b>5</b><span>years</span></div>
     <div class="rv" style="--d:.24s"><b>$200k+</b><span>approx. equity a year</span></div>
-    <div class="rv" style="--d:.36s"><b>Up to 12</b><span>months rent protected</span></div>
+    <div class="rv" style="--d:.36s"><b>1st payment</b><span>tenant placed by your first mortgage</span></div>
   </div>
 
   <div class="pftitle"><span class="label">Before and after</span><p class="lede">Fifteen homes in five years, funded by green energy subsidies. Then take the cash, or grow a retirement fund.</p></div>
@@ -1271,8 +1328,8 @@ if(RMq||(b&&b!=='home'&&['program','homes','realtors','tenants','providers','com
     <div class="ben">
       <div class="rv"><span class="big"><small class="q8">approx.</small>$200k+</span><h3>Equity package</h3><p>Approximately $200k+ toward your 20% down payment, covered by the subsidy.</p></div>
       <div class="rv"><span class="big">3%</span><h3>Closing costs</h3><p>A 3% contribution covers your closing costs.</p></div>
-      <div class="rv"><span class="big"><small class="q8">up to</small>$40k</span><h3>Green cash incentive</h3><p>Paid to you once the solar systems are installed.</p></div>
-      <div class="rv"><span class="big"><small class="q8">up to</small>12 mo</span><h3>Rent-loss protection</h3><p>Rent is protected for up to your first 12 months while tenants are placed.</p></div>
+      <div class="rv"><span class="big"><small class="q8">instant package incentive</small>$30k&ndash;50k</span><h3>Green cash incentive</h3><p>Claim $30k to $50k once the solar systems are installed, or grow it in a self-directed IRA.</p></div>
+      <div class="rv"><span class="big"><small class="q8">tenant placed by</small>Payment 1</span><h3>Rental protection</h3><p>A tenant is placed by the time your first mortgage payment is due, or the rent is on Xtreme Leasing.</p></div>
     </div>
     <div class="acc2">
       <details class="acc"><summary>Estimated cash flow</summary><div class="body"><p>About $350 a month per home, estimated, based on 7.5% DSCR in-house financing.</p></div></details>
@@ -1291,22 +1348,20 @@ if(RMq||(b&&b!=='home'&&['program','homes','realtors','tenants','providers','com
       <div class="pout">
         <div class="seg" role="group" aria-label="Option"><button data-opt="s" aria-pressed="true">Short term</button><button data-opt="l" aria-pressed="false">Long term (IRA)</button></div>
         <div id="optS"><span class="mute" id="pyl">After year 5</span><div class="total" id="ptotal">$1,200,000+</div><span class="mute">in equity and cash incentives, approximately</span>
-          <dl><dt>Homes owned</dt><dd id="ph">15</dd><dt>Equity packages</dt><dd id="pe">$1,000,000+</dd><dt>Green cash incentives, up to</dt><dd id="pc">$200,000</dd></dl></div>
+          <dl><dt>Homes owned</dt><dd id="ph">15</dd><dt>Equity packages</dt><dd id="pe">$1,000,000+</dd><dt>Green cash incentives, est.</dt><dd id="pc">$200,000</dd></dl></div>
         <div id="optL" hidden><span class="mute">Grow it inside a self-directed IRA</span>
           <ul class="q8l"><li>Work with a certified self-directed IRA consultant</li><li>Rent, principal reduction and appreciation build inside the account</li><li>Potential tax-advantaged growth, subject to IRS rules</li></ul></div>
-        <p class="fine chk">Approximate figures for illustration, based on an equity package of about $200k+ and a cash incentive of up to $40k a year. Not a guarantee of returns.</p>
+        <p class="fine chk">Approximate figures for illustration, based on an equity package of about $200k+ and a cash incentive of $30k to $50k a year (shown at $40k). Not a guarantee of returns.</p>
       </div>
     </div>
   </div></div>
 
   <div class="ch" id="home-qualify" data-ch="Do I qualify"><div class="wrap qual">
     <div><span class="label">Do I qualify?</span><h2>Simple to qualify, by design</h2>
-      <ul class="req hi"><li><span><b>A qualified home borrower</b>Good credit and a current government ID</span></li><li><span><b>An appetite for real estate investing</b>You want to build a portfolio, not just own a home</span></li><li><span><b>A five-year horizon</b>Ready to grow with three homes a year while we handle the heavy lifting</span></li></ul></div>
-    <div class="quiz rv" id="quiz"><div class="qcov" id="qcov"><img src="img/logo-bone.png" alt="Xtreme Luxury Living"><i class="r"></i><span class="k">Three questions · One minute</span><h3>See if you qualify</h3><p>No credit check to start. Answer three quick questions and we'll tell you where you stand.</p><button type="button" class="btn" id="qstart">Begin</button></div>
-      <div class="qmeter"><i id="qm"></i></div><div class="qtop"><span class="mute" id="qct">Question 1 of 3</span><button type="button" class="qback" id="qback" hidden>&larr; Back</button></div>
-      <div class="q"><p>Is your credit score 680 or higher?</p><span class="qctx">We check with a soft credit pull, so it won't affect your score. There's no income or asset verification.</span><div class="yn" data-q="0"><button>Yes</button><button>No</button><button>Not sure</button></div></div>
-      <div class="q"><p>Are you a U.S. citizen, green card holder or on a work visa?</p><span class="qctx">All you'll need is a current government ID.</span><div class="yn" data-q="1"><button>Yes</button><button>No</button></div></div>
-      <div class="q"><p>With all of this included, could you add three homes a year for five years?</p><ul class="qinc"><li><b>20%</b>down payment covered by the equity package</li><li><b>3%</b>toward your closing costs</li><li><b>Up to 12 mo</b>of rent protected while tenants are placed</li><li><b>Up to $40k</b>green cash incentive on each package</li></ul><div class="yn" data-q="2"><button>Yes</button><button>No</button></div></div>
+      <ul class="req hi"><li><span><b>No income or employment verification</b>An asset-based finance program</span></li><li><span><b>Down payment and closing covered</b>A subsidized down payment, and the builder contributes to closing costs</span></li><li><span><b>One requirement: a 680 credit score</b>Verified with a soft pull that won't affect your score</span></li></ul></div>
+    <div class="quiz rv" id="quiz"><div class="qcov" id="qcov"><img src="img/logo-bone.png" alt="Xtreme Luxury Living"><i class="r"></i><span class="k">Four questions · One minute</span><h3>See if you qualify</h3><p>Four quick answers, then a mini application. Prequalification is based solely on a soft inquiry.</p><button type="button" class="btn" id="qstart">Begin</button></div>
+      <div class="qmeter"><i id="qm"></i></div><div class="qtop"><span class="mute" id="qct">Question 1 of 4</span><button type="button" class="qback" id="qback" hidden>&larr; Back</button></div>
+      <div class="q"><p>Are you employed?</p><div class="yn" data-q="0"><button>Yes</button><button>No</button></div><span class="qctx fbqa">Either answer works. Our asset-based finance program does not require income or employment verification.</span></div><div class="q"><p>How much down payment is required?</p><div class="fbans"><b>Subsidized down payment</b>The equity package covers your 20% down payment.</div><div class="yn" data-q="1"><button>Got it</button></div></div><div class="q"><p>Are there closing costs I have to pay?</p><div class="fbans"><b>Covered by the builder</b>The builder's closing cost contribution covers your closing costs.</div><div class="yn" data-q="2"><button>Got it</button></div></div><div class="q"><p>What do I need to qualify?</p><div class="fbans"><b>Only one requirement: a 680 credit score</b>Verified through a soft pull, so it won't affect your score. Is your score 680 or higher?</div><div class="yn" data-q="3"><button>Yes</button><button>No</button><button>Not sure</button></div></div>
       <div class="qres" id="qres" aria-live="polite"></div>
     </div>
   </div></div>
@@ -1322,7 +1377,7 @@ if(RMq||(b&&b!=='home'&&['program','homes','realtors','tenants','providers','com
     <div class="g2" style="align-items:end"><div><span class="label">Who's behind it</span><h2>Five firms. One team for every step.</h2></div><p class="lede">You deal with one program. Behind it, specialists handle the sale, the loan, the build, the subsidy and the tenants.</p></div>
     <div class="partners">
       <div class="rv"><b>Sears Group</b><span>Real estate brokerage. Your agent.</span></div>
-      <div class="rv"><b>Countryside Mortgage</b><span>In-house financing.</span></div>
+      <div class="rv"><b>CrossCountry Mortgage</b><span>In-house financing.</span></div>
       <div class="rv"><b>Beyond Brix</b><span>Builds the homes.</span></div>
       <div class="rv"><b>Green energy partner</b><span>Applies the green subsidies.</span></div>
       <div class="rv"><b>Xtreme Leasing</b><span>Finds tenants and manages.</span></div>
@@ -1337,10 +1392,10 @@ if(RMq||(b&&b!=='home'&&['program','homes','realtors','tenants','providers','com
       <details class="acc" data-t="money"><summary>What's the catch?</summary><div class="body"><ul class="catch"><li><b>Spots are limited.</b> Incentives for early adopters are high, and we can't guarantee the same incentives for people who join the program later.</li><li><b>You have to qualify.</b> You also complete the XL Training certification program. The course is online, and we've paid for it for our early adopters.</li><li><b>Every deal is different.</b> Outcomes depend on each deal's own merits: the home's finishes, the borrower's interest rate and terms, market conditions and subsidies. The structure is similar for everyone in the program.</li></ul></div></details>
       <details class="acc" data-t="money"><summary>Do I need money for the down payment?</summary><div class="body"><p>On qualifying packages, no. The subsidy's equity package covers your 20% down payment and a 3% contribution covers closing costs.</p></div></details>
       <details class="acc" data-t="qualify"><summary>Why three homes a year for five years?</summary><div class="body"><p>The recurring commitment is what qualifies buyers for the subsidy package and lets homes be built ahead for you.</p></div></details>
-      <details class="acc" data-t="after"><summary>What if a home isn't rented?</summary><div class="body"><p class="chk">Rent-loss protection covers up to your first 12 months while Xtreme Leasing places tenants and manages the home.</p></div></details>
+      <details class="acc" data-t="after"><summary>What if a home isn't rented?</summary><div class="body"><p class="chk">Xtreme Leasing places a tenant by the time your first mortgage payment is due. If not, the rent is on Xtreme Leasing, and they manage the home from day one.</p></div></details>
       <details class="acc" data-t="after"><summary>What happens after closing?</summary><div class="body"><p class="chk">Solar is installed about a week after closing, weather permitting. The subsidy is funded about 60 days later, as cash or into your self-directed IRA. Xtreme Leasing begins renting the homes, and you get portal access to each home's profit-and-loss reporting.</p></div></details>
       <details class="acc" data-t="homes"><summary>Who manages the homes?</summary><div class="body"><p>Xtreme Leasing and Management is the designated leasing company for program homes. It finds tenants and handles management.</p></div></details>
-      <details class="acc" data-t="homes"><summary>Where are the homes?</summary><div class="body"><p>The first 160 homes are in Houston, Texas, at Dolly Wright and Little York.</p></div></details>
+      <details class="acc" data-t="homes"><summary>Where are the homes?</summary><div class="body"><p>The first 160 homes are in Houston, Texas, on Dolly Wright.</p></div></details>
             <details class="acc" data-t="money"><summary>What cash flow can I expect?</summary><div class="body"><p>Projected cash flow is about $350 a month per home, with 7.5% DSCR in-house financing. Actual figures depend on each transaction.</p></div></details>
       <details class="acc" data-t="qualify"><summary>What credit score do I need?</summary><div class="body"><p>680 or higher, checked with a soft credit pull. Income is stated, with no income or asset verification.</p></div></details>
       <details class="acc" data-t="qualify"><summary>Who can apply?</summary><div class="body"><p>U.S. citizens, green card holders and work visa holders with a current government ID.</p></div></details>
@@ -1351,7 +1406,7 @@ if(RMq||(b&&b!=='home'&&['program','homes','realtors','tenants','providers','com
 
   <div class="aud" id="home-more" data-ch="Partner with us">
     <a href="#realtors"><img src="img/street.jpg" alt=""><div class="t"><span class="label" style="color:var(--brass-l)">For realtors</span><h3>Earn for five years on every investor</h3><p>Get certified and track your clients in your own portal.</p><span class="more">Become certified</span></div></a>
-    <a href="#company-land"><img src="img/timber.jpg" alt=""><div class="t"><span class="label" style="color:var(--brass-l)">For land owners</span><h3>Bring the land. We bring the rest.</h3><p>Homes, buyers and tenants for development-ready parcels.</p><span class="more">Partner your land</span></div></a>
+    <a href="#company-presold"><img src="img/timber.jpg" alt=""><div class="t"><span class="label" style="color:var(--brass-l)">For land developers</span><h3>Presold homes for your lots</h3><p>Hundreds of presold units a year, assigned to horizontally prepared lots.</p><span class="more">Want presold homes assigned to your land?</span></div></a>
   </div>
 
   <div class="ch final dusk" data-ch="Begin" id="home-begin" data-dark><img src="img/bb-dusk.jpg" alt="A row of Beyond Brix homes at dusk with warmly lit interiors and landscaped gardens" loading="lazy"><div class="wrap">
@@ -1370,8 +1425,8 @@ if(RMq||(b&&b!=='home'&&['program','homes','realtors','tenants','providers','com
     <div class="scroll" style="margin-top:36px"><table class="stack"><thead><tr><th>Benefit</th><th>What it means</th><th class="r">Value</th></tr></thead><tbody>
       <tr><td><b>Equity package</b></td><td>Covers your 20% down payment</td><td class="r">Approx. $200k+</td></tr>
       <tr><td><b>Closing contribution</b></td><td>Covers closing costs</td><td class="r">3%</td></tr>
-      <tr><td><b>Short-term green incentive</b></td><td>Cash paid to you once systems are installed</td><td class="r">Up to $40,000</td></tr>
-      <tr><td><b>Rent-loss protection</b></td><td>Rent covered while tenants are placed</td><td class="r">Up to 12 months</td></tr>
+      <tr><td><b>Short-term green incentive</b></td><td>Cash paid to you once systems are installed</td><td class="r">$30,000 to $50,000</td></tr>
+      <tr><td><b>Rental protection</b></td><td>Tenant placed by the time your first mortgage payment is due, or the rent is on Xtreme Leasing</td><td class="r">From payment 1</td></tr>
       <tr><td><b>Projected cash flow</b></td><td>Per home, 7.5% DSCR in-house financing, estimated</td><td class="r">About $350/mo</td></tr>
       <tr><td><b>Repeat program</b></td><td>Unlocked after 12 on-time months</td><td class="r">12 months</td></tr>
     </tbody></table></div>
@@ -1397,9 +1452,9 @@ if(RMq||(b&&b!=='home'&&['program','homes','realtors','tenants','providers','com
   <div class="ch dark" id="program-sdira"><div class="wrap g2" style="align-items:start">
     <div><span class="label">Short or long term</span><h2>Two ways to use the subsidy</h2></div>
     <div>
-      <details class="acc" open><summary>Short term: cash and equity now</summary><div class="body"><p>Take the cash incentive once solar systems are installed. Over five years, up to $40k a year in cash incentives plus equity packages of approximately $200k+ a year build real estate equity.</p></div></details>
+      <details class="acc" open><summary>Short term: cash and equity now</summary><div class="body"><p>Take the cash incentive once solar systems are installed. Over five years, a $30k to $50k instant package incentive each year plus equity packages of approximately $200k+ a year build real estate equity.</p></div></details>
       <details class="acc"><summary>Long term: grow it inside an IRA</summary><div class="body"><p>Pair the subsidy with a certified self-directed IRA consultant. A self-directed IRA may let eligible investors hold qualifying real estate, subject to IRS rules, combining rent, principal reduction, appreciation and potential tax-advantaged growth.</p></div></details>
-      <div class="specs" style="border-color:var(--nline)"><div style="border-color:var(--nline)"><b>$40k</b><span class="mute">Cash incentive a year, up to</span></div><div style="border-color:var(--nline)"><b>15</b><span class="mute">Homes in 5 years</span></div><div style="border-color:var(--nline)"><b>IRA</b><span class="mute">Long-term option</span></div></div>
+      <div class="specs" style="border-color:var(--nline)"><div style="border-color:var(--nline)"><b>$30&ndash;50k</b><span class="mute">Instant package incentive a year</span></div><div style="border-color:var(--nline)"><b>15</b><span class="mute">Homes in 5 years</span></div><div style="border-color:var(--nline)"><b>IRA</b><span class="mute">Long-term option</span></div></div>
     </div>
   </div></div>
   <div class="ch final"><div class="wrap"><h2>See where you stand</h2><p class="lede">Three questions tell you if the program fits.</p><a class="btn" href="#home-qualify">Take the eligibility check</a></div></div>
@@ -1421,7 +1476,7 @@ if(RMq||(b&&b!=='home'&&['program','homes','realtors','tenants','providers','com
   </div></div></div></div>
   <div class="ch" id="homes-plan"><div class="wrap g2">
     <div class="img rv ratio"><img src="img/bb-terrace.jpg" alt="Beyond Brix townhomes with glass gables and balconies at golden hour"></div>
-    <div><span class="label">The Houston townhome</span><h2>Designed for living, built for renting</h2>
+    <div><span class="label">The Houston townhome</span><h2>Designed for living, durable for renting</h2>
       <div class="specs" style="margin-top:28px"><div><b>1,500</b><span>Square feet</span></div><div><b>3</b><span>Bedrooms</span></div><div><b>3.5</b><span>Bathrooms</span></div><div><b>2-car</b><span>Garage</span></div></div>
       <p class="mute" style="margin-top:22px">Beyond Brix builds 2 to 4 bedroom homes from 900 to 2,400 sq ft on one production line, with superior R-values and water and energy-saving features.</p></div>
   </div></div>
@@ -1444,6 +1499,11 @@ if(RMq||(b&&b!=='home'&&['program','homes','realtors','tenants','providers','com
       <div class="total" id="rtot" style="margin-top:14px">$300,000</div><span class="mute">over five years</span>
       <p class="fine">Example only: about $100,000 per signed investor over five years. Actual commissions vary by deal and program terms.</p></div>
     <div><div class="yrsbar" id="ybar"></div><div class="yrlab"><span>Year 1</span><span>Year 2</span><span>Year 3</span><span>Year 4</span><span>Year 5</span></div><p class="mute" style="margin-top:24px">Cumulative commission, paid each year as your investors buy their next three homes.</p></div>
+  </div></div>
+  <div class="ch dark fbrn" id="realtors-land" data-dark><div class="wrap g2" style="align-items:center">
+    <div><span class="label">Realtors notice</span><h2 style="max-width:16ch">Recruit land developers. Earn on thousands of transactions.</h2></div>
+    <div><p class="lede">Introduce horizontal land developers to Xtreme Living and receive recurring land sale commissions as presold homes are placed on their lots.</p>
+      <div class="row" style="margin-top:26px;display:flex;gap:14px;flex-wrap:wrap"><button class="btn" data-apply="land">Refer a land developer</button><a class="btn line" href="#company-presold">See the presold demand</a></div></div>
   </div></div>
   <div class="ch paper" id="realtors-steps"><div class="wrap">
     <span class="label">How it works</span><h2>Three steps to your first investor</h2>
@@ -1529,21 +1589,55 @@ if(RMq||(b&&b!=='home'&&['program','homes','realtors','tenants','providers','com
     <div class="g3 col3" style="margin-top:48px">
       <div class="rv"><h3>Will Williams</h3><p class="mute">Green energy and equipment leasing. 30 years in development, mortgage and green energy finance. Leads Xtreme Living.</p></div>
       <div class="rv"><h3>Chris Sears</h3><p class="mute">Broker and CEO, Sears Group. 30-year broker leading 400 agents.</p></div>
-      <div class="rv"><h3>Ramaj Bally</h3><p class="mute">Countryside Mortgage. Executive board member with 40 years in finance.</p></div>
-      <div class="rv"><h3>Arthur Miller</h3><p class="mute">Beyond Brix. Aerospace engineer, formerly with Boeing.</p></div>
+      <div class="rv"><h3>Ramaj Bally</h3><p class="mute">CrossCountry Mortgage. Executive board member with 40 years in finance.</p></div>
+      <div class="rv"><h3>Arthur Bezuidenhout</h3><p class="mute">Beyond Brix. Aerospace engineer, formerly with Boeing.</p></div>
       <div class="rv"><h3>Afrouz Rezaie</h3><p class="mute">Xtreme Leasing and Management. 10 years in property management and leasing.</p></div>
       <div class="rv"><h3>Because Marketing</h3><p class="mute">Brandon Bain and Stephen Ferguson. Brand and marketing.</p></div>
     </div>
   </div></div>
   <figure class="band img rv rltband landband"><img src="img/bb-courtyard.jpg" alt="Aerial view of Beyond Brix homes around a landscaped courtyard" loading="lazy"></figure>
   <div class="ch paper" id="company-land"><div class="wrap g2" style="align-items:start">
-    <div><span class="label">Land partners</span><h2>160 homes underway in Houston</h2><p class="lede" style="margin-top:20px">We secure development-ready parcels and build them out about ten homes at a time.</p><button class="btn" data-apply="land" style="margin-top:12px">Partner your land</button></div>
+    <div><span class="label">Land partners</span><h2>160 homes underway in Houston</h2><p class="lede" style="margin-top:20px">We secure development-ready parcels and build them out about ten homes at a time.</p><button class="btn" data-apply="land" style="margin-top:12px">Want presold homes assigned to your land?</button></div>
     <div>
-      <details class="acc" open><summary>Phase 1: 80 homes</summary><div class="body"><p>1757 Dolly Wright and Little York. A secured 2.2-acre parcel being replatted for about 40 homes, plus a negotiated adjoining parcel for 40 more. A $4M construction line of credit is approved. The first 10 homes are scheduled for July.</p></div></details>
-      <details class="acc"><summary>Phase 2: 80 homes</summary><div class="body"><p>2202 Dolly Wright Street. Two replatted, permitted parcels of about 39 homes each, under negotiation for a potential January construction start.</p></div></details>
+      <details class="acc" open><summary>Phase 1: 80 homes</summary><div class="body"><p>2203 Dolly Wright. A secured 2.2-acre parcel being replatted for about 40 homes, plus a negotiated adjoining parcel for 40 more. A $4M construction line of credit is approved. The first 10 homes are scheduled for July.</p></div></details>
+      <details class="acc"><summary>Phase 2: 80 homes</summary><div class="body"><p>1957 Dolly Wright. Two replatted, permitted parcels of about 39 homes each, under negotiation for a potential January construction start.</p></div></details>
       <details class="acc"><summary>Build pace</summary><div class="body"><p>About 10 homes per 60-day rotation today, moving toward 30-day cycles by year end.</p></div></details>
       <div class="specs" style="margin-top:24px"><div><b>160</b><span>Homes</span></div><div><b>2</b><span>Phases</span></div><div><b>$4M</b><span>Construction line approved</span></div></div>
     </div>
+  </div></div>
+
+  <div class="ch dark" id="company-presold" data-dark><div class="wrap">
+    <div class="g2" style="align-items:end"><div><span class="label">For horizontal land developers</span><h2 style="max-width:16ch">Presold homes, waiting for your lots</h2></div>
+      <p class="lede">Is the slowing traditional home sale market holding up your development? Partner with Xtreme Living and have hundreds of presold units a year assigned to your horizontally prepared lots.</p></div>
+    <div class="fbps" id="fbps">
+      <div class="fbpsl">
+        <span class="fbk" id="fbpsK">Projected · Jan 1 to Apr 1</span>
+        <div class="fbyr" id="fbpsY">2027</div>
+        <div class="fbn"><span id="fbpsN">2,500</span></div>
+        <p class="fbd" id="fbpsD">presold homes that need lots for placement</p>
+        <div class="fba"><b id="fbpsA">500</b><span>agents certified to sell the program</span></div>
+        <div class="fbyrs" id="fbpsB" role="group" aria-label="Year"></div>
+      </div>
+      <div class="fbpsr"><svg id="fbpsS" viewBox="0 0 640 380" role="img" aria-label="Presold homes needing lots each year, 2026 to 2030, with certified agents"></svg>
+        <div class="fblg"><span><i class="h"></i>Presold homes needing lots, by year</span><span>Agents: certified to sell the program</span></div></div>
+    </div>
+    <div class="g2 fbps2">
+      <div><h3>One agent, five sales</h3><p class="mute">Sales data shows one certified agent sells at least one home a year for Xtreme Living. Each buyer purchases again every year for five years as part of the subsidy requirement, so one sale becomes five. Xtreme Living's three partner agencies have about 8,000 agents waiting to be certified.</p></div>
+      <div><h3>Sell your lots faster</h3><p class="mute">In 2027 alone, about 2,500 presold homes need lots. Would you like us to place them on your predeveloped lots, or would you rather keep paying tax and interest until the traditional market comes back? The more land available to Xtreme Living, the faster agents can be certified and sales can scale.</p>
+        <button class="btn" data-apply="land" style="margin-top:22px">Want presold homes assigned to your land?</button></div>
+    </div>
+    <p class="fine">*Projections are forward-looking estimates from Xtreme Living management, not guarantees. They are not cumulative: each figure is new presold homes for that year, based on the growing number of agents certified to represent the program, from 100 agents in 2026 toward 7,000 by 2032. 2026 shows actual sales.</p>
+  </div></div>
+  <div class="ch paper" id="company-water"><div class="wrap">
+    <div class="g2" style="align-items:end"><div><span class="label">Also wanted</span><h2 style="max-width:14ch">Waterfront land destinations</h2></div>
+      <p class="lede">We are also looking for waterfront land for larger subsidy investment homes, designed for short-term rentals.</p></div>
+    <div class="fbw">
+      <div class="rv"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M2 26c6-5 10-5 15 0s10 5 15 0 10-5 15 0 10 5 15 0"/><path d="M2 34c6-5 10-5 15 0s10 5 15 0 10-5 15 0 10 5 15 0"/><circle cx="46" cy="10" r="5"/></svg><h3>Oceanfront</h3></div>
+      <div class="rv" style="--d:.1s"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M2 30h60"/><path d="M10 34h44"/><path d="M6 30l12-18 8 10 8-14 14 22"/></svg><h3>Lakefront</h3></div>
+      <div class="rv" style="--d:.2s"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M8 2c10 8-6 14 6 22s-4 12 4 14"/><path d="M28 2c10 8-6 14 6 22s-4 12 4 14"/><path d="M48 8l6 8h-12z"/><path d="M54 18l6 8H48z"/></svg><h3>Riverfront</h3></div>
+    </div>
+    <div class="specs fbws"><div><b>5,000&ndash;7,500</b><span>Sq ft subsidy investment homes</span></div><div><b>$75,000</b><span>Green subsidy</span></div><div><b>Furnished</b><span>Airbnb-ready unit designs included</span></div><div><b>Shared risk</b><span>Shared ownership option</span></div></div>
+    <button class="btn" data-apply="land" style="margin-top:36px">Offer waterfront land</button>
   </div></div>
   <div class="ch dark" id="company-growth"><div class="wrap">
     <span class="label">Growth</span><h2 style="max-width:18ch">A recurring model that grows with every certified agent</h2>
@@ -1577,8 +1671,8 @@ if(RMq||(b&&b!=='home'&&['program','homes','realtors','tenants','providers','com
   <div><img src="img/logo-bone.png" alt="Xtreme Luxury Living" style="height:56px;width:auto;margin-bottom:18px"><p>Luxury homes, green subsidies and full leasing support in one investment program.</p></div>
   <div><h4>Program</h4><a href="#home-portfolio">Portfolio Program</a><a href="#home-how">How it works</a><a href="#program-package">What's included</a><a href="#home-planner">Plan five years</a><a href="#home-qualify">Do I qualify?</a></div>
   <div><h4>Homes</h4><a href="#homes">Beyond Brix</a><a href="#homes-build">The build</a><a href="#homes-plan">The townhome</a></div>
-  <div><h4>Partners</h4><a href="#realtors">Realtors</a><a href="#company-land">Land owners</a><a href="#company-team">The team</a><a href="#tenants">Tenants</a><a href="#providers">Service providers</a><a href="#portal" data-role="realtor">Realtor login</a><a href="#portal" data-role="investor">Investor login</a></div>
-  <div class="ftb"><div><small>Project</small>Xtreme Luxury Living</div><div><small>Drawing</small>Street elevation at dusk</div><div><small>Sheet</small>End of set</div><div><small>Location</small>Houston, Texas</div><p class="legal">&copy; 2026 Xtreme Living. Figures are approximate and for illustration only. They are not an offer, a projection or a guarantee of returns. Equity packages, incentives, rent protection and subsidies are subject to qualification, availability and program terms, and may change. Self-directed IRAs are subject to IRS rules. Xtreme Living does not provide tax, legal or investment advice; speak with a qualified advisor.</p>
+  <div><h4>Partners</h4><a href="#realtors">Realtors</a><a href="#company-presold">Land developers</a><a href="#company-team">The team</a><a href="#tenants">Tenants</a><a href="#providers">Service providers</a><a href="#portal" data-role="realtor">Realtor login</a><a href="#portal" data-role="investor">Investor login</a></div>
+  <div class="ftb"><div><small>Project</small>Xtreme Luxury Living</div><div><small>Drawing</small>Street elevation at dusk</div><div><small>Sheet</small>End of set</div><div><small>Location</small>Houston, Texas</div><p class="legal">&copy; 2026 Xtreme Living. Figures are approximate and for illustration only. They are not an offer, a projection or a guarantee of returns. Equity packages, incentives, rental protection and subsidies are subject to qualification, availability and program terms, and may change. Self-directed IRAs are subject to IRS rules. Xtreme Living does not provide tax, legal or investment advice; speak with a qualified advisor.</p>
   </div>
 </div></footer>
 
@@ -1589,7 +1683,7 @@ if(RMq||(b&&b!=='home'&&['program','homes','realtors','tenants','providers','com
 
 <div class="modal" id="applyM" role="dialog" aria-modal="true" aria-labelledby="apT"><div class="box">
   <button class="x" data-close aria-label="Close">&#215;</button>
-  <span class="label">Eligibility</span><h2 id="apT" style="font-size:40px;margin-bottom:18px">Let's see if it fits</h2>
+  <span class="label">Mini application</span><h2 id="apT" style="font-size:40px;margin-bottom:10px">Get prequalified</h2><p class="mute" style="margin:0 0 18px;font-size:14.5px">Prequalification is based solely on a soft credit inquiry. It won't affect your score.</p>
   <form class="f" id="applyForm">
     <label>I am a<select id="role"><option>Home investor</option><option>Land owner</option><option>Realtor</option></select></label>
     <label>Full name<input required autocomplete="name"></label>
@@ -1598,7 +1692,7 @@ if(RMq||(b&&b!=='home'&&['program','homes','realtors','tenants','providers','com
     <label>Referred by an agent? (optional)<input></label>
     <button class="btn">Submit</button>
   </form>
-  <div class="done" id="applyDone">Thank you. The lead has been added to your pipeline.</div>
+  <div class="done" id="applyDone">Thank you. A program advisor will be in touch shortly with your soft pull link.</div>
 </div></div>
 
 <div class="modal" id="leadM" role="dialog" aria-modal="true" aria-labelledby="ldT"><div class="box">
@@ -1627,7 +1721,7 @@ const steps=[
  ['Solar installed','Each home gets a green energy system, which qualifies your package for subsidies.','img/timber.jpg'],
  ['You buy, subsidies applied','Your equity, closing costs and a cash incentive are covered by the subsidy package.','img/tri.jpg'],
  ['Tenants placed','Xtreme Leasing finds your tenants and manages the home from day one.','img/bb-interior.jpg']];
-const ADV=[[["Development-ready land", "Parcels are ready to build, so you carry no land risk."], ["A growth market", "The first 160 homes are in Houston, Texas."], ["Homes held for you", "Each yearly package is reserved in the build pipeline."]], [["Speed to rent", "Assembled on site in 21 to 30 days, so income starts sooner."], ["Factory precision", "95% automated production modeled on aircraft manufacturing."], ["Built to last", "IRC-coded, 100-year homes that qualify for conventional mortgages."]], [["Unlocks the subsidy", "The solar system is what qualifies your package for green subsidies."], ["Lower running costs", "Designed to cut energy bills, a selling point for tenants."], ["Installed for you", "About 7 days after closing, weather permitting."]], [["$0 down", "The equity package covers your 20% down payment."], ["Closing costs covered", "A 3% contribution takes care of closing."], ["Cash or retirement", "Take the incentive as cash, or grow it in a self-directed IRA."]], [["Protected income", "Rent-loss protection for up to your first 12 months."], ["Hands-off ownership", "Xtreme Leasing places tenants and manages every home."], ["Clear reporting", "Portal access to profit-and-loss for each property."]]];
+const ADV=[[["Development-ready land", "Parcels are ready to build, so you carry no land risk."], ["A growth market", "The first 160 homes are in Houston, Texas."], ["Homes held for you", "Each yearly package is reserved in the build pipeline."]], [["Speed to rent", "Assembled on site in 21 to 30 days, so income starts sooner."], ["Factory precision", "95% automated production modeled on aircraft manufacturing."], ["Built to last", "IRC-coded, 100-year homes that qualify for conventional mortgages."]], [["Unlocks the subsidy", "The solar system is what qualifies your package for green subsidies."], ["Lower running costs", "Designed to cut energy bills, a selling point for tenants."], ["Installed for you", "About 7 days after closing, weather permitting."]], [["$0 down", "The equity package covers your 20% down payment."], ["Closing costs covered", "A 3% contribution takes care of closing."], ["Cash or retirement", "Claim a $30k to $50k instant package incentive, or grow the incentive in a self-directed IRA."]], [["Rental protection", "Tenant placed by the time your first mortgage is due, or the rent is on Xtreme Leasing."], ["Hands-off ownership", "Xtreme Leasing places tenants and manages every home."], ["Clear reporting", "Portal access to profit-and-loss for each property."]]];
 let cur=-1;const wide=()=>matchMedia('(min-width: 901px)').matches;
 $('#steps').innerHTML=steps.map((s,i)=>`<li data-i="${i}"><button data-i="${i}"><span class="n">${i+1}</span><span><strong>${s[0]}</strong><small>${s[1]}</small><span class="adv">${ADV[i].map(a=>`<span class="av"><b>${a[0]}</b>${a[1]}</span>`).join('')}</span></span></button></li>`).join('');
 /* ===== axonometric program drawing ===== */
@@ -1731,7 +1825,7 @@ const HS=[
  {at:[52,8,0],st:.75,t:'Development-ready land',b:'We partner with land owners on parcels that are ready to build. The first pipeline is 160 homes in Houston, Texas.'},
  {at:[16.5,24,4.5],st:1.95,t:'TESS® timber panels',b:'Wall, floor and roof panels are made in the factory and assembled on site in 21 to 30 days. IRC-coded homes that qualify for conventional mortgages.',fig:WALLFIG},
  {at:[56,22,12.6],st:2.6,t:'Solar arrays',b:'Every home gets a solar system. That is what qualifies each package for green energy subsidies.'},
- {at:[31,37,0],st:3.4,t:'One yearly package: 3 homes',b:'Covered by the subsidy package:',tbl:[['Equity package\n(your 20% down)','Approx. $200k+'],['Closing costs','3%'],['Green cash incentive','Up to $40k']]},
+ {at:[31,37,0],st:3.4,t:'One yearly package: 3 homes',b:'Covered by the subsidy package:',tbl:[['Equity package\n(your 20% down)','Approx. $200k+'],['Closing costs','3%'],['Green cash incentive','$30k to $50k']]},
  {at:[9.5,35.5,0],st:4.5,t:'Tenants placed',b:'Xtreme Leasing finds tenants and manages every home for you.'}];
 HS.forEach((h,i)=>{const g=mk('g',{class:'hot',tabindex:0,role:'button','aria-label':h.t+', open details'});g.innerHTML='<circle class="hring" r="13"/><circle class="hdot" r="10"/><path class="hplus" d="M-4.5 0H4.5M0 -4.5V4.5"/>';h.g=g;IT.push({e:g,ty:'hot',h,st:h.st,du:.25,en:i<4?i+1.35:99})});
 const hcardEl=document.createElement('div');hcardEl.className='hcard';hcardEl.hidden=true;$('#stage').appendChild(hcardEl);
@@ -1817,18 +1911,21 @@ const planIO=new IntersectionObserver(es=>{if(es[0].isIntersecting){planIO.disco
 planIO.observe($('#street'));
 
 /* ---------- qualify quiz ---------- */
-const ans=[null,null,null];
+const ans=[null,null,null,null];const QN=4;
 let qi=0;const qs=$$('.quiz .q');
-function qGo(i){qi=i;qs.forEach((q,k)=>q.classList.toggle('cur',k===i));$('#qct').textContent=i<3?`Question ${i+1} of 3`:'Your result';$('#qback').hidden=i===0;$('#qm').style.width=(Math.min(i,3)/3*100)+'%';if(i<3){$('#qres').innerHTML='';$('#qres').classList.remove('show')}}
+function qGo(i){qi=i;qs.forEach((q,k)=>q.classList.toggle('cur',k===i));$('#qct').textContent=i<QN?`Question ${i+1} of ${QN}`:'Your result';$('#qback').hidden=i===0;$('#qm').style.width=(Math.min(i,QN)/QN*100)+'%';if(i<QN){$('#qres').innerHTML='';$('#qres').classList.remove('show')}}
 $('#qback').onclick=()=>qGo(Math.max(0,qi-1));
-$$('.yn').forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('button',g).forEach(x=>x.setAttribute('aria-pressed',x===b));const k=+g.dataset.q;ans[k]=b.textContent;setTimeout(()=>{if(k<2)qGo(k+1);else{qGo(3);quiz()}},RM?0:320)});
+$$('.yn').forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('button',g).forEach(x=>x.setAttribute('aria-pressed',x===b));const k=+g.dataset.q;ans[k]=b.textContent;
+  if(k===0){g.closest('.q').classList.add('fbshow')}
+  setTimeout(()=>{if(k<QN-1)qGo(k+1);else{qGo(QN);quiz()}},RM?0:(k===0?1400:320))});
 qGo(0);
 $$('.yn button').forEach(b=>b.setAttribute('aria-pressed','false'));
 function quiz(){const r=$('#qres');r.classList.remove('show');void r.offsetWidth;r.classList.add('show');
-  if(ans.every(a=>a==='Yes'))r.innerHTML='<h3>You look like a strong fit</h3><p class="mute">Next, an advisor confirms your credit and walks you through your first package.</p><button class="btn" data-apply>Start my application</button>';
-  else if(ans[0]==='Not sure'&&ans[1]==='Yes'&&ans[2]==='Yes')r.innerHTML='<h3>You may qualify</h3><p class="mute">An advisor can check your credit with you. There is no income or asset verification.</p><button class="btn" data-apply>Talk to an advisor</button>';
-  else r.innerHTML=`<h3>Not quite yet</h3><p class="mute">${ans[0]==='No'?'The program needs a 680 credit score. ':''}${ans[1]==='No'?'Applicants need U.S. citizenship, a green card or a work visa. ':''}${ans[2]==='No'?'The subsidies require the five-year, three-homes-a-year commitment. ':''}An advisor can suggest a path forward.</p><button class="btn line" data-apply>Talk to an advisor</button>`;
-  r.insertAdjacentHTML('beforeend','<br><button type="button" class="qagain">Start over</button>');r.querySelector('.qagain').onclick=()=>{ans.fill(null);$$('.yn button').forEach(b=>b.setAttribute('aria-pressed','false'));qGo(0)};
+  const c=ans[3];
+  if(c==='Yes')r.innerHTML='<h3>You look like a strong fit</h3><p class="mute">Next, complete the mini application for prequalification. Prequalification is based solely on a soft inquiry.</p><button class="btn" data-apply>Start the mini application</button>';
+  else if(c==='Not sure')r.innerHTML='<h3>Let\'s find out together</h3><p class="mute">The mini application checks your score with a soft inquiry only, so it won\'t affect your credit.</p><button class="btn" data-apply>Start the mini application</button>';
+  else r.innerHTML='<h3>Not quite yet</h3><p class="mute">The program needs a 680 credit score. An advisor can suggest a path forward.</p><button class="btn line" data-apply>Talk to an advisor</button>';
+  r.insertAdjacentHTML('beforeend','<br><button type="button" class="qagain">Start over</button>');r.querySelector('.qagain').onclick=()=>{ans.fill(null);qs.forEach(q=>q.classList.remove('fbshow'));$$('.yn button').forEach(b=>b.setAttribute('aria-pressed','false'));qGo(0)};
   bindApply(r)}
 
 /* ---------- gallery ---------- */
@@ -1836,6 +1933,30 @@ const g=[['Foundation','Site prep and foundation, 4 to 5 days','foundation'],['A
 $('#gal').innerHTML=g.map(x=>`<figure><div class="gi"><img loading="lazy" src="img/step-${x[2]}.jpg" alt="${x[0]} stage"></div><figcaption>${x[0]}<small>${x[1]}</small></figcaption></figure>`).join('');
 $$('[data-g]').forEach(b=>b.onclick=()=>$('#gal').scrollBy({left:+b.dataset.g*400,behavior:'smooth'}));
 
+
+/* ---------- presold homes chart ---------- */
+{const sv=$('#fbpsS');if(sv){
+ const D=[[2026,500,100,'Actual sales'],[2027,2500,500,'Projected · Jan 1 to Apr 1'],[2028,5000,1000,'Projected · Jan 1 to Apr 1'],[2029,10000,2500,'Projected · Jan 1 to Apr 1'],[2030,25000,5000,'Projected · Jan 1 to Apr 1']];
+ const W=640,H=360,L=60,B=316,T=30,bw=70,step=112,mx=27500,amx=5500;
+ const yH=v=>B-(B-T)*v/mx,yA=v=>B-(B-T)*v/amx,x=i=>L+28+i*step;
+ const fmt=n=>n.toLocaleString('en-US');
+ let h=`<defs><linearGradient id="fbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb0d8"/><stop offset="1" stop-color="#1f3b63"/></linearGradient></defs>`;
+ [0,5000,10000,15000,20000,25000].forEach(v=>h+=`<line class="gl" x1="${L}" x2="${W-10}" y1="${yH(v)}" y2="${yH(v)}"/><text x="${L-10}" y="${yH(v)+4}" text-anchor="end">${v?fmt(v/1000)+'k':'0'}</text>`);
+ D.forEach((d,i)=>{h+=`<g class="bar" data-i="${i}"><rect class="hb" x="${x(i)}" width="${bw}" y="${yH(d[1])}" height="${B-yH(d[1])}" style="--d:${i*.12}s"/><text class="v" x="${x(i)+bw/2}" y="${yH(d[1])-10}" text-anchor="middle">${fmt(d[1])}${i?'*':''}</text><text class="yl" x="${x(i)+bw/2}" y="${B+24}" text-anchor="middle">${d[0]}</text></g>`});
+ h+=`<text class="agh" x="${L-10}" y="${B+50}" text-anchor="end">Agents</text>`+D.map((d,i)=>`<text class="ad" data-i="${i}" x="${x(i)+bw/2}" y="${B+50}" text-anchor="middle">${fmt(d[2])}</text>`).join('');
+ sv.innerHTML=h;
+ const bt=$('#fbpsB');bt.innerHTML=D.map((d,i)=>`<button type="button" data-i="${i}">${d[0]}</button>`).join('');
+ let ai=-1,rot=null,hov=false,raf=0;
+ const count=(el,to)=>{cancelAnimationFrame(raf);if(RM){el.textContent=fmt(to);return}const fr=+el.textContent.replace(/,/g,'')||0,t0=performance.now();const st=t=>{const p=Math.min(1,(t-t0)/700),e=1-Math.pow(1-p,3);el.textContent=fmt(Math.round(fr+(to-fr)*e));if(p<1)raf=requestAnimationFrame(st)};raf=requestAnimationFrame(st)};
+ const act=i=>{ai=i;const d=D[i];$('#fbpsY').textContent=d[0];$('#fbpsK').textContent=d[3];count($('#fbpsN'),d[1]);$('#fbpsA').textContent=fmt(d[2]);
+  $('#fbpsD').textContent=i?'presold homes that need lots for placement*':'presold homes';
+  $$('.bar,.ad',sv).forEach(b=>b.classList.toggle('on',+b.dataset.i===i));$$('button',bt).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i))};
+ bt.onclick=e=>{const b=e.target.closest('button');if(b){act(+b.dataset.i);clearInterval(rot);rot=null}};
+ $$('.bar',sv).forEach(b=>b.onclick=()=>{act(+b.dataset.i);clearInterval(rot);rot=null});
+ const box=$('#fbps');box.onmouseenter=()=>hov=true;box.onmouseleave=()=>hov=false;
+ act(1);
+ new IntersectionObserver(es=>{if(es[0].isIntersecting){box.classList.add('go');if(!rot&&!RM)rot=setInterval(()=>{if(!hov)act((ai+1)%D.length)},3200)}else{clearInterval(rot);rot=null}},{threshold:.3}).observe(box);
+}}
 /* ---------- realtor calculator ---------- */
 function rcalc(){const n=+$('#rn').value;$('#rnl').textContent=n;$('#rtot').textContent=usd(n*100000);
   $('#ybar').innerHTML=[1,2,3,4,5].map(k=>`<div><b>${usd(n*20000*k)}</b><i style="height:${k/5*88}%"></i></div>`).join('')}
@@ -2081,7 +2202,7 @@ function render(){const m=$('#main');
   m.innerHTML=`<div class="ptool"><h2>Commission</h2></div>${kpis()}<div class="scroll"><table><thead><tr><th>Investor</th>${[2027,2028,2029,2030,2031].map(y=>`<th class="r">${y}</th>`).join('')}<th class="r">Total</th></tr></thead><tbody>
   ${s.map(d=>`<tr><td>${esc(d.name)}</td>${[0,1,2,3,4].map(()=>`<td class="r">${usd(ANNUAL)}</td>`).join('')}<td class="r">${usd(ANNUAL*5)}</td></tr>`).join('')}
   <tr><td><b>Total</b></td>${[0,1,2,3,4].map(()=>`<td class="r"><b>${usd(ANNUAL*s.length)}</b></td>`).join('')}<td class="r"><b>${usd(ANNUAL*5*s.length)}</b></td></tr></tbody></table></div>
-  <p class="sample chk">Assumes $20,000 a year per signed investor for five years. Sample data.</p>`;
+  <p class="sample chk">Assumes $20,000 a year per signed investor for five years. Sample data.</p>${fbMap()}`;
  }
  const qi=$('#q');if(qi){qi.oninput=()=>{q=qi.value.toLowerCase();const p=qi.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(p,p)}}
  const ad=$('#add');if(ad)ad.onclick=()=>openM('#leadM');
@@ -2093,18 +2214,44 @@ const BSTEPS=['Foundation','Panels set','Solar','Finishes','Leased'];
 const homeList=()=>deals.flatMap((d,di)=>d.homes.map((h,i)=>{const st=d.stage===6?'Leased':(i===0&&d.days<6?'Listing for rent':'Under construction');const b=st==='Leased'?5:st==='Listing for rent'?4:Math.max(1,Math.min(3,1+((di+i)%3)));return{h,d,st,b,img:PHOTOS[(di*3+i)%PHOTOS.length]}}));
 const MSG=[
  {id:'m1',who:'Xtreme Leasing',org:1,role:'Leasing and management',u:1,items:[{f:0,x:'Good news: DW-140 is leased. Tenant moves in on the 1st.',t:'9:12 AM'},{f:0,x:'Lease and move-in photos are in the owner file for Darnell Price.',t:'9:13 AM',img:'img/bb-interior.jpg'}]},
- {id:'m2',who:'Countryside Mortgage',org:1,role:'Loan officer',u:1,items:[{f:1,x:'Kevin Tran signed his disclosures last night. Can you confirm the closing week?',t:'Yesterday'},{f:0,x:'Credit approval for Kevin Tran is in. Ready for the contract when you are.',t:'8:40 AM'}]},
+ {id:'m2',who:'CrossCountry Mortgage',org:1,role:'Loan officer',u:1,items:[{f:1,x:'Kevin Tran signed his disclosures last night. Can you confirm the closing week?',t:'Yesterday'},{f:0,x:'Credit approval for Kevin Tran is in. Ready for the contract when you are.',t:'8:40 AM'}]},
  {id:'m3',who:'Priya Natarajan',org:0,role:'Investor · Katy, TX',u:0,items:[{f:0,x:'Can the subsidy go into my self-directed IRA from year one?',t:'Tue'},{f:1,x:'Yes, that is the long-term option. I will walk you through it on Thursday.',t:'Tue'}]},
  {id:'m4',who:'Beyond Brix site team',org:1,role:'Dolly Wright Phase 1',u:0,items:[{f:0,x:'Exterior finishes are going on the second row this week.',t:'Mon',img:'img/film-assembly.jpg'}]},
  {id:'m5',who:'XL Program team',org:1,role:'Certification',u:0,items:[{f:0,x:'Your next live cohort session is Thursday at 11 AM Central.',t:'Mon'}]}];
 let mCur='m1';
+
+function fbMap(){
+ const yrs=[1,2,3,4,5],W=560,H=300,L=46,B=262,T=24,mx=1.6,bw=58,gap=22;
+ const y=v=>B-(B-T)*v/mx,x=i=>L+14+i*(bw+gap);
+ let g='';
+ [0,.5,1,1.5].forEach(v=>{g+=`<line x1="${L}" x2="${W-6}" y1="${y(v)}" y2="${y(v)}" class="gl"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v?('$'+v+'M'):'0'}</text>`});
+ yrs.forEach((k,i)=>{const own=.04*k,com=.06*k;
+  g+=`<rect class="own" x="${x(i)}" width="${bw}" y="${y(own)}" height="${B-y(own)}" style="--d:${i*.12}s"/><rect class="com" x="${x(i)}" width="${bw}" y="${y(own+com)}" height="${y(own)-y(own+com)}" style="--d:${i*.12+.06}s"/><text x="${x(i)+bw/2}" y="${y(own+com)-8}" text-anchor="middle" class="v">$${(k*100)}k</text><text x="${x(i)+bw/2}" y="${B+18}" text-anchor="middle">Year ${k}</text>`});
+ const ex=x(5);
+ g+=`<rect class="own" x="${ex}" width="${bw}" y="${y(.5)}" height="${B-y(.5)}"/><rect class="com" x="${ex}" width="${bw}" y="${y(.5)}" height="0"/><rect class="eq" x="${ex}" width="${bw}" y="${y(1.5)}" height="${y(.5)-y(1.5)}" style="--d:.7s"/>`+
+  `<text x="${ex+bw/2}" y="${y(1.5)-8}" text-anchor="middle" class="v t">$1.5M</text><text x="${ex+bw/2}" y="${B+18}" text-anchor="middle">+ Equity</text>`+
+  `<line x1="${L}" x2="${W-6}" y1="${y(1.5)}" y2="${y(1.5)}" class="tl"/>`;
+ return `<div class="pcard fbmap"><div class="fbmh"><span class="fbtag">For agents and brokers · Not for public use</span><h3>Your map to $1.5 million</h3>
+ <p class="fbq">&ldquo;Sears Group: Creating more millionaires in real estate than any other agency in Texas.&rdquo;</p></div>
+ <div class="fbmg"><ol class="fbml">
+  <li><i class="own"></i><span><b>Join the program yourself</b>$40k incentive a year &times; 5 years</span><em>$200,000</em></li>
+  <li><i class="com"></i><span><b>Investor 1</b>$20k commission a year &times; 5 years</span><em>$100,000</em></li>
+  <li><i class="com"></i><span><b>Investor 2</b>$20k a year &times; 5 years</span><em>$100,000</em></li>
+  <li><i class="com"></i><span><b>Investor 3</b>$20k a year &times; 5 years</span><em>$100,000</em></li>
+  <li class="sum"><span><b>Cash over five years</b></span><em>$500,000</em></li>
+  <li><i class="eq"></i><span><b>Equity in your own 15 homes</b>About $200k a year &times; 5 years</span><em>$1,000,000</em></li>
+  <li class="sum tot"><span><b>Total</b></span><em>$1.5M</em></li></ol>
+ <svg class="fbms" viewBox="0 0 ${W} ${H+10}" role="img" aria-label="Cumulative cash by year, plus equity, reaching 1.5 million dollars">${g}</svg></div>
+ <p class="fbbk"><b>The broker's view:</b> every agent you recruit and certify can follow this same path. Use it as a recruiting tool.</p>
+ <p class="fine fbdisc" style="margin-top:6px">Example only. Incentives range from $30k to $50k a year; commission and equity vary by deal, market and program terms. Not a guarantee of earnings.</p></div>`}
 const TRN=[
  ['The program at a glance','How the subsidy, the homes and the five-year plan fit together.','img/row.jpg','12 min'],
  ['The buyer journey','The twelve steps from first call to tenant placement.','img/rlt-clients.jpg','18 min'],
  ['Qualifying investors','Credit, ID and the soft pull. Who is a fit, and who is not.','img/rlt-office.jpg','15 min'],
  ['The homes and the build','TESS panels, the factory, and what buyers should know.','img/film-assembly.jpg','14 min'],
  ['Subsidy options','Short-term cash or a self-directed IRA. Explaining both.','img/tri.jpg','20 min'],
- ['Compliance and certification exam','Required disclosures, then the final certification exam.','img/rlt-keys.jpg','25 min']];
+ ['Compliance and certification exam','Required disclosures, then the final certification exam.','img/rlt-keys.jpg','25 min'],
+ ['The 5-year property lockup','Owners hold each property for five years, and what happens if a client needs out.','img/bb-row.jpg','10 min']];
 let tDone=4;try{const v=localStorage.getItem('xl-trn');if(v!==null&&+v>=0)tDone=+v}catch(e){}
 const ini=n=>n.split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
 const avat=m=>`<span class="pav ${m.org?'org':''}">${m.org?'XL':ini(m.who)}</span>`;
@@ -2159,7 +2306,7 @@ function go(t){tab=t;$$('.side [data-tab]').forEach(x=>x.classList.toggle('on',x
 
 /* ===== training v2: modules, certifications, webinars, marketing kit ===== */
 const CERTS=[
- ['XL Program Advisor','Required to offer the program to investors.',[0,1,2,3,4,5]],
+ ['XL Program Advisor','Required to offer the program to investors.',[0,1,2,3,4,5,6]],
  ['Program Foundations','The program, the buyer journey and qualifying investors.',[0,1,2]],
  ['Homes and Build Specialist','Confident on TESS homes, the factory and the build timeline.',[0,3]],
  ['Subsidy and SDIRA Pathway','Explains short-term cash and the self-directed IRA option.',[0,4]]];
@@ -2167,13 +2314,13 @@ const WEBS=[
  ['Live Q&A: the five-year plan','Dec 9, 2026','Program team','52 min','img/rlt-office.jpg',1],
  ['Inside the Beyond Brix factory','Dec 2, 2026','Beyond Brix','38 min','img/robot.jpg',0],
  ['Presenting the Portfolio Program','Nov 25, 2026','Program team','45 min','img/rlt-clients.jpg',0],
- ['Leasing and rent-loss protection','Nov 18, 2026','Xtreme Leasing','31 min','img/bb-interior.jpg',0],
- ['Countryside Mortgage: closing smoothly','Nov 11, 2026','Countryside Mortgage','40 min','img/rlt-keys.jpg',0],
+ ['Leasing and rental protection','Nov 18, 2026','Xtreme Leasing','31 min','img/bb-interior.jpg',0],
+ ['CrossCountry Mortgage: closing smoothly','Nov 11, 2026','CrossCountry Mortgage','40 min','img/rlt-keys.jpg',0],
  ['Site tour: Dolly Wright Phase 1','Nov 4, 2026','Beyond Brix','27 min','img/bb-dusk.jpg',0]];
 const DL='<svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
 const KIT=[
  ['Logos and brand',[['XL logo, ink','PNG · transparent','png','img/logo-ink.png'],['XL logo, bone','PNG · for dark backgrounds','png','img/logo-bone.png'],['Full logo pack','ZIP · PNG, SVG, EPS','zip'],['Brand guide','PDF · colors, type, usage','pdf']]],
- ['Sales',[['Program pitch deck','PPTX · 18 slides','ppt'],['One-pager','PDF · Letter','pdf'],['Investor FAQ','PDF · 4 pages','pdf'],['How it works film','MP4 · 1:26','mp4','img/how-it-works-v3.mp4','img/how-it-works-poster.jpg']]],
+ ['Sales',[['Program pitch deck','PPTX · 18 slides','ppt'],['One-pager','PDF · Letter','pdf'],['Investor FAQ','PDF · 4 pages','pdf'],['How it works film','MP4 · 1:26','mp4','img/how-it-works-v4.mp4','img/how-it-works-poster.jpg']]],
  ['Print',[['Program flyer','PDF · print-ready, bleed','pdf'],['Open-house postcard','PDF · 6 x 4 in','pdf'],['Yard sign','PDF · 24 x 18 in','pdf']]],
  ['Digital',[['HTML email template','HTML · co-branded','html'],['Social graphics','ZIP · 12 posts and stories','zip'],['Email signature banner','PNG · 600 x 120','png','img/bb-dusk.jpg']]]];
 function toast(t){let e=$('.ptoast');if(!e){e=document.createElement('div');e.className='ptoast';document.body.appendChild(e)}e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
@@ -2182,7 +2329,7 @@ render=function(){if(tab!=='training')return _r2();const m=$('#main'),p=tDone/TR
  const earned=CERTS.filter(c=>c[2].every(i=>i<tDone)).length,kn=KIT.reduce((a,g)=>a+g[1].length,0);
  const SUB=[['modules','Training modules',TRN.length],['certs','Certifications',earned+'/'+CERTS.length],['webinars','Webinars',WEBS.length],['kit','Marketing kit',kn]];
  let body='';
- if(ts==='modules'){body=`<div class="tmods">${TRN.map((t,i)=>{const st=i<tDone?'done':i===tDone?'cur':'lock';return `<article class="tmod ${st}"><figure><img src="${t[2]}" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 12 12"><path d="M3 1.8v8.4L10 6z"/></svg></span><span class="dur">${t[3]}</span></figure><div class="bd"><span class="n">Module ${String(i+1).padStart(2,'0')}</span><h4>${t[0]}</h4><p>${t[1]}</p><div class="ft"><span class="mute" style="font-size:12.5px">${st==='done'?'Completed':st==='cur'?'In progress':'Locked'}</span>${st==='cur'?`<button data-t="${i}">Mark complete</button>`:st==='done'?'<span>&#10003;</span>':''}</div></div></article>`}).join('')}</div>`}
+ if(ts==='modules'){body=`<div class="fblock"><span class="fbtag">Agent training only · Not for clients' marketing</span><h4>The 5-year property lockup</h4><p>Owners must keep each property for five years before selling it, or the subsidy on that property has to be paid back.</p><p>If a buyer wants out of their properties in the first five years, Xtreme Living Holdings Co. will acquire the property for the amount owed, to help protect the client's credit.</p></div><div class="tmods">${TRN.map((t,i)=>{const st=i<tDone?'done':i===tDone?'cur':'lock';return `<article class="tmod ${st}"><figure><img src="${t[2]}" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 12 12"><path d="M3 1.8v8.4L10 6z"/></svg></span><span class="dur">${t[3]}</span></figure><div class="bd"><span class="n">Module ${String(i+1).padStart(2,'0')}</span><h4>${t[0]}</h4><p>${t[1]}</p><div class="ft"><span class="mute" style="font-size:12.5px">${st==='done'?'Completed':st==='cur'?'In progress':'Locked'}</span>${st==='cur'?`<button data-t="${i}">Mark complete</button>`:st==='done'?'<span>&#10003;</span>':''}</div></div></article>`}).join('')}</div>`}
  else if(ts==='certs'){body=`<div class="certs">${CERTS.map(c=>{const n=c[2].filter(i=>i<tDone).length,ok=n===c[2].length;return `<article class="crt ${ok?'ok':'no'}"><span class="bdgx"><svg viewBox="0 0 48 48"><circle cx="24" cy="20" r="12"/><path d="M17 30l-3 14 10-5 10 5-3-14"/>${ok?'<path d="M19 20l3.5 3.5L29 17"/>':''}</svg></span><div><span class="st">${ok?'Certified':n?'In progress':'Not started'}</span><h4>${c[0]}</h4><p>${c[1]}</p><div class="chips">${c[2].map(i=>`<span class="${i<tDone?'y':''}">${String(i+1).padStart(2,'0')} ${TRN[i][0]}</span>`).join('')}</div><div class="ft"><span>${n} of ${c[2].length} modules</span>${ok?`<button data-cdl>Download certificate</button>`:`<button data-gm>Go to modules</button>`}</div></div></article>`}).join('')}</div>`}
  else if(ts==='webinars'){body=`<div class="webs">${WEBS.map(w=>`<article class="web"><figure><img src="${w[4]}" alt="" loading="lazy">${w[5]?'<span class="live">New</span>':''}<span class="pl"><svg viewBox="0 0 12 12"><path d="M3 1.8v8.4L10 6z"/></svg></span><span class="dur">${w[3]}</span></figure><div class="bd"><span class="dt">Recorded ${w[1]}</span><h4>${w[0]}</h4><span class="who">Presented by ${w[2]}</span></div></article>`).join('')}</div><p class="knote" style="margin-top:22px">Next live session: Thursday at 11 AM Central. Recordings post here within a day.</p>`}
  else{body=`<div class="kit"><p class="knote">Use these approved materials as they are. For co-branded versions, ask the program team.</p>${KIT.map(g=>`<section><h4>${g[0]}</h4><div class="kgrid">${g[1].map(f=>`<div class="kf"><span class="ft ${f[2]} ${f[4]?'thumb':''}" ${f[4]?`style="background-image:url(${f[4]})"`:''}>${f[4]?'':f[2].toUpperCase()}</span><span><b>${f[0]}</b><small>${f[1]}</small></span><button data-demo aria-label="Download ${f[0]}">${DL}</button></div>`).join('')}</div></section>`).join('')}</div>`}
@@ -2240,7 +2387,7 @@ function invR(){const m=$('#main');const leased=IH.filter(h=>h[2]==='Leased').le
   <div class="pcard" style="margin-top:18px"><h3>Your homes <a data-go="i-homes">View all</a></h3><div class="ffeat">${IH.slice(0,3).map(h=>`<figure><img src="${h[1]}" alt="" loading="lazy"><figcaption><b>${h[0]}</b>${h[2]} · ${h[3]}</figcaption></figure>`).join('')}</div></div><p class="sample">Sample data. Rent figures are placeholders.</p>`}
  else if(tab==='i-homes'){m.innerHTML=`<div class="ptool"><h2>My homes</h2><span class="mute" style="font-size:14px">Dolly Wright Phase 1, Houston</span></div><div class="hgal">${IH.map(h=>`<article class="hcd"><figure><img src="${h[1]}" alt="" loading="lazy"><span class="tag ${h[2]==='Leased'?'ok':''}">${h[2]}</span></figure><div class="bd"><h4>${h[0]}<small>$2,400/mo est.</small></h4><span class="who">Year ${h[4]} package · ${h[3]}</span><div class="bprog">${[1,2,3,4,5].map(i=>`<i class="${i<=(h[2]==='Leased'?5:h[2]==='Listing for rent'?4:2)?'on':''}"></i>`).join('')}</div><small><span>${h[2]==='Leased'?'Managed by Xtreme Leasing':h[2]}</span><span></span></small></div></article>`).join('')}</div><p class="sample">Sample data. Photos are renders.</p>`}
  else if(tab==='i-income'){const rows=MON.map((mo,i)=>{const n=INC[i],r=n*2400,net=n*350;return [mo,n,r,net]});const tot=rows.reduce((a,r)=>[a[0]+r[2],a[1]+r[3]],[0,0]);
-  m.innerHTML=`<div class="ptool"><h2>Income</h2></div>`+kp([[usd(tot[0]),'Rent collected, 2026'],[usd(tot[1]),'Net cash flow, est.'],['$350','Net per home per month, est.'],['12 mo','Rent protection, up to']])+
+  m.innerHTML=`<div class="ptool"><h2>Income</h2></div>`+kp([[usd(tot[0]),'Rent collected, 2026'],[usd(tot[1]),'Net cash flow, est.'],['$350','Net per home per month, est.'],['Covered','Rent until a tenant is placed']])+
   `<div class="pcard">${'<h3>Net cash flow by month</h3>'}<div class="vbars">${rows.map((r,i)=>`<div><i style="--h:${(r[3]/(6*350)*100).toFixed(0)}%;--d:${(i*.05).toFixed(2)}s"></i><span>${r[0]}</span></div>`).join('')}</div></div>
   <div class="scroll" style="margin-top:18px"><table><thead><tr><th>Month</th><th class="r">Homes earning</th><th class="r">Rent collected</th><th class="r">Net cash flow</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]} 2026</td><td class="r">${r[1]}</td><td class="r">${usd(r[2])}</td><td class="r">${usd(r[3])}</td></tr>`).join('')}<tr><td><b>Total</b></td><td></td><td class="r"><b>${usd(tot[0])}</b></td><td class="r"><b>${usd(tot[1])}</b></td></tr></tbody></table></div><p class="sample">Sample data. Uses the program's projected $350 a month net per home. Actual figures depend on each transaction.</p>`}
  else if(tab==='i-sub'){const yr=(y,st)=>card2(`Year ${y} package`,`<ul class="ptl">${[['Equity package applied','Covers your 20% down payment'],['Closing contribution','3% toward closing costs'],['Solar installed, subsidy filed','Qualifies the package'],['Green cash incentive','Deposited to your self-directed IRA']].map((x,i)=>`<li class="${i<st?'ok':i===st?'now':''}"><i></i><span>${x[0]}<small>${x[1]}</small></span><em>${i<st?'Done':i===st?'In progress':'Pending'}</em></li>`).join('')}</ul>`);
@@ -2257,7 +2404,7 @@ function admR(){const m=$('#main');const tS=RLT.reduce((a,r)=>a+r.s,0),tP=RLT.re
  if(tab==='a-over'){const SIG=[3,5,4,8,9,12,10,14,16,15,19,22];const mx=Math.max(...SIG);
   m.innerHTML=hm('Program operations','')+kp([['100','Realtors offering the program'],['500','Homes committed'],['160','Homes in the Houston pipeline'],['94%','Homes leased, delivered']])+
   `<div class="pg g2">${card2('Investors signed per month',`<span class="sub">All realtors, 2026</span><div class="vbars">${SIG.map((v,i)=>`<div><i style="--h:${(v/mx*100).toFixed(0)}%;--d:${(i*.05).toFixed(2)}s"></i><span>${MON[i]}</span></div>`).join('')}</div>`)}
-  ${card2('Needs attention',`<ul class="alerts"><li><i class="w"></i><span>4 deals stale more than 10 days</span><button data-go="a-inv">Review</button></li><li><i class="w"></i><span>2 credit approvals pending at Countryside</span><button data-go="a-inv">Review</button></li><li><i></i><span>6 subsidy packages awaiting funding</span><button data-go="a-sub">Open</button></li><li><i></i><span>3 realtors mid-certification</span><button data-go="a-rlt">Open</button></li><li><i></i><span>2 content items in draft</span><button data-go="a-cms">Open</button></li></ul>`)}</div>
+  ${card2('Needs attention',`<ul class="alerts"><li><i class="w"></i><span>4 deals stale more than 10 days</span><button data-go="a-inv">Review</button></li><li><i class="w"></i><span>2 credit approvals pending at CrossCountry</span><button data-go="a-inv">Review</button></li><li><i></i><span>6 subsidy packages awaiting funding</span><button data-go="a-sub">Open</button></li><li><i></i><span>3 realtors mid-certification</span><button data-go="a-rlt">Open</button></li><li><i></i><span>2 content items in draft</span><button data-go="a-cms">Open</button></li></ul>`)}</div>
   <div class="pg g3" style="margin-top:18px">${card2('Top realtors',`<ol class="plead">${RLT.slice(0,5).map(r=>`<li><span class="pav">${ini(r.n)}</span><span>${r.n}<small>${r.b}</small></span><b>${r.s}</b></li>`).join('')}</ol>`,'<a data-go="a-rlt">All</a>')}
   ${card2('Inventory, Houston pipeline',`<div class="pdonut">${(()=>{const g=[['Leased',34,'#0b1729'],['Listing',12,'#8fb0d8'],['Building',41,'#1f3b63'],['Reserved',73,'#d5dde8']],r=46,C=2*Math.PI*r;let o=0;return `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="${r}" stroke="#e7ebf1"/>${g.map(x=>{const L=C*x[1]/160,e=`<circle cx="60" cy="60" r="${r}" stroke="${x[2]}" stroke-dasharray="${L.toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-o).toFixed(1)}"/>`;o+=L;return e}).join('')}</svg><ul>${g.map(x=>`<li><i style="background:${x[2]}"></i>${x[0]} <b>${x[1]}</b></li>`).join('')}</ul>`})()}</div>`,'<a data-go="a-stock">Inventory</a>')}
   ${card2('Certification',`<div class="tring">${ring(.87,'#1f3b63','#e7ebf1')}<span><b>87 of 100</b><small class="sub">realtors certified</small></span></div><p class="sub" style="margin:14px 0 0">13 in progress. Course paid for early adopters.</p>`,'<a data-go="a-cms">Content</a>')}</div><p class="sample">Sample data for the prototype.</p>`}
@@ -2302,7 +2449,7 @@ $('#leadForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
 route();
 }
 </script>
-<div class="hvm" id="hvm" hidden role="dialog" aria-modal="true" aria-label="How it works film"><div class="hvbox"><button class="hvx" type="button" aria-label="Close film">&#215;</button><video id="hvv" controls playsinline preload="none" poster="img/how-it-works-poster.jpg"><source src="img/how-it-works-v3.mp4" type="video/mp4"></video></div></div>
+<div class="hvm" id="hvm" hidden role="dialog" aria-modal="true" aria-label="How it works film"><div class="hvbox"><button class="hvx" type="button" aria-label="Close film">&#215;</button><video id="hvv" controls playsinline preload="none" poster="img/how-it-works-poster.jpg"><source src="img/how-it-works-v4.mp4" type="video/mp4"></video></div></div>
 <script>
 {const m=document.getElementById('hvm'),v=document.getElementById('hvv');let last=null;
  const open=()=>{last=document.activeElement;m.hidden=false;document.documentElement.style.overflow='hidden';requestAnimationFrame(()=>m.classList.add('on'));v.currentTime=0;v.play().catch(()=>{});m.querySelector('.hvx').focus({preventScroll:true})};
