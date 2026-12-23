@@ -1,0 +1,44 @@
+<!-- Xtreme Living: replaces this Wix site's page with the site in GitHub
+     (BecauseMarketing2025/extreme-living, branch live-site, folder site/).
+     Paste into Wix Settings > Custom Code, "Body - end", All pages, Load code once.
+     To show the old Wix site again, turn this snippet off. -->
+<style id="xl-takeover-css">#SITE_CONTAINER,#WIX_ADS{display:none!important}html,body{background:#f3f4f6!important}</style>
+<script>
+(function(){
+  if (window.__xlTakeover) return; window.__xlTakeover = 1;
+  var REPO='BecauseMarketing2025/extreme-living', BRANCH='live-site';
+  var RAW='https://raw.githubusercontent.com/'+REPO+'/'+BRANCH+'/site/';
+  var CDN='https://cdn.jsdelivr.net/gh/'+REPO+'@'+BRANCH+'/site/';
+  function rewrite(t){return t.replace(/(["'(])img\//g,'$1'+CDN+'img/');}
+  function run(src,into){var s=document.createElement('script');s.textContent=rewrite(src.textContent||'');into.appendChild(s);}
+  function fail(host){
+    var css=document.getElementById('xl-takeover-css'); if(css) css.remove();
+    if(host) host.remove();
+  }
+  function mount(){
+    var host=document.createElement('xl-site');
+    host.style.display='block';
+    document.body.appendChild(host);
+    document.documentElement.style.setProperty('--xlb','0px');
+    fetch(RAW+'index.html',{cache:'no-cache'}).then(function(r){
+      if(!r.ok) throw new Error('xl-site '+r.status); return r.text();
+    }).then(function(html){
+      var doc=new DOMParser().parseFromString(html,'text/html');
+      doc.head.querySelectorAll('link[rel="stylesheet"],link[rel="preconnect"],style').forEach(function(n){
+        var c=n.cloneNode(true); if(c.tagName==='STYLE') c.textContent=rewrite(c.textContent||'');
+        c.setAttribute('data-xl-site',''); document.head.appendChild(c);
+      });
+      if(doc.title) document.title=doc.title;
+      var lang=doc.documentElement.getAttribute('lang'); if(lang) document.documentElement.setAttribute('lang',lang);
+      var hs=[].slice.call(doc.head.querySelectorAll('script')), bs=[].slice.call(doc.body.querySelectorAll('script'));
+      bs.forEach(function(s){s.remove();});
+      hs.forEach(function(s){run(s,document.head);});
+      host.innerHTML=rewrite(doc.body.innerHTML);
+      bs.forEach(function(s){run(s,host);});
+      if(location.hash) dispatchEvent(new HashChangeEvent('hashchange'));
+      host.setAttribute('data-ready','');
+    }).catch(function(e){console.error(e);fail(host);});
+  }
+  if(document.body) mount(); else document.addEventListener('DOMContentLoaded',mount);
+})();
+</script>
