@@ -1194,11 +1194,12 @@ footer .ftb .legal{max-width:none}
 footer .ftb{grid-template-columns:1fr}footer .ftb .legal{border-top:0}
 
 .hero .hkq{font-size:12.5px;line-height:1.5;color:rgba(238,242,247,.72);margin:14px 0 0;max-width:62ch}
-.pf .pfhead .label{display:inline-flex;margin-bottom:14px}@media(min-width:701px){.pf .pfhead .label{white-space:nowrap}}
+.pf .pfhead .label{margin-bottom:14px;justify-content:center}
 .pf .pfhead .hkl{color:#b9c3d0;max-width:58ch;margin:18px auto 0}
 .pfstats.hkm b .op{font-style:normal;color:#8fb0d8;font-size:.55em;margin-right:.18em;vertical-align:.18em}
 .pfstats.hkm .hkt b{color:#fff}.pfstats.hkm .hkt{background:rgba(143,176,216,.08)}
 .pf .hkf{margin:18px auto 0;max-width:110ch;text-align:center}
+#home-portfolio{position:relative!important;top:auto!important}
 .pagehead .hkr{margin-top:14px;max-width:70ch}
 @media(max-width:600px){.hero .hkq{font-size:11.5px;margin-top:10px}}
 
@@ -1220,7 +1221,7 @@ if(RMq||(b&&b!=='home'&&['program','homes','realtors','tenants','providers','com
     <div class="mm" data-v="program"><button class="mmt" aria-expanded="false">The program</button>
       <div class="mpanel"><div class="mpin">
         <div class="mcol">
-          <a href="#home-portfolio"><b>The Million Dollar Portfolio Program</b><small>Toward $1M in equity in five years</small></a>
+          <a href="#home-portfolio"><b>The Million Dollar Portfolio Program</b><small>How $1M in equity adds up in five years</small></a>
           <a href="#program"><b>How the program works</b><small>Three homes a year for five years</small></a>
           <a href="#program-package"><b>What's included</b><small>Every part of the package</small></a>
           <a href="#program-sdira"><b>Short or long term</b><small>Cash incentive or self-directed IRA</small></a>
@@ -1283,7 +1284,7 @@ if(RMq||(b&&b!=='home'&&['program','homes','realtors','tenants','providers','com
   </div>
 
   <div class="ch dark pf" id="home-portfolio" data-ch="The $1M math" data-dark><div class="wrap">
-  <div class="pfhead rv"><span class="label">The Million Dollar Portfolio Program</span><h2>Toward $1 million in equity, in five years</h2>
+  <div class="pfhead rv"><span class="label">The Million Dollar Portfolio Program</span><h2>Here&rsquo;s how $1 million in equity adds&nbsp;up</h2>
   <p class="lede hkl">$0 down on qualifying packages. Each year the subsidy&rsquo;s equity package covers your 20% down payment on three new homes.</p></div>
   <div class="pfstats hkm">
     <div class="rv" style="--d:.0s"><b>3</b><span>homes each year</span></div>
@@ -1330,7 +1331,7 @@ if(RMq||(b&&b!=='home'&&['program','homes','realtors','tenants','providers','com
   <div class="ch paper" id="home-how" data-ch="How it works"><div class="wrap">
     <div class="story">
       <div class="scol"><div class="howhead"><span class="label">How it works</span>
-      <h2 style="max-width:14ch">From raw land to rent, in five steps</h2><button class="hvbtn" type="button" data-hv><span class="pl"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10 6z"/></svg></span><span>Watch the film <small>1:26</small></span></button></div>
+      <h2 style="max-width:14ch">From raw land to rent, in five steps</h2><button class="hvbtn" type="button" data-hv><span class="pl"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10 6z"/></svg></span><span>Watch the film <small>1:35</small></span></button></div>
       <ol class="steps" id="steps"></ol></div>
       <div class="stage plan" id="stage"><svg id="plan" viewBox="0 0 700 820" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Axonometric drawing of the program: a land parcel, three townhomes assembling from factory panels, solar arrays, the package schedule, and lit homes with tenants"></svg></div>
     </div>
@@ -2333,7 +2334,7 @@ const WEBS=[
 const DL='<svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
 const KIT=[
  ['Logos and brand',[['XL logo, ink','PNG · transparent','png','img/logo-ink.png'],['XL logo, bone','PNG · for dark backgrounds','png','img/logo-bone.png'],['Full logo pack','ZIP · PNG, SVG, EPS','zip'],['Brand guide','PDF · colors, type, usage','pdf']]],
- ['Sales',[['Program pitch deck','PPTX · 18 slides','ppt'],['One-pager','PDF · Letter','pdf'],['Investor FAQ','PDF · 4 pages','pdf'],['How it works film','MP4 · 1:26','mp4','img/how-it-works-v4.mp4','img/how-it-works-poster.jpg']]],
+ ['Sales',[['Program pitch deck','PPTX · 18 slides','ppt'],['One-pager','PDF · Letter','pdf'],['Investor FAQ','PDF · 4 pages','pdf'],['How it works film','MP4 · 1:35','mp4','img/how-it-works-v5.mp4','img/how-it-works-poster-v5.jpg']]],
  ['Print',[['Program flyer','PDF · print-ready, bleed','pdf'],['Open-house postcard','PDF · 6 x 4 in','pdf'],['Yard sign','PDF · 24 x 18 in','pdf']]],
  ['Digital',[['HTML email template','HTML · co-branded','html'],['Social graphics','ZIP · 12 posts and stories','zip'],['Email signature banner','PNG · 600 x 120','png','img/bb-dusk.jpg']]]];
 function toast(t){let e=$('.ptoast');if(!e){e=document.createElement('div');e.className='ptoast';document.body.appendChild(e)}e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
@@ -2462,7 +2463,7 @@ $('#leadForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
 route();
 }
 </script>
-<div class="hvm" id="hvm" hidden role="dialog" aria-modal="true" aria-label="How it works film"><div class="hvbox"><button class="hvx" type="button" aria-label="Close film">&#215;</button><video id="hvv" controls playsinline preload="none" poster="img/how-it-works-poster.jpg"><source src="img/how-it-works-v4.mp4" type="video/mp4"></video></div></div>
+<div class="hvm" id="hvm" hidden role="dialog" aria-modal="true" aria-label="How it works film"><div class="hvbox"><button class="hvx" type="button" aria-label="Close film">&#215;</button><video id="hvv" controls playsinline preload="none" poster="img/how-it-works-poster-v5.jpg"><source src="img/how-it-works-v5.mp4" type="video/mp4"></video></div></div>
 <script>
 {const m=document.getElementById('hvm'),v=document.getElementById('hvv');let last=null;
  const open=()=>{last=document.activeElement;m.hidden=false;document.documentElement.style.overflow='hidden';requestAnimationFrame(()=>m.classList.add('on'));v.currentTime=0;v.play().catch(()=>{});m.querySelector('.hvx').focus({preventScroll:true})};
