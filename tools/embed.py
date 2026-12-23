@@ -19,7 +19,7 @@ assert s.count(a)==1,'settle'
 s=s.replace(a,"function settle(){if(anim||touching||RM||view!=='home'||matchMedia('(pointer:coarse)').matches)return;")
 # live site: page title and description, and lead forms posting to Xtreme-living.com (tools/leads.js)
 import os
-s=re.sub(r'<title>.*?</title>','<title>Xtreme Living | The Million Dollar Portfolio Program</title>\n<meta name="description" content="The Million Dollar Portfolio Program: subsidized luxury rental homes in Houston. Down payment subsidized, tenants found for you, a portfolio built for you.">',s,count=1,flags=re.S)
+s=re.sub(r'<title>.*?</title>','<title>Xtreme Living | The Million Dollar Portfolio Program</title>\n<meta name="description" content="Build toward $1 million in real estate equity in five years, $0 down on qualifying packages. Subsidized luxury rental homes in Houston, with tenants placed for you.">',s,count=1,flags=re.S)
 leads=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'leads.js')).read()
 i=s.rfind('</body>'); s=s[:i]+'<script>\n'+leads+'</script>\n'+s[i:]
 open(dst,'w').write(s); print(n)
