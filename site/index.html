@@ -2216,7 +2216,7 @@ function render(){const m=$('#main');
   m.innerHTML=`<div class="ptool"><h2>Commission</h2></div>${kpis()}<div class="scroll"><table><thead><tr><th>Investor</th>${[2027,2028,2029,2030,2031].map(y=>`<th class="r">${y}</th>`).join('')}<th class="r">Total</th></tr></thead><tbody>
   ${s.map(d=>`<tr><td>${esc(d.name)}</td>${[0,1,2,3,4].map(()=>`<td class="r">${usd(ANNUAL)}</td>`).join('')}<td class="r">${usd(ANNUAL*5)}</td></tr>`).join('')}
   <tr><td><b>Total</b></td>${[0,1,2,3,4].map(()=>`<td class="r"><b>${usd(ANNUAL*s.length)}</b></td>`).join('')}<td class="r"><b>${usd(ANNUAL*5*s.length)}</b></td></tr></tbody></table></div>
-  <p class="sample chk">Assumes $20,000 a year per signed investor for five years. Sample data.</p>${fbMap()}`;
+  <p class="sample chk">Assumes $20,000 a year per signed investor for five years. Sample data.</p>`;
  }
  const qi=$('#q');if(qi){qi.oninput=()=>{q=qi.value.toLowerCase();const p=qi.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(p,p)}}
  const ad=$('#add');if(ad)ad.onclick=()=>openM('#leadM');
@@ -2233,39 +2233,13 @@ const MSG=[
  {id:'m4',who:'Beyond Brix site team',org:1,role:'Dolly Wright Phase 1',u:0,items:[{f:0,x:'Exterior finishes are going on the second row this week.',t:'Mon',img:'img/film-assembly.jpg'}]},
  {id:'m5',who:'XL Program team',org:1,role:'Certification',u:0,items:[{f:0,x:'Your next live cohort session is Thursday at 11 AM Central.',t:'Mon'}]}];
 let mCur='m1';
-
-function fbMap(){
- const yrs=[1,2,3,4,5],W=560,H=300,L=46,B=262,T=24,mx=1.6,bw=58,gap=22;
- const y=v=>B-(B-T)*v/mx,x=i=>L+14+i*(bw+gap);
- let g='';
- [0,.5,1,1.5].forEach(v=>{g+=`<line x1="${L}" x2="${W-6}" y1="${y(v)}" y2="${y(v)}" class="gl"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v?('$'+v+'M'):'0'}</text>`});
- yrs.forEach((k,i)=>{const own=.04*k,com=.06*k;
-  g+=`<rect class="own" x="${x(i)}" width="${bw}" y="${y(own)}" height="${B-y(own)}" style="--d:${i*.12}s"/><rect class="com" x="${x(i)}" width="${bw}" y="${y(own+com)}" height="${y(own)-y(own+com)}" style="--d:${i*.12+.06}s"/><text x="${x(i)+bw/2}" y="${y(own+com)-8}" text-anchor="middle" class="v">$${(k*100)}k</text><text x="${x(i)+bw/2}" y="${B+18}" text-anchor="middle">Year ${k}</text>`});
- const ex=x(5);
- g+=`<rect class="own" x="${ex}" width="${bw}" y="${y(.5)}" height="${B-y(.5)}"/><rect class="com" x="${ex}" width="${bw}" y="${y(.5)}" height="0"/><rect class="eq" x="${ex}" width="${bw}" y="${y(1.5)}" height="${y(.5)-y(1.5)}" style="--d:.7s"/>`+
-  `<text x="${ex+bw/2}" y="${y(1.5)-8}" text-anchor="middle" class="v t">$1.5M</text><text x="${ex+bw/2}" y="${B+18}" text-anchor="middle">+ Equity</text>`+
-  `<line x1="${L}" x2="${W-6}" y1="${y(1.5)}" y2="${y(1.5)}" class="tl"/>`;
- return `<div class="pcard fbmap"><div class="fbmh"><span class="fbtag">For agents and brokers · Not for public use</span><h3>Your map to $1.5 million</h3>
- <p class="fbq">&ldquo;Sears Group: Creating more millionaires in real estate than any other agency in Texas.&rdquo;</p></div>
- <div class="fbmg"><ol class="fbml">
-  <li><i class="own"></i><span><b>Join the program yourself</b>$40k incentive a year &times; 5 years</span><em>$200,000</em></li>
-  <li><i class="com"></i><span><b>Investor 1</b>$20k commission a year &times; 5 years</span><em>$100,000</em></li>
-  <li><i class="com"></i><span><b>Investor 2</b>$20k a year &times; 5 years</span><em>$100,000</em></li>
-  <li><i class="com"></i><span><b>Investor 3</b>$20k a year &times; 5 years</span><em>$100,000</em></li>
-  <li class="sum"><span><b>Cash over five years</b></span><em>$500,000</em></li>
-  <li><i class="eq"></i><span><b>Equity in your own 15 homes</b>About $200k a year &times; 5 years</span><em>$1,000,000</em></li>
-  <li class="sum tot"><span><b>Total</b></span><em>$1.5M</em></li></ol>
- <svg class="fbms" viewBox="0 0 ${W} ${H+10}" role="img" aria-label="Cumulative cash by year, plus equity, reaching 1.5 million dollars">${g}</svg></div>
- <p class="fbbk"><b>The broker's view:</b> every agent you recruit and certify can follow this same path. Use it as a recruiting tool.</p>
- <p class="fine fbdisc" style="margin-top:6px">Example only. Incentives range from $30k to $50k a year; commission and equity vary by deal, market and program terms. Not a guarantee of earnings.</p></div>`}
 const TRN=[
  ['The program at a glance','How the subsidy, the homes and the five-year plan fit together.','img/row.jpg','12 min'],
  ['The buyer journey','The twelve steps from first call to tenant placement.','img/rlt-clients.jpg','18 min'],
  ['Qualifying investors','Credit, ID and the soft pull. Who is a fit, and who is not.','img/rlt-office.jpg','15 min'],
  ['The homes and the build','TESS panels, the factory, and what buyers should know.','img/film-assembly.jpg','14 min'],
  ['Subsidy options','Short-term cash or a self-directed IRA. Explaining both.','img/tri.jpg','20 min'],
- ['Compliance and certification exam','Required disclosures, then the final certification exam.','img/rlt-keys.jpg','25 min'],
- ['The 5-year property lockup','Owners hold each property for five years, and what happens if a client needs out.','img/bb-row.jpg','10 min']];
+ ['Compliance and certification exam','Required disclosures, then the final certification exam.','img/rlt-keys.jpg','25 min']];
 let tDone=4;try{const v=localStorage.getItem('xl-trn');if(v!==null&&+v>=0)tDone=+v}catch(e){}
 const ini=n=>n.split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
 const avat=m=>`<span class="pav ${m.org?'org':''}">${m.org?'XL':ini(m.who)}</span>`;
@@ -2320,7 +2294,7 @@ function go(t){tab=t;$$('.side [data-tab]').forEach(x=>x.classList.toggle('on',x
 
 /* ===== training v2: modules, certifications, webinars, marketing kit ===== */
 const CERTS=[
- ['XL Program Advisor','Required to offer the program to investors.',[0,1,2,3,4,5,6]],
+ ['XL Program Advisor','Required to offer the program to investors.',[0,1,2,3,4,5]],
  ['Program Foundations','The program, the buyer journey and qualifying investors.',[0,1,2]],
  ['Homes and Build Specialist','Confident on TESS homes, the factory and the build timeline.',[0,3]],
  ['Subsidy and SDIRA Pathway','Explains short-term cash and the self-directed IRA option.',[0,4]]];
@@ -2343,7 +2317,7 @@ render=function(){if(tab!=='training')return _r2();const m=$('#main'),p=tDone/TR
  const earned=CERTS.filter(c=>c[2].every(i=>i<tDone)).length,kn=KIT.reduce((a,g)=>a+g[1].length,0);
  const SUB=[['modules','Training modules',TRN.length],['certs','Certifications',earned+'/'+CERTS.length],['webinars','Webinars',WEBS.length],['kit','Marketing kit',kn]];
  let body='';
- if(ts==='modules'){body=`<div class="fblock"><span class="fbtag">Agent training only · Not for clients' marketing</span><h4>The 5-year property lockup</h4><p>Owners must keep each property for five years before selling it, or the subsidy on that property has to be paid back.</p><p>If a buyer wants out of their properties in the first five years, Xtreme Living Holdings Co. will acquire the property for the amount owed, to help protect the client's credit.</p></div><div class="tmods">${TRN.map((t,i)=>{const st=i<tDone?'done':i===tDone?'cur':'lock';return `<article class="tmod ${st}"><figure><img src="${t[2]}" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 12 12"><path d="M3 1.8v8.4L10 6z"/></svg></span><span class="dur">${t[3]}</span></figure><div class="bd"><span class="n">Module ${String(i+1).padStart(2,'0')}</span><h4>${t[0]}</h4><p>${t[1]}</p><div class="ft"><span class="mute" style="font-size:12.5px">${st==='done'?'Completed':st==='cur'?'In progress':'Locked'}</span>${st==='cur'?`<button data-t="${i}">Mark complete</button>`:st==='done'?'<span>&#10003;</span>':''}</div></div></article>`}).join('')}</div>`}
+ if(ts==='modules'){body=`<div class="tmods">${TRN.map((t,i)=>{const st=i<tDone?'done':i===tDone?'cur':'lock';return `<article class="tmod ${st}"><figure><img src="${t[2]}" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 12 12"><path d="M3 1.8v8.4L10 6z"/></svg></span><span class="dur">${t[3]}</span></figure><div class="bd"><span class="n">Module ${String(i+1).padStart(2,'0')}</span><h4>${t[0]}</h4><p>${t[1]}</p><div class="ft"><span class="mute" style="font-size:12.5px">${st==='done'?'Completed':st==='cur'?'In progress':'Locked'}</span>${st==='cur'?`<button data-t="${i}">Mark complete</button>`:st==='done'?'<span>&#10003;</span>':''}</div></div></article>`}).join('')}</div>`}
  else if(ts==='certs'){body=`<div class="certs">${CERTS.map(c=>{const n=c[2].filter(i=>i<tDone).length,ok=n===c[2].length;return `<article class="crt ${ok?'ok':'no'}"><span class="bdgx"><svg viewBox="0 0 48 48"><circle cx="24" cy="20" r="12"/><path d="M17 30l-3 14 10-5 10 5-3-14"/>${ok?'<path d="M19 20l3.5 3.5L29 17"/>':''}</svg></span><div><span class="st">${ok?'Certified':n?'In progress':'Not started'}</span><h4>${c[0]}</h4><p>${c[1]}</p><div class="chips">${c[2].map(i=>`<span class="${i<tDone?'y':''}">${String(i+1).padStart(2,'0')} ${TRN[i][0]}</span>`).join('')}</div><div class="ft"><span>${n} of ${c[2].length} modules</span>${ok?`<button data-cdl>Download certificate</button>`:`<button data-gm>Go to modules</button>`}</div></div></article>`}).join('')}</div>`}
  else if(ts==='webinars'){body=`<div class="webs">${WEBS.map(w=>`<article class="web"><figure><img src="${w[4]}" alt="" loading="lazy">${w[5]?'<span class="live">New</span>':''}<span class="pl"><svg viewBox="0 0 12 12"><path d="M3 1.8v8.4L10 6z"/></svg></span><span class="dur">${w[3]}</span></figure><div class="bd"><span class="dt">Recorded ${w[1]}</span><h4>${w[0]}</h4><span class="who">Presented by ${w[2]}</span></div></article>`).join('')}</div><p class="knote" style="margin-top:22px">Next live session: Thursday at 11 AM Central. Recordings post here within a day.</p>`}
  else{body=`<div class="kit"><p class="knote">Use these approved materials as they are. For co-branded versions, ask the program team.</p>${KIT.map(g=>`<section><h4>${g[0]}</h4><div class="kgrid">${g[1].map(f=>`<div class="kf"><span class="ft ${f[2]} ${f[4]?'thumb':''}" ${f[4]?`style="background-image:url(${f[4]})"`:''}>${f[4]?'':f[2].toUpperCase()}</span><span><b>${f[0]}</b><small>${f[1]}</small></span><button data-demo aria-label="Download ${f[0]}">${DL}</button></div>`).join('')}</div></section>`).join('')}</div>`}
