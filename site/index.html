@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Xtreme Luxury Living</title>
+<title>Xtreme Living | The Million Dollar Portfolio Program</title>
+<meta name="description" content="The Million Dollar Portfolio Program: subsidized luxury rental homes in Houston. Down payment subsidized, tenants found for you, a portfolio built for you.">
 <meta name="claude:search" content="A clickable website prototype for a luxury solar home investment program, told in scroll chapters, with a qualification check, a five-year portfolio planner, a realtor commission calculator and a mock realtor pipeline portal. Quiet luxury look: bone and charcoal with a brass accent, editorial serif headlines and full-bleed home photography, like a high-end developer or private bank site.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
@@ -2462,5 +2463,59 @@ route();
 </script>
 <script>{const q=document.getElementById('quiz'),b=document.getElementById('qstart');b.onclick=()=>{q.classList.add('go');setTimeout(()=>{const c=document.getElementById('qcov');c&&(c.hidden=true)},650);const f=q.querySelector('.q.cur button');f&&f.focus({preventScroll:true})}}</script>
 <script>document.querySelectorAll('.wform').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const d=f.nextElementSibling;d.textContent=f.dataset.done;f.style.display='none';d.style.display='block'}))</script>
+<script>
+// Sends the public site forms to the lead receiver on Xtreme-living.com (Wix site function
+// /_functions/lead, which files each lead as a "XL Website Leads" Wix Forms submission).
+// Added by tools/embed.py. Runs in the capture phase so the page's own thank-you handlers
+// only run after the lead is stored.
+(function(){
+  if (window.__xlLeads) return; window.__xlLeads = 1;
+  var URL = 'https://www.xtreme-living.com/_functions/lead';
+  function kind(f){
+    if (f.id === 'applyForm') return 'Prequal application';
+    if (f.id === 'agentForm') return 'Realtor certification';
+    var v = f.closest('[data-view]'); v = v && v.getAttribute('data-view');
+    if (v === 'tenants') return 'Tenant waitlist';
+    if (v === 'providers') return 'Service provider';
+    return null;
+  }
+  function label(el){
+    var l = el.closest('label'); if (!l) return el.name || '';
+    var t = ''; l.childNodes.forEach(function(n){ if (n.nodeType === 3) t += n.textContent; });
+    return t.trim();
+  }
+  document.addEventListener('submit', function(e){
+    var f = e.target, type = kind(f);
+    if (!type || f.__xlSent) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    var name = '', email = '', phone = '', lines = [];
+    f.querySelectorAll('input,select,textarea').forEach(function(el){
+      var k = label(el), v = (el.value || '').trim(); if (!v) return;
+      if (el.type === 'email' && !email) email = v;
+      else if (el.type === 'tel' && !phone) phone = v;
+      else if (!name && /^(full name|company name)$/i.test(k)) { name = v; if (/company/i.test(k)) lines.push('Company: ' + v); }
+      else lines.push(k + ': ' + v);
+    });
+    var btn = f.querySelector('button'), bt = btn && btn.textContent;
+    var err = f.querySelector('.xl-err');
+    if (!err) { err = document.createElement('p'); err.className = 'xl-err'; err.setAttribute('role', 'alert'); err.style.cssText = 'color:#b42318;font-size:14px;margin:4px 0 0'; f.appendChild(err); }
+    err.textContent = '';
+    if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
+    fetch(URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ type: type, name: name, email: email, phone: phone, details: lines.join('\n'), page: location.host + location.pathname + location.hash }) })
+      .then(function(r){ if (!r.ok) throw new Error(r.status); })
+      .then(function(){
+        if (btn) { btn.disabled = false; btn.textContent = bt; }
+        f.__xlSent = 1;
+        f.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+        f.__xlSent = 0; f.reset();
+      })
+      .catch(function(){
+        if (btn) { btn.disabled = false; btn.textContent = bt; }
+        err.textContent = "Sorry, that didn't go through. Please try again in a moment.";
+      });
+  }, true);
+})();
+</script>
 </body>
 </html>
